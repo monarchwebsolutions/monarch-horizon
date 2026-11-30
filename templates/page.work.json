@@ -150,7 +150,7 @@
         "grid_placeholder": "",
         "top_desktop": 72,
         "top_mobile": 40,
-        "bottom_desktop": 96,
+        "bottom_desktop": 72,
         "bottom_mobile": 56,
         "gap_desktop": 64,
         "gap_mobile": 40
@@ -192,9 +192,9 @@
         "card_background": "",
         "value_color": "",
         "label_color": "",
-        "top_desktop": 112,
+        "top_desktop": 72,
         "top_mobile": 0,
-        "bottom_desktop": 112,
+        "bottom_desktop": 72,
         "bottom_mobile": 64
       }
     },
