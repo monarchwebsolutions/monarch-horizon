@@ -36,6 +36,7 @@
         "featured1": {
           "type": "featured",
           "settings": {
+            "image": "shopify://shop_images/craftmix.jpg",
             "placeholder": "Craftmix storefront screenshot",
             "name": "Craftmix",
             "category": "BEVERAGE",
@@ -50,6 +51,7 @@
         "project2": {
           "type": "project",
           "settings": {
+            "image": "shopify://shop_images/craftmix.jpg",
             "placeholder": "ABC 360 Bar screenshot",
             "name": "ABC 360 Bar",
             "category": "FOOD & NUTRITION",
