@@ -48,6 +48,7 @@
         "bio_two": "[What Daniel personally handles on every project, e.g. strategy, design direction, client contact.]",
         "quote": "“Daniel was a huge breath of fresh air.”",
         "attribution": "Shandi Nichelle, FREEWELL founder",
+        "image": "shopify://shop_images/profile-placeholder-tall.webp",
         "placeholder": "Founder portrait",
         "background": "",
         "text_color": "",
@@ -68,6 +69,7 @@
         "specialist1": {
           "type": "specialist",
           "settings": {
+            "image": "shopify://shop_images/profile-placeholder-small.webp",
             "placeholder": "Photo",
             "name": "[Name]",
             "role": "Design",
@@ -77,6 +79,7 @@
         "specialist2": {
           "type": "specialist",
           "settings": {
+            "image": "shopify://shop_images/profile-placeholder-small.webp",
             "placeholder": "Photo",
             "name": "[Name]",
             "role": "Shopify development",
@@ -86,6 +89,7 @@
         "specialist3": {
           "type": "specialist",
           "settings": {
+            "image": "shopify://shop_images/profile-placeholder-small.webp",
             "placeholder": "Photo",
             "name": "[Name]",
             "role": "QA & testing",
@@ -95,6 +99,7 @@
         "specialist4": {
           "type": "specialist",
           "settings": {
+            "image": "shopify://shop_images/profile-placeholder-small.webp",
             "placeholder": "Photo",
             "name": "[Name]",
             "role": "SEO & CRO",
