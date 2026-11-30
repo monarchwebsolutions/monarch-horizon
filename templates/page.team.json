@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "team_hero": {
@@ -7,12 +16,51 @@
         "heading": "The people",
         "accent": "behind the work.",
         "heading_tag": "h1",
-        "introduction": "Founder-led from first call to launch, with dedicated specialists at every step — so you always know who's working on your store."
+        "introduction": "Founder-led from first call to launch, with dedicated specialists at every step — so you always know who's working on your store.",
+        "heading_desktop": 88,
+        "heading_mobile": 48,
+        "top_desktop": 96,
+        "top_mobile": 64,
+        "bottom_desktop": 104,
+        "bottom_mobile": 64,
+        "background": "",
+        "text_color": "",
+        "accent_color": "",
+        "intro_color": "",
+        "ring_color": "",
+        "wing_opacity": 10,
+        "wing_width": 86,
+        "wing_top": -26,
+        "wing_right": -46,
+        "wing_mobile_width": 166,
+        "wing_mobile_top": -20,
+        "wing_mobile_right": -100
       }
     },
     "team_founder": {
       "type": "custom-team-founder",
-      "settings": {}
+      "settings": {
+        "eyebrow": "Founder",
+        "name": "Daniel [Surname]",
+        "heading_tag": "h2",
+        "role": "",
+        "bio_one": "[Short founder bio — background, how long working with Shopify and CPG brands, and why Monarch was started.]",
+        "bio_two": "[What Daniel personally handles on every project, e.g. strategy, design direction, client contact.]",
+        "quote": "“Daniel was a huge breath of fresh air.”",
+        "attribution": "Shandi Nichelle, FREEWELL founder",
+        "placeholder": "Founder portrait",
+        "background": "",
+        "text_color": "",
+        "portrait_background": "",
+        "quote_background": "",
+        "accent_color": "",
+        "top_desktop": 96,
+        "bottom_desktop": 72,
+        "top_mobile": 56,
+        "bottom_mobile": 48,
+        "heading_desktop": 64,
+        "heading_mobile": 44
+      }
     },
     "team_specialists": {
       "type": "custom-team-specialists",
@@ -60,7 +108,24 @@
         "specialist3",
         "specialist4"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Your specialists",
+        "heading_tag": "h2",
+        "introduction": "Each project is staffed with the people it needs. Here's who you'll work with and what they handle.",
+        "card_heading_tag": "h3",
+        "card_heading_desktop": 28,
+        "card_heading_mobile": 28,
+        "background": "",
+        "text_color": "",
+        "portrait_background": "",
+        "accent_color": "",
+        "top_desktop": 24,
+        "bottom_desktop": 96,
+        "top_mobile": 24,
+        "bottom_mobile": 56,
+        "heading_desktop": 56,
+        "heading_mobile": 40
+      }
     },
     "team_process": {
       "type": "custom-team-process",
@@ -92,7 +157,22 @@
         "step2",
         "step3"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "What working with us looks like",
+        "heading_tag": "h2",
+        "card_heading_tag": "h3",
+        "card_heading_desktop": 18,
+        "card_heading_mobile": 18,
+        "background": "",
+        "text_color": "",
+        "card_background": "",
+        "top_desktop": 88,
+        "bottom_desktop": 88,
+        "top_mobile": 56,
+        "bottom_mobile": 56,
+        "heading_desktop": 56,
+        "heading_mobile": 40
+      }
     },
     "team_reviews": {
       "type": "custom-reviews",
@@ -110,7 +190,9 @@
           "type": "review",
           "settings": {
             "quote": "“Dan has been so good, professional, and easy to work with.”",
-            "company": "Ring Leader Games"
+            "name": "",
+            "company": "Ring Leader Games",
+            "role": ""
           }
         }
       },
@@ -121,11 +203,17 @@
       "settings": {
         "heading": "What clients say",
         "heading_tag": "h2",
+        "background": "",
+        "text_color": "",
+        "card_background": "#eef5ec",
+        "quote_color": "#1e3b2a",
         "heading_desktop": 44,
-        "card_background": "#EEF5EC",
-        "quote_color": "#1E3B2A",
+        "heading_mobile": 30,
+        "padding_desktop": 88,
+        "padding_mobile": 40,
+        "spacing": 32,
         "autoplay": false,
-        "padding_desktop": 88
+        "autoplay_seconds": 5
       }
     },
     "team_cta": {
