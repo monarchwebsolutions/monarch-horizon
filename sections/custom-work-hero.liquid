@@ -6,7 +6,13 @@
   --work-hero-text: {{ section.settings.text_color | default: '#FFFFFF' }};
   --work-hero-accent: {{ section.settings.accent_color | default: '#C8F0B8' }};
   --work-hero-intro: {{ section.settings.intro_color | default: '#D5E3D8' }};
-  --work-hero-ring: {{ section.settings.ring_color | default: '#26492F' }};
+  --work-wing-opacity: {{ section.settings.wing_opacity | default: 10 | divided_by: 100.0 }};
+  --work-wing-width: {{ section.settings.wing_width | default: 86 }}%;
+  --work-wing-top: {{ section.settings.wing_top | default: -26 }}%;
+  --work-wing-right: {{ section.settings.wing_right | default: -46 }}%;
+  --work-wing-mobile-width: {{ section.settings.wing_mobile_width | default: 166 }}%;
+  --work-wing-mobile-top: {{ section.settings.wing_mobile_top | default: -20 }}%;
+  --work-wing-mobile-right: {{ section.settings.wing_mobile_right | default: -100 }}%;
   --work-hero-desktop: {{ section.settings.heading_desktop }}px;
   --work-hero-mobile: {{ section.settings.heading_mobile }}px;
   --work-hero-top-desktop: {{ section.settings.top_desktop }}px;
@@ -14,7 +20,18 @@
   --work-hero-top-mobile: {{ section.settings.top_mobile }}px;
   --work-hero-bottom-mobile: {{ section.settings.bottom_mobile }}px;
 ">
-  <div class="custom-work-hero__ring" aria-hidden="true"></div>
+  <div class="custom-work-hero__wing" aria-hidden="true">
+    {% if section.settings.wing_image != blank %}
+      {% capture wing_sizes %}(max-width: 749px) {{ section.settings.wing_mobile_width | default: 166 }}vw, {{ section.settings.wing_width | default: 86 }}vw{% endcapture %}
+      {{
+        section.settings.wing_image
+        | image_url: width: 2400
+        | image_tag: widths: '480, 720, 960, 1200, 1600, 2000, 2400', sizes: wing_sizes, alt: ''
+      }}
+    {% else %}
+      <img src="{{ 'custom-hero-butterfly.png' | asset_url }}" width="622" height="789" alt="">
+    {% endif %}
+  </div>
   <div class="custom-work-hero__inner">
     {% if section.settings.eyebrow != blank %}
       <p class="custom-work-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
@@ -172,7 +189,88 @@
     {
       "type": "color",
       "id": "ring_color",
-      "label": "Ring colour"
+      "label": "Ring colour",
+      "info": "Legacy setting retained for saved values. The butterfly wing does not use this colour."
+    },
+    {
+      "type": "header",
+      "content": "Butterfly wing"
+    },
+    {
+      "type": "image_picker",
+      "id": "wing_image",
+      "label": "Butterfly image",
+      "info": "Leave empty to use the existing Monarch butterfly."
+    },
+    {
+      "type": "range",
+      "id": "wing_opacity",
+      "label": "Wing opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "wing_width",
+      "label": "Desktop wing width",
+      "min": 20,
+      "max": 220,
+      "step": 2,
+      "unit": "%",
+      "default": 86
+    },
+    {
+      "type": "range",
+      "id": "wing_top",
+      "label": "Desktop top offset",
+      "min": -140,
+      "max": 60,
+      "step": 2,
+      "unit": "%",
+      "default": -26
+    },
+    {
+      "type": "range",
+      "id": "wing_right",
+      "label": "Desktop right offset",
+      "min": -180,
+      "max": 20,
+      "step": 2,
+      "unit": "%",
+      "default": -46
+    },
+    {
+      "type": "range",
+      "id": "wing_mobile_width",
+      "label": "Mobile wing width",
+      "min": 20,
+      "max": 220,
+      "step": 2,
+      "unit": "%",
+      "default": 166
+    },
+    {
+      "type": "range",
+      "id": "wing_mobile_top",
+      "label": "Mobile top offset",
+      "min": -140,
+      "max": 60,
+      "step": 2,
+      "unit": "%",
+      "default": -20
+    },
+    {
+      "type": "range",
+      "id": "wing_mobile_right",
+      "label": "Mobile right offset",
+      "min": -180,
+      "max": 20,
+      "step": 2,
+      "unit": "%",
+      "default": -100
     }
   ],
   "presets": [

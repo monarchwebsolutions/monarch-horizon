@@ -6,16 +6,20 @@
   font-family: var(--font-body--family);
 }
 
-.custom-work-hero__ring {
+.custom-work-hero__wing {
   position: absolute;
-  top: -140px;
-  right: -180px;
-  box-sizing: border-box;
-  width: 620px;
-  height: 620px;
-  border: 120px solid var(--work-hero-ring);
-  border-radius: 50%;
+  inset-block-start: var(--work-wing-top);
+  right: var(--work-wing-right);
+  width: var(--work-wing-width);
+  opacity: var(--work-wing-opacity);
   pointer-events: none;
+  user-select: none;
+}
+
+.custom-work-hero__wing img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .custom-work-hero__inner {
@@ -62,6 +66,12 @@
 }
 
 @media (max-width: 749px) {
+  .custom-work-hero__wing {
+    inset-block-start: var(--work-wing-mobile-top);
+    right: var(--work-wing-mobile-right);
+    width: var(--work-wing-mobile-width);
+  }
+
   .custom-work-hero__inner {
     padding-block: var(--work-hero-top-mobile) var(--work-hero-bottom-mobile);
   }
