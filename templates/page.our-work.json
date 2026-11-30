@@ -27,7 +27,14 @@
         "text_color": "",
         "accent_color": "",
         "intro_color": "",
-        "ring_color": ""
+        "ring_color": "",
+        "wing_opacity": 10,
+        "wing_width": 86,
+        "wing_top": -26,
+        "wing_right": -46,
+        "wing_mobile_width": 166,
+        "wing_mobile_top": -20,
+        "wing_mobile_right": -100
       }
     },
     "work_projects": {
@@ -36,7 +43,7 @@
         "featured1": {
           "type": "featured",
           "settings": {
-            "image": "shopify://shop_images/craftmix.jpg",
+            "image": "shopify://shop_images/craftmix-thumbnail.jpg",
             "placeholder": "Craftmix storefront screenshot",
             "name": "Craftmix",
             "category": "BEVERAGE",
@@ -51,7 +58,7 @@
         "project2": {
           "type": "project",
           "settings": {
-            "image": "shopify://shop_images/craftmix.jpg",
+            "image": "shopify://shop_images/abc360-thumbnail.jpg",
             "placeholder": "ABC 360 Bar screenshot",
             "name": "ABC 360 Bar",
             "category": "FOOD & NUTRITION",
@@ -66,6 +73,7 @@
         "project3": {
           "type": "project",
           "settings": {
+            "image": "shopify://shop_images/StronGRR-thumbnail.jpg",
             "placeholder": "StronGRR screenshot",
             "name": "StronGRR",
             "category": "SUPPLEMENT",
@@ -80,6 +88,7 @@
         "project4": {
           "type": "project",
           "settings": {
+            "image": "shopify://shop_images/Keepshield-thumbnail.jpg",
             "placeholder": "Keepshield screenshot",
             "name": "Keepshield",
             "category": "",
@@ -94,6 +103,7 @@
         "project5": {
           "type": "project",
           "settings": {
+            "image": "shopify://shop_images/golp-thumbnail.jpg",
             "placeholder": "Golp screenshot",
             "name": "Golp",
             "category": "",
@@ -108,6 +118,7 @@
         "project6": {
           "type": "project",
           "settings": {
+            "image": "shopify://shop_images/pitchfit-thumbnail.jpg",
             "placeholder": "PitchFit screenshot",
             "name": "PitchFit",
             "category": "",
@@ -122,6 +133,7 @@
         "project7": {
           "type": "project",
           "settings": {
+            "image": "shopify://shop_images/superior-thumbnail.jpg",
             "placeholder": "Superior screenshot",
             "name": "Superior",
             "category": "",
