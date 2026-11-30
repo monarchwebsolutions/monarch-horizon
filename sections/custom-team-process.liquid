@@ -1,0 +1,251 @@
+{{ 'custom-team-process.css' | asset_url | stylesheet_tag }}
+
+{%- assign heading_id = 'TeamProcess-' | append: section.id -%}
+<section class="custom-team-process" aria-labelledby="{{ heading_id }}" style="
+    --team-process-background: {{ section.settings.background | default: '#EEF5EC' }};
+    --team-process-text: {{ section.settings.text_color | default: 'var(--color-foreground)' }};
+    --team-process-top: {{ section.settings.top_desktop }}px;
+    --team-process-bottom: {{ section.settings.bottom_desktop }}px;
+    --team-process-top-mobile: {{ section.settings.top_mobile }}px;
+    --team-process-bottom-mobile: {{ section.settings.bottom_mobile }}px;
+    --team-process-heading: {{ section.settings.heading_desktop }}px;
+    --team-process-heading-mobile: {{ section.settings.heading_mobile }}px;
+    --team-process-card: {{ section.settings.card_background | default: '#FFFFFF' }};
+    --team-process-card-heading: {{ section.settings.card_heading_desktop }}px;
+    --team-process-card-heading-mobile: {{ section.settings.card_heading_mobile }}px;
+">
+  <div class="custom-team-process__inner">
+    <{{ section.settings.heading_tag }} class="custom-team-process__heading" id="{{ heading_id }}">{{ section.settings.heading | escape }}</{{ section.settings.heading_tag }}>
+    <div class="custom-team-process__grid">
+      {% for block in section.blocks %}
+        <article class="custom-team-process__card" {{ block.shopify_attributes }}>
+          {% if block.settings.title != blank %}
+            <{{ section.settings.card_heading_tag }} class="custom-team-process__title">{{ block.settings.title | escape }}</{{ section.settings.card_heading_tag }}>
+          {% endif %}
+          {% if block.settings.description != blank %}
+            <p>{{ block.settings.description | escape | newline_to_br }}</p>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Custom Team process",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What working with us looks like"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading tag",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "card_heading_tag",
+      "label": "Card heading tag",
+      "default": "h3",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "card_heading_desktop",
+      "label": "Desktop card heading size",
+      "min": 14,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "card_heading_mobile",
+      "label": "Mobile card heading size",
+      "min": 14,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Section background"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Section text"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background"
+    },
+    {
+      "type": "range",
+      "id": "top_desktop",
+      "label": "Desktop top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "bottom_desktop",
+      "label": "Desktop bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "top_mobile",
+      "label": "Mobile top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "bottom_mobile",
+      "label": "Mobile bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "heading_desktop",
+      "label": "Desktop heading size",
+      "min": 24,
+      "max": 90,
+      "step": 1,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "heading_mobile",
+      "label": "Mobile heading size",
+      "min": 20,
+      "max": 70,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Process card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Team process",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "title": "Direct access to the founder",
+            "description": "You talk to the person leading your project, not an account manager passing messages along."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "A specialist for every step",
+            "description": "Design, development, QA and SEO are each handled by someone who does that work every day."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Support that doesn't stop at launch",
+            "description": "Training throughout the project and post-project maintenance once your store is live."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

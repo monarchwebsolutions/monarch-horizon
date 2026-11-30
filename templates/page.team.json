@@ -1,0 +1,170 @@
+{
+  "sections": {
+    "team_hero": {
+      "type": "custom-work-hero",
+      "settings": {
+        "eyebrow": "Team",
+        "heading": "The people",
+        "accent": "behind the work.",
+        "heading_tag": "h1",
+        "introduction": "Founder-led from first call to launch, with dedicated specialists at every step — so you always know who's working on your store."
+      }
+    },
+    "team_founder": {
+      "type": "custom-team-founder",
+      "settings": {}
+    },
+    "team_specialists": {
+      "type": "custom-team-specialists",
+      "blocks": {
+        "specialist1": {
+          "type": "specialist",
+          "settings": {
+            "placeholder": "Photo",
+            "name": "[Name]",
+            "role": "Design",
+            "bio": "[What they handle — e.g. page layouts, product page design, brand fit.]"
+          }
+        },
+        "specialist2": {
+          "type": "specialist",
+          "settings": {
+            "placeholder": "Photo",
+            "name": "[Name]",
+            "role": "Shopify development",
+            "bio": "[What they handle — e.g. theme build, custom sections, integrations.]"
+          }
+        },
+        "specialist3": {
+          "type": "specialist",
+          "settings": {
+            "placeholder": "Photo",
+            "name": "[Name]",
+            "role": "QA & testing",
+            "bio": "[What they handle — e.g. cross-device testing before launch.]"
+          }
+        },
+        "specialist4": {
+          "type": "specialist",
+          "settings": {
+            "placeholder": "Photo",
+            "name": "[Name]",
+            "role": "SEO & CRO",
+            "bio": "[What they handle — e.g. technical SEO, conversion audits.]"
+          }
+        }
+      },
+      "block_order": [
+        "specialist1",
+        "specialist2",
+        "specialist3",
+        "specialist4"
+      ],
+      "settings": {}
+    },
+    "team_process": {
+      "type": "custom-team-process",
+      "blocks": {
+        "step1": {
+          "type": "step",
+          "settings": {
+            "title": "Direct access to the founder",
+            "description": "You talk to the person leading your project, not an account manager passing messages along."
+          }
+        },
+        "step2": {
+          "type": "step",
+          "settings": {
+            "title": "A specialist for every step",
+            "description": "Design, development, QA and SEO are each handled by someone who does that work every day."
+          }
+        },
+        "step3": {
+          "type": "step",
+          "settings": {
+            "title": "Support that doesn't stop at launch",
+            "description": "Training throughout the project and post-project maintenance once your store is live."
+          }
+        }
+      },
+      "block_order": [
+        "step1",
+        "step2",
+        "step3"
+      ],
+      "settings": {}
+    },
+    "team_reviews": {
+      "type": "custom-reviews",
+      "blocks": {
+        "review1": {
+          "type": "review",
+          "settings": {
+            "quote": "“Daniel was a huge breath of fresh air.”",
+            "name": "Shandi Nichelle",
+            "company": "FREEWELL",
+            "role": "founder"
+          }
+        },
+        "review2": {
+          "type": "review",
+          "settings": {
+            "quote": "“Dan has been so good, professional, and easy to work with.”",
+            "company": "Ring Leader Games"
+          }
+        }
+      },
+      "block_order": [
+        "review1",
+        "review2"
+      ],
+      "settings": {
+        "heading": "What clients say",
+        "heading_tag": "h2",
+        "heading_desktop": 44,
+        "card_background": "#EEF5EC",
+        "quote_color": "#1E3B2A",
+        "autoplay": false,
+        "padding_desktop": 88
+      }
+    },
+    "team_cta": {
+      "type": "custom-final-cta",
+      "settings": {
+        "centre_content_mobile": false,
+        "heading": "Let's build what's next.",
+        "heading_tag": "h2",
+        "paragraph": "",
+        "booking_label": "Book a call",
+        "booking_link": "/#book",
+        "contact_label": "Get in touch",
+        "contact_link": "",
+        "booking_background": "#c8f0b8",
+        "booking_text": "#1e3b2a",
+        "booking_border": "#c8f0b8",
+        "booking_hover_background": "",
+        "booking_hover_text": "",
+        "contact_background": "",
+        "contact_text": "#ffffff",
+        "contact_border": "#ffffff",
+        "contact_hover_background": "",
+        "contact_hover_text": "",
+        "background": "#44774f",
+        "text_color": "#ffffff",
+        "heading_desktop": 60,
+        "heading_mobile": 40,
+        "padding_desktop": 72,
+        "padding_mobile": 56,
+        "spacing": 24
+      }
+    }
+  },
+  "order": [
+    "team_hero",
+    "team_founder",
+    "team_specialists",
+    "team_process",
+    "team_reviews",
+    "team_cta"
+  ]
+}

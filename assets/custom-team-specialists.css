@@ -1,0 +1,108 @@
+.custom-team-specialists {
+  background: var(--team-specialists-background);
+  color: var(--team-specialists-text);
+  font-family: var(--font-body--family);
+}
+
+.custom-team-specialists__inner {
+  box-sizing: border-box;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: var(--team-specialists-top) 24px var(--team-specialists-bottom);
+  overflow-wrap: anywhere;
+}
+
+.custom-team-specialists__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-block-end: 40px;
+}
+
+.custom-team-specialists__heading {
+  margin: 0;
+  color: inherit;
+  font: var(--font-heading--weight) clamp(var(--team-specialists-heading-mobile), 5vw, var(--team-specialists-heading)) / 1 var(--font-heading--family);
+  text-transform: none;
+}
+
+.custom-team-specialists__header p,
+.custom-team-specialists__card p {
+  margin: 0;
+}
+
+.custom-team-specialists__header p,
+.custom-team-specialists .custom-team-specialists__bio {
+  color: color-mix(in srgb, var(--team-specialists-text) 84%, transparent);
+  line-height: 1.6;
+}
+
+.custom-team-specialists__header p {
+  max-width: 420px;
+  font-size: 15px;
+}
+
+.custom-team-specialists__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 32px 20px;
+}
+
+.custom-team-specialists__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.custom-team-specialists__portrait {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--team-specialists-portrait);
+  color: #4a5c50;
+  font-size: 14px;
+}
+
+.custom-team-specialists__portrait img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.custom-team-specialists__name {
+  margin: 6px 0 0;
+  color: inherit;
+  font: var(--font-heading--weight) var(--team-specialists-card-heading) / 1.1 var(--font-heading--family);
+  text-transform: none;
+}
+
+.custom-team-specialists .custom-team-specialists__role {
+  color: var(--team-specialists-accent);
+  font: var(--font-subheading--weight) 12px / 1.4 var(--font-body--family);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.custom-team-specialists__bio {
+  font-size: 14px;
+}
+
+@media (max-width: 749px) {
+  .custom-team-specialists__inner {
+    padding-block: var(--team-specialists-top-mobile) var(--team-specialists-bottom-mobile);
+  }
+
+  .custom-team-specialists__heading {
+    font-size: var(--team-specialists-heading-mobile);
+  }
+
+  .custom-team-specialists__name {
+    font-size: var(--team-specialists-card-heading-mobile);
+  }
+}

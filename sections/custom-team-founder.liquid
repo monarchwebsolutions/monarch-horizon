@@ -1,0 +1,238 @@
+{{ 'custom-team-founder.css' | asset_url | stylesheet_tag }}
+
+{%- assign heading_id = 'TeamFounder-' | append: section.id -%}
+<section class="custom-team-founder"{% if section.settings.name != blank %} aria-labelledby="{{ heading_id }}"{% endif %} style="
+    --team-founder-background: {{ section.settings.background | default: 'var(--color-background)' }};
+    --team-founder-text: {{ section.settings.text_color | default: 'var(--color-foreground)' }};
+    --team-founder-top: {{ section.settings.top_desktop }}px;
+    --team-founder-bottom: {{ section.settings.bottom_desktop }}px;
+    --team-founder-top-mobile: {{ section.settings.top_mobile }}px;
+    --team-founder-bottom-mobile: {{ section.settings.bottom_mobile }}px;
+    --team-founder-heading: {{ section.settings.heading_desktop }}px;
+    --team-founder-heading-mobile: {{ section.settings.heading_mobile }}px;
+    --team-founder-portrait: {{ section.settings.portrait_background | default: '#E6EFE7' }};
+    --team-founder-quote: {{ section.settings.quote_background | default: '#EEF5EC' }};
+    --team-founder-accent: {{ section.settings.accent_color | default: '#44774F' }};
+">
+  <div class="custom-team-founder__inner">
+    <div class="custom-team-founder__portrait">
+      {% if section.settings.image != blank %}
+        {{
+          section.settings.image
+          | image_url: width: 1200
+          | image_tag: widths: '320, 440, 640, 880, 1200', sizes: '(max-width: 488px) calc(100vw - 48px), 440px', loading: 'lazy'
+        }}
+      {% else %}
+        <span>{{ section.settings.placeholder | escape }}</span>
+      {% endif %}
+    </div>
+    <div class="custom-team-founder__copy">
+      {% if section.settings.eyebrow != blank %}
+        <p class="custom-team-founder__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      {% if section.settings.name != blank %}
+        <{{ section.settings.heading_tag }} class="custom-team-founder__heading" id="{{ heading_id }}">{{ section.settings.name | escape }}</{{ section.settings.heading_tag }}>
+      {% endif %}
+      {% if section.settings.role != blank %}
+        <p class="custom-team-founder__eyebrow">{{ section.settings.role | escape }}</p>
+      {% endif %}
+      {% if section.settings.bio_one != blank %}
+        <p class="custom-team-founder__bio">{{ section.settings.bio_one | escape | newline_to_br }}</p>
+      {% endif %}
+      {% if section.settings.bio_two != blank %}
+        <p class="custom-team-founder__bio">{{ section.settings.bio_two | escape | newline_to_br }}</p>
+      {% endif %}
+      {% if section.settings.quote != blank %}
+        <figure class="custom-team-founder__testimonial">
+          <blockquote>{{ section.settings.quote | escape | newline_to_br }}</blockquote>
+          {% if section.settings.attribution != blank %}
+            <figcaption>{{ section.settings.attribution | escape }}</figcaption>
+          {% endif %}
+        </figure>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Custom Team founder",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Founder"
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "Name",
+      "default": "Daniel [Surname]"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Name heading tag",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "role",
+      "label": "Role"
+    },
+    {
+      "type": "textarea",
+      "id": "bio_one",
+      "label": "First biography paragraph",
+      "default": "[Short founder bio — background, how long working with Shopify and CPG brands, and why Monarch was started.]"
+    },
+    {
+      "type": "textarea",
+      "id": "bio_two",
+      "label": "Second biography paragraph",
+      "default": "[What Daniel personally handles on every project, e.g. strategy, design direction, client contact.]"
+    },
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Testimonial",
+      "default": "“Daniel was a huge breath of fresh air.”"
+    },
+    {
+      "type": "text",
+      "id": "attribution",
+      "label": "Testimonial attribution",
+      "default": "Shandi Nichelle, FREEWELL founder"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Portrait",
+      "info": "Recommended size: 880 × 1100 px (4:5). Keep the subject within the portrait crop."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Portrait placeholder label",
+      "default": "Founder portrait"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Section background"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Section text"
+    },
+    {
+      "type": "color",
+      "id": "portrait_background",
+      "label": "Portrait background"
+    },
+    {
+      "type": "color",
+      "id": "quote_background",
+      "label": "Testimonial background"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Eyebrow and role colour"
+    },
+    {
+      "type": "range",
+      "id": "top_desktop",
+      "label": "Desktop top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "bottom_desktop",
+      "label": "Desktop bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "top_mobile",
+      "label": "Mobile top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "bottom_mobile",
+      "label": "Mobile bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "heading_desktop",
+      "label": "Desktop heading size",
+      "min": 24,
+      "max": 90,
+      "step": 1,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "heading_mobile",
+      "label": "Mobile heading size",
+      "min": 20,
+      "max": 70,
+      "step": 1,
+      "unit": "px",
+      "default": 44
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Team founder"
+    }
+  ]
+}
+{% endschema %}

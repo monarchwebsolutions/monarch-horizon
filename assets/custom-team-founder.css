@@ -1,0 +1,110 @@
+.custom-team-founder {
+  background: var(--team-founder-background);
+  color: var(--team-founder-text);
+  font-family: var(--font-body--family);
+}
+
+.custom-team-founder__inner {
+  box-sizing: border-box;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: var(--team-founder-top) 24px var(--team-founder-bottom);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px;
+  overflow-wrap: anywhere;
+}
+
+.custom-team-founder__portrait {
+  display: grid;
+  place-items: center;
+  flex: 1 1 360px;
+  width: 100%;
+  min-width: 0;
+  max-width: 440px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--team-founder-portrait);
+  color: #4a5c50;
+  font-size: 14px;
+  text-align: center;
+}
+
+.custom-team-founder__portrait img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.custom-team-founder__copy {
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.custom-team-founder__copy > * {
+  margin: 0;
+}
+
+.custom-team-founder__eyebrow {
+  color: var(--team-founder-accent);
+  font: var(--font-subheading--weight) 12px / 1.4 var(--font-body--family);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.custom-team-founder__heading {
+  color: inherit;
+  font: var(--font-heading--weight) clamp(var(--team-founder-heading-mobile), 5vw, var(--team-founder-heading)) / 1 var(--font-heading--family);
+  text-transform: none;
+}
+
+.custom-team-founder .custom-team-founder__bio {
+  color: color-mix(in srgb, var(--team-founder-text) 84%, transparent);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.custom-team-founder .custom-team-founder__testimonial {
+  margin-block-start: 8px;
+  padding: 24px 28px;
+  border-radius: 10px;
+  background: var(--team-founder-quote);
+}
+
+.custom-team-founder__testimonial blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font: italic var(--font-heading--weight) 26px / 1.25 var(--font-heading--family);
+}
+
+.custom-team-founder__testimonial figcaption {
+  margin-block-start: 12px;
+  font-size: 13px;
+  font-weight: var(--font-subheading--weight);
+}
+
+@media (max-width: 749px) {
+  .custom-team-founder__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+    padding-block: var(--team-founder-top-mobile) var(--team-founder-bottom-mobile);
+  }
+
+  .custom-team-founder__portrait,
+  .custom-team-founder__copy {
+    flex: none;
+  }
+
+  .custom-team-founder__heading {
+    font-size: var(--team-founder-heading-mobile);
+  }
+}

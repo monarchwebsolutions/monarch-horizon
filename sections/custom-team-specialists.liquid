@@ -1,0 +1,315 @@
+{{ 'custom-team-specialists.css' | asset_url | stylesheet_tag }}
+
+{%- assign heading_id = 'TeamSpecialists-' | append: section.id -%}
+<section class="custom-team-specialists" aria-labelledby="{{ heading_id }}" style="
+    --team-specialists-background: {{ section.settings.background | default: 'var(--color-background)' }};
+    --team-specialists-text: {{ section.settings.text_color | default: 'var(--color-foreground)' }};
+    --team-specialists-top: {{ section.settings.top_desktop }}px;
+    --team-specialists-bottom: {{ section.settings.bottom_desktop }}px;
+    --team-specialists-top-mobile: {{ section.settings.top_mobile }}px;
+    --team-specialists-bottom-mobile: {{ section.settings.bottom_mobile }}px;
+    --team-specialists-heading: {{ section.settings.heading_desktop }}px;
+    --team-specialists-heading-mobile: {{ section.settings.heading_mobile }}px;
+    --team-specialists-portrait: {{ section.settings.portrait_background | default: '#E6EFE7' }};
+    --team-specialists-accent: {{ section.settings.accent_color | default: '#44774F' }};
+    --team-specialists-card-heading: {{ section.settings.card_heading_desktop }}px;
+    --team-specialists-card-heading-mobile: {{ section.settings.card_heading_mobile }}px;
+">
+  <div class="custom-team-specialists__inner">
+    <div class="custom-team-specialists__header">
+      <{{ section.settings.heading_tag }} class="custom-team-specialists__heading" id="{{ heading_id }}">{{ section.settings.heading | escape }}</{{ section.settings.heading_tag }}>
+      {% if section.settings.introduction != blank %}
+        <p>{{ section.settings.introduction | escape | newline_to_br }}</p>
+      {% endif %}
+    </div>
+    <div class="custom-team-specialists__grid">
+      {% for block in section.blocks %}
+        {% assign person = block.settings %}
+        <article class="custom-team-specialists__card" {{ block.shopify_attributes }}>
+          <div class="custom-team-specialists__portrait">
+            {% if person.image != blank %}
+              {{
+                person.image
+                | image_url: width: 1200
+                | image_tag: widths: '240, 360, 480, 640, 800, 1200', sizes: '(max-width: 547px) calc(100vw - 48px), (max-width: 807px) 50vw, (max-width: 1067px) 33vw, 253px', loading: 'lazy'
+              }}
+            {% else %}
+              <span>{{ person.placeholder | escape }}</span>
+            {% endif %}
+          </div>
+          {% if person.name != blank %}
+            <{{ section.settings.card_heading_tag }} class="custom-team-specialists__name">{{ person.name | escape }}</{{ section.settings.card_heading_tag }}>
+          {% endif %}
+          {% if person.role != blank %}
+            <p class="custom-team-specialists__role">{{ person.role | escape }}</p>
+          {% endif %}
+          {% if person.bio != blank %}
+            <p class="custom-team-specialists__bio">{{ person.bio | escape | newline_to_br }}</p>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Custom Team specialists",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your specialists"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading tag",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        }
+      ]
+    },
+    {
+      "type": "textarea",
+      "id": "introduction",
+      "label": "Introduction",
+      "default": "Each project is staffed with the people it needs. Here's who you'll work with and what they handle."
+    },
+    {
+      "type": "select",
+      "id": "card_heading_tag",
+      "label": "Specialist name heading tag",
+      "default": "h3",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "card_heading_desktop",
+      "label": "Desktop name size",
+      "min": 18,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "card_heading_mobile",
+      "label": "Mobile name size",
+      "min": 18,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Section background"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Section text"
+    },
+    {
+      "type": "color",
+      "id": "portrait_background",
+      "label": "Portrait background"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Role colour"
+    },
+    {
+      "type": "range",
+      "id": "top_desktop",
+      "label": "Desktop top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "bottom_desktop",
+      "label": "Desktop bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "top_mobile",
+      "label": "Mobile top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "bottom_mobile",
+      "label": "Mobile bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "heading_desktop",
+      "label": "Desktop heading size",
+      "min": 24,
+      "max": 90,
+      "step": 1,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "heading_mobile",
+      "label": "Mobile heading size",
+      "min": 20,
+      "max": 70,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "specialist",
+      "name": "Specialist",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Portrait",
+          "info": "Recommended size: 1200 × 1200 px (1:1)."
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Photo placeholder label",
+          "default": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Role"
+        },
+        {
+          "type": "textarea",
+          "id": "bio",
+          "label": "Biography"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Team specialists",
+      "blocks": [
+        {
+          "type": "specialist",
+          "settings": {
+            "placeholder": "Photo",
+            "name": "[Name]",
+            "role": "Design",
+            "bio": "[What they handle — e.g. page layouts, product page design, brand fit.]"
+          }
+        },
+        {
+          "type": "specialist",
+          "settings": {
+            "placeholder": "Photo",
+            "name": "[Name]",
+            "role": "Shopify development",
+            "bio": "[What they handle — e.g. theme build, custom sections, integrations.]"
+          }
+        },
+        {
+          "type": "specialist",
+          "settings": {
+            "placeholder": "Photo",
+            "name": "[Name]",
+            "role": "QA & testing",
+            "bio": "[What they handle — e.g. cross-device testing before launch.]"
+          }
+        },
+        {
+          "type": "specialist",
+          "settings": {
+            "placeholder": "Photo",
+            "name": "[Name]",
+            "role": "SEO & CRO",
+            "bio": "[What they handle — e.g. technical SEO, conversion audits.]"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
