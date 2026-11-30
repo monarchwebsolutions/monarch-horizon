@@ -1,8 +1,34 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "work_hero": {
       "type": "custom-work-hero",
-      "settings": {}
+      "settings": {
+        "eyebrow": "Our work",
+        "heading": "Good products.",
+        "accent": "Better storefronts.",
+        "heading_tag": "h1",
+        "introduction": "Shopify builds, rebuilds and campaign pages for ambitious CPG brands — designed to help shoppers understand the product and buy with confidence.",
+        "heading_desktop": 88,
+        "heading_mobile": 48,
+        "top_desktop": 96,
+        "top_mobile": 64,
+        "bottom_desktop": 104,
+        "bottom_mobile": 64,
+        "background": "",
+        "text_color": "",
+        "accent_color": "",
+        "intro_color": "",
+        "ring_color": ""
+      }
     },
     "work_projects": {
       "type": "custom-work-projects",
@@ -10,60 +36,99 @@
         "featured1": {
           "type": "featured",
           "settings": {
-            "name": "Craftmix",
             "placeholder": "Craftmix storefront screenshot",
+            "name": "Craftmix",
             "category": "BEVERAGE",
             "headline": "A Shopify rebuild that also supports new offers.",
             "description": "We rebuilt the storefront and later developed dedicated campaign pages for cocktail and mocktail mixes and hydration products. Each campaign had a landing page where shoppers could understand the product, see the trial offer, and learn how the subscription works.",
-            "tags": "Rebuild\nCampaign pages\nSubscriptions"
+            "tags": "Rebuild\nCampaign pages\nSubscriptions",
+            "url": "",
+            "link_label": "Visit the live store",
+            "heading_tag": "h2"
           }
         },
         "project2": {
           "type": "project",
           "settings": {
-            "name": "ABC 360 Bar",
             "placeholder": "ABC 360 Bar screenshot",
+            "name": "ABC 360 Bar",
             "category": "FOOD & NUTRITION",
             "headline": "A storefront built to help shoppers choose their first box.",
-            "description": "We launched a Shopify store for a protein meal bar brand with multiple flavors, pack sizes, and a variety sampler. Shoppers can compare the options and start with a sampler before committing to a full box."
+            "description": "We launched a Shopify store for a protein meal bar brand with multiple flavors, pack sizes, and a variety sampler. Shoppers can compare the options and start with a sampler before committing to a full box.",
+            "tags": "",
+            "url": "",
+            "link_label": "Visit the live store",
+            "heading_tag": "h3"
           }
         },
         "project3": {
           "type": "project",
           "settings": {
-            "name": "StronGRR",
             "placeholder": "StronGRR screenshot",
+            "name": "StronGRR",
             "category": "SUPPLEMENT",
             "headline": "A Shopify landing page that also supports new offers.",
-            "description": "We developed dedicated campaign pages for performance supplement products. Each campaign had a landing page where shoppers could understand the product, see the trial offer, and learn how the subscription works."
+            "description": "We developed dedicated campaign pages for performance supplement products. Each campaign had a landing page where shoppers could understand the product, see the trial offer, and learn how the subscription works.",
+            "tags": "",
+            "url": "",
+            "link_label": "Visit the live store",
+            "heading_tag": "h3"
           }
         },
         "project4": {
           "type": "project",
           "settings": {
+            "placeholder": "Keepshield screenshot",
             "name": "Keepshield",
-            "placeholder": "Keepshield screenshot"
+            "category": "",
+            "headline": "",
+            "description": "",
+            "tags": "",
+            "url": "",
+            "link_label": "Visit the live store",
+            "heading_tag": "h3"
           }
         },
         "project5": {
           "type": "project",
           "settings": {
+            "placeholder": "Golp screenshot",
             "name": "Golp",
-            "placeholder": "Golp screenshot"
+            "category": "",
+            "headline": "",
+            "description": "",
+            "tags": "",
+            "url": "",
+            "link_label": "Visit the live store",
+            "heading_tag": "h3"
           }
         },
         "project6": {
           "type": "project",
           "settings": {
+            "placeholder": "PitchFit screenshot",
             "name": "PitchFit",
-            "placeholder": "PitchFit screenshot"
+            "category": "",
+            "headline": "",
+            "description": "",
+            "tags": "",
+            "url": "",
+            "link_label": "Visit the live store",
+            "heading_tag": "h3"
           }
         },
         "project7": {
           "type": "project",
           "settings": {
+            "placeholder": "Superior screenshot",
             "name": "Superior",
-            "placeholder": "Superior screenshot"
+            "category": "",
+            "headline": "",
+            "description": "",
+            "tags": "",
+            "url": "",
+            "link_label": "Visit the live store",
+            "heading_tag": "h3"
           }
         }
       },
@@ -76,7 +141,20 @@
         "project6",
         "project7"
       ],
-      "settings": {}
+      "settings": {
+        "featured_label": "Featured project",
+        "background": "",
+        "text_color": "",
+        "featured_background": "",
+        "featured_placeholder": "",
+        "grid_placeholder": "",
+        "top_desktop": 72,
+        "top_mobile": 40,
+        "bottom_desktop": 96,
+        "bottom_mobile": 56,
+        "gap_desktop": 64,
+        "gap_mobile": 40
+      }
     },
     "work_stats": {
       "type": "custom-work-stats",
@@ -108,29 +186,46 @@
         "stat2",
         "stat3"
       ],
-      "settings": {}
+      "settings": {
+        "alignment": "center",
+        "background": "{{ settings.color_palette.color6 }}",
+        "card_background": "",
+        "value_color": "",
+        "label_color": "",
+        "top_desktop": 0,
+        "top_mobile": 0,
+        "bottom_desktop": 112,
+        "bottom_mobile": 64
+      }
     },
     "work_cta": {
       "type": "custom-final-cta",
       "settings": {
+        "centre_content_mobile": false,
         "heading": "Let's build what's next.",
         "heading_tag": "h2",
+        "paragraph": "",
         "booking_label": "Book a call",
         "booking_link": "/#book",
         "contact_label": "Get in touch",
         "contact_link": "",
-        "background": "#44774F",
-        "text_color": "#FFFFFF",
+        "booking_background": "#c8f0b8",
+        "booking_text": "#1e3b2a",
+        "booking_border": "#c8f0b8",
+        "booking_hover_background": "",
+        "booking_hover_text": "",
+        "contact_background": "",
+        "contact_text": "#ffffff",
+        "contact_border": "#ffffff",
+        "contact_hover_background": "",
+        "contact_hover_text": "",
+        "background": "#44774f",
+        "text_color": "#ffffff",
         "heading_desktop": 60,
         "heading_mobile": 40,
         "padding_desktop": 72,
         "padding_mobile": 56,
-        "spacing": 24,
-        "booking_background": "#C8F0B8",
-        "booking_text": "#1E3B2A",
-        "booking_border": "#C8F0B8",
-        "contact_text": "#FFFFFF",
-        "contact_border": "#FFFFFF"
+        "spacing": 24
       }
     }
   },
