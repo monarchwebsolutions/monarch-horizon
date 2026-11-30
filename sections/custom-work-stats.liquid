@@ -1,0 +1,156 @@
+{{ 'custom-work-stats.css' | asset_url | stylesheet_tag }}
+
+<section class="custom-work-stats" style="
+  --work-stats-background: {{ section.settings.background | default: 'var(--color-background)' }};
+  --work-stats-card: {{ section.settings.card_background | default: '#44774F' }};
+  --work-stats-value: {{ section.settings.value_color | default: '#FFFFFF' }};
+  --work-stats-label: {{ section.settings.label_color | default: '#FFFFFF' }};
+  --work-stats-alignment: {{ section.settings.alignment | default: 'center' }};
+  --work-stats-top-desktop: {{ section.settings.top_desktop }}px;
+  --work-stats-top-mobile: {{ section.settings.top_mobile }}px;
+  --work-stats-bottom-desktop: {{ section.settings.bottom_desktop }}px;
+  --work-stats-bottom-mobile: {{ section.settings.bottom_mobile }}px;
+">
+  <ul class="custom-work-stats__grid" role="list">
+    {% for block in section.blocks %}
+      <li class="custom-work-stats__card" {{ block.shopify_attributes }}>
+        {% if block.settings.value != blank %}<span class="custom-work-stats__value">{{ block.settings.value | escape }}</span>{% endif %}
+        {% if block.settings.label != blank %}<span class="custom-work-stats__label">{{ block.settings.label | escape }}</span>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Custom Work stats",
+  "settings": [
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Card text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Centre"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Section background"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background"
+    },
+    {
+      "type": "color",
+      "id": "value_color",
+      "label": "Value colour"
+    },
+    {
+      "type": "color",
+      "id": "label_color",
+      "label": "Label colour"
+    },
+    {
+      "type": "range",
+      "id": "top_desktop",
+      "label": "Desktop top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "top_mobile",
+      "label": "Mobile top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "bottom_desktop",
+      "label": "Desktop bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 112
+    },
+    {
+      "type": "range",
+      "id": "bottom_mobile",
+      "label": "Mobile bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Work stats",
+      "blocks": [
+        {
+          "type": "stat",
+          "settings": {
+            "value": "200+",
+            "label": "Projects Delivered"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "Up to 8%",
+            "label": "Store Conversion Rates"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "97%",
+            "label": "5-Star Reviews"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

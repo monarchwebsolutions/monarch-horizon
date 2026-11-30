@@ -1,0 +1,184 @@
+{{ 'custom-work-hero.css' | asset_url | stylesheet_tag }}
+
+{%- assign title_id = 'CustomWorkTitle-' | append: section.id -%}
+<section class="custom-work-hero" aria-labelledby="{{ title_id }}" style="
+  --work-hero-background: {{ section.settings.background | default: '#1E3B2A' }};
+  --work-hero-text: {{ section.settings.text_color | default: '#FFFFFF' }};
+  --work-hero-accent: {{ section.settings.accent_color | default: '#C8F0B8' }};
+  --work-hero-intro: {{ section.settings.intro_color | default: '#D5E3D8' }};
+  --work-hero-ring: {{ section.settings.ring_color | default: '#26492F' }};
+  --work-hero-desktop: {{ section.settings.heading_desktop }}px;
+  --work-hero-mobile: {{ section.settings.heading_mobile }}px;
+  --work-hero-top-desktop: {{ section.settings.top_desktop }}px;
+  --work-hero-bottom-desktop: {{ section.settings.bottom_desktop }}px;
+  --work-hero-top-mobile: {{ section.settings.top_mobile }}px;
+  --work-hero-bottom-mobile: {{ section.settings.bottom_mobile }}px;
+">
+  <div class="custom-work-hero__ring" aria-hidden="true"></div>
+  <div class="custom-work-hero__inner">
+    {% if section.settings.eyebrow != blank %}
+      <p class="custom-work-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {% endif %}
+    <{{ section.settings.heading_tag }} class="custom-work-hero__heading" id="{{ title_id }}">
+      {{ section.settings.heading | escape }}
+      {% if section.settings.accent != blank %}<em>{{ section.settings.accent | escape }}</em>{% endif %}
+    </{{ section.settings.heading_tag }}>
+    {% if section.settings.introduction != blank %}
+      <p class="custom-work-hero__intro">{{ section.settings.introduction | escape | newline_to_br }}</p>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Custom Work hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Our work"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Good products."
+    },
+    {
+      "type": "text",
+      "id": "accent",
+      "label": "Italic phrase",
+      "default": "Better storefronts."
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "textarea",
+      "id": "introduction",
+      "label": "Introduction",
+      "default": "Shopify builds, rebuilds and campaign pages for ambitious CPG brands — designed to help shoppers understand the product and buy with confidence."
+    },
+    {
+      "type": "range",
+      "id": "heading_desktop",
+      "label": "Desktop heading size",
+      "min": 48,
+      "max": 120,
+      "step": 1,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "heading_mobile",
+      "label": "Mobile heading size",
+      "min": 24,
+      "max": 72,
+      "step": 1,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "top_desktop",
+      "label": "Desktop top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "top_mobile",
+      "label": "Mobile top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "bottom_desktop",
+      "label": "Desktop bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 104
+    },
+    {
+      "type": "range",
+      "id": "bottom_mobile",
+      "label": "Mobile bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background colour"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Heading colour"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent colour"
+    },
+    {
+      "type": "color",
+      "id": "intro_color",
+      "label": "Introduction colour"
+    },
+    {
+      "type": "color",
+      "id": "ring_color",
+      "label": "Ring colour"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Work hero"
+    }
+  ]
+}
+{% endschema %}

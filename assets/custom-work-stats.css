@@ -1,0 +1,43 @@
+.custom-work-stats {
+  background: var(--work-stats-background);
+  font-family: var(--font-body--family);
+}
+
+.custom-work-stats__grid {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--work-stats-top-desktop) 24px var(--work-stats-bottom-desktop);
+  list-style: none;
+}
+
+.custom-work-stats__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 40px 24px;
+  border-radius: 6px;
+  background: var(--work-stats-card);
+  text-align: var(--work-stats-alignment);
+  overflow-wrap: anywhere;
+}
+
+.custom-work-stats__value {
+  color: var(--work-stats-value);
+  font: var(--font-heading--weight) 72px / 1 var(--font-heading--family);
+}
+
+.custom-work-stats__label {
+  color: var(--work-stats-label);
+  font-size: 13px;
+  font-weight: var(--font-subheading--weight);
+}
+
+@media (max-width: 749px) {
+  .custom-work-stats__grid {
+    padding-block: var(--work-stats-top-mobile) var(--work-stats-bottom-mobile);
+  }
+}

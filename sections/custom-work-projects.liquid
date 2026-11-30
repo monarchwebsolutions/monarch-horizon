@@ -1,0 +1,419 @@
+{{ 'custom-work-projects.css' | asset_url | stylesheet_tag }}
+
+{%- assign groups = 'featured,project' | split: ',' -%}
+<section class="custom-work-projects" style="
+  --work-projects-background: {{ section.settings.background | default: 'var(--color-background)' }};
+  --work-projects-text: {{ section.settings.text_color | default: 'var(--color-foreground)' }};
+  --work-projects-featured: {{ section.settings.featured_background | default: '#EEF5EC' }};
+  --work-projects-featured-image: {{ section.settings.featured_placeholder | default: '#D9E8DA' }};
+  --work-projects-grid-image: {{ section.settings.grid_placeholder | default: '#E6EFE7' }};
+  --work-projects-top-desktop: {{ section.settings.top_desktop }}px;
+  --work-projects-top-mobile: {{ section.settings.top_mobile }}px;
+  --work-projects-bottom-desktop: {{ section.settings.bottom_desktop }}px;
+  --work-projects-bottom-mobile: {{ section.settings.bottom_mobile }}px;
+  --work-projects-gap-desktop: {{ section.settings.gap_desktop }}px;
+  --work-projects-gap-mobile: {{ section.settings.gap_mobile }}px;
+">
+  <div class="custom-work-projects__inner">
+    {% for group in groups %}
+      {% assign entries = section.blocks | where: 'type', group %}
+      {% if entries.size > 0 %}
+        <div class="custom-work-projects__group custom-work-projects__group--{{ group }}">
+          {% for block in entries %}
+            {% liquid
+              assign settings_for_project = block.settings
+              assign project_tag = settings_for_project.heading_tag
+              if group == 'featured'
+                assign project_tag = project_tag | default: 'h2'
+                assign image_sizes = '(max-width: 749px) 90vw, 550px'
+              else
+                assign project_tag = project_tag | default: 'h3'
+                assign image_sizes = '(max-width: 660px) 90vw, (max-width: 1010px) 48vw, 355px'
+              endif
+              assign project_tags = settings_for_project.tags | newline_to_br | split: '<br />'
+              assign project_url = settings_for_project.url | strip
+            %}
+            <article class="custom-work-projects__card" {{ block.shopify_attributes }}>
+              <div class="custom-work-projects__media">
+                {% if settings_for_project.image != blank %}
+                  {{
+                    settings_for_project.image
+                    | image_url: width: 1440
+                    | image_tag: widths: '320, 480, 640, 800, 1080, 1440', sizes: image_sizes, loading: 'lazy'
+                  }}
+                {% elsif settings_for_project.placeholder != blank %}
+                  <span>{{ settings_for_project.placeholder | escape }}</span>
+                {% endif %}
+              </div>
+              <div class="custom-work-projects__copy">
+                {% if group == 'featured' and section.settings.featured_label != blank %}
+                  <p class="custom-work-projects__eyebrow">{{ section.settings.featured_label | escape }}</p>
+                {% endif %}
+                {% if settings_for_project.name != blank or settings_for_project.category != blank %}
+                  <{{ project_tag }} class="custom-work-projects__name">
+                    {{ settings_for_project.name | escape }}
+                    {% if settings_for_project.category != blank %}
+                      <span class="custom-work-projects__category">{% if settings_for_project.name != blank %}/ {% endif %}{{ settings_for_project.category | escape }}</span>
+                    {% endif %}
+                  </{{ project_tag }}>
+                {% endif %}
+                {% if settings_for_project.headline != blank %}
+                  <p class="custom-work-projects__headline">{{ settings_for_project.headline | escape }}</p>
+                {% endif %}
+                {% if settings_for_project.description != blank %}
+                  <p class="custom-work-projects__description">{{ settings_for_project.description | escape | newline_to_br }}</p>
+                {% endif %}
+                {% if settings_for_project.tags != blank %}
+                  <ul class="custom-work-projects__tags" role="list">
+                    {% for entry in project_tags %}
+                      {% assign project_label = entry | strip %}
+                      {% if project_label != blank %}<li>{{ project_label | escape }}</li>{% endif %}
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+                {% if project_url != blank and project_url != '#' and settings_for_project.link_label != blank %}
+                  <a class="custom-work-projects__link" href="{{ project_url | escape }}">{{ settings_for_project.link_label | escape }}</a>
+                {% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Custom Work projects",
+  "settings": [
+    {
+      "type": "text",
+      "id": "featured_label",
+      "label": "Featured label",
+      "default": "Featured project"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Section background"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Section text"
+    },
+    {
+      "type": "color",
+      "id": "featured_background",
+      "label": "Featured panel background"
+    },
+    {
+      "type": "color",
+      "id": "featured_placeholder",
+      "label": "Featured image background"
+    },
+    {
+      "type": "color",
+      "id": "grid_placeholder",
+      "label": "Grid image background"
+    },
+    {
+      "type": "range",
+      "id": "top_desktop",
+      "label": "Desktop top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "top_mobile",
+      "label": "Mobile top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "bottom_desktop",
+      "label": "Desktop bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "bottom_mobile",
+      "label": "Mobile bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "gap_desktop",
+      "label": "Desktop space between groups",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "label": "Mobile space between groups",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "featured",
+      "name": "Featured project",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Project image"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Image placeholder label"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Category"
+        },
+        {
+          "type": "text",
+          "id": "headline",
+          "label": "Headline"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "textarea",
+          "id": "tags",
+          "label": "Tags, one per line"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Project URL"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Visit the live store"
+        },
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "Project heading tag",
+          "options": [
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            }
+          ],
+          "default": "h2"
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "name": "Project",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Project image"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Image placeholder label"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Category"
+        },
+        {
+          "type": "text",
+          "id": "headline",
+          "label": "Headline"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "textarea",
+          "id": "tags",
+          "label": "Tags, one per line"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Project URL"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Visit the live store"
+        },
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "Project heading tag",
+          "options": [
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            }
+          ],
+          "default": "h3"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Work projects",
+      "blocks": [
+        {
+          "type": "featured",
+          "settings": {
+            "name": "Craftmix",
+            "placeholder": "Craftmix storefront screenshot",
+            "category": "BEVERAGE",
+            "headline": "A Shopify rebuild that also supports new offers.",
+            "description": "We rebuilt the storefront and later developed dedicated campaign pages for cocktail and mocktail mixes and hydration products. Each campaign had a landing page where shoppers could understand the product, see the trial offer, and learn how the subscription works.",
+            "tags": "Rebuild\nCampaign pages\nSubscriptions"
+          }
+        },
+        {
+          "type": "project",
+          "settings": {
+            "name": "ABC 360 Bar",
+            "placeholder": "ABC 360 Bar screenshot",
+            "category": "FOOD & NUTRITION",
+            "headline": "A storefront built to help shoppers choose their first box.",
+            "description": "We launched a Shopify store for a protein meal bar brand with multiple flavors, pack sizes, and a variety sampler. Shoppers can compare the options and start with a sampler before committing to a full box."
+          }
+        },
+        {
+          "type": "project",
+          "settings": {
+            "name": "StronGRR",
+            "placeholder": "StronGRR screenshot",
+            "category": "SUPPLEMENT",
+            "headline": "A Shopify landing page that also supports new offers.",
+            "description": "We developed dedicated campaign pages for performance supplement products. Each campaign had a landing page where shoppers could understand the product, see the trial offer, and learn how the subscription works."
+          }
+        },
+        {
+          "type": "project",
+          "settings": {
+            "name": "Keepshield",
+            "placeholder": "Keepshield screenshot"
+          }
+        },
+        {
+          "type": "project",
+          "settings": {
+            "name": "Golp",
+            "placeholder": "Golp screenshot"
+          }
+        },
+        {
+          "type": "project",
+          "settings": {
+            "name": "PitchFit",
+            "placeholder": "PitchFit screenshot"
+          }
+        },
+        {
+          "type": "project",
+          "settings": {
+            "name": "Superior",
+            "placeholder": "Superior screenshot"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

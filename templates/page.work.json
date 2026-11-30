@@ -1,0 +1,143 @@
+{
+  "sections": {
+    "work_hero": {
+      "type": "custom-work-hero",
+      "settings": {}
+    },
+    "work_projects": {
+      "type": "custom-work-projects",
+      "blocks": {
+        "featured1": {
+          "type": "featured",
+          "settings": {
+            "name": "Craftmix",
+            "placeholder": "Craftmix storefront screenshot",
+            "category": "BEVERAGE",
+            "headline": "A Shopify rebuild that also supports new offers.",
+            "description": "We rebuilt the storefront and later developed dedicated campaign pages for cocktail and mocktail mixes and hydration products. Each campaign had a landing page where shoppers could understand the product, see the trial offer, and learn how the subscription works.",
+            "tags": "Rebuild\nCampaign pages\nSubscriptions"
+          }
+        },
+        "project2": {
+          "type": "project",
+          "settings": {
+            "name": "ABC 360 Bar",
+            "placeholder": "ABC 360 Bar screenshot",
+            "category": "FOOD & NUTRITION",
+            "headline": "A storefront built to help shoppers choose their first box.",
+            "description": "We launched a Shopify store for a protein meal bar brand with multiple flavors, pack sizes, and a variety sampler. Shoppers can compare the options and start with a sampler before committing to a full box."
+          }
+        },
+        "project3": {
+          "type": "project",
+          "settings": {
+            "name": "StronGRR",
+            "placeholder": "StronGRR screenshot",
+            "category": "SUPPLEMENT",
+            "headline": "A Shopify landing page that also supports new offers.",
+            "description": "We developed dedicated campaign pages for performance supplement products. Each campaign had a landing page where shoppers could understand the product, see the trial offer, and learn how the subscription works."
+          }
+        },
+        "project4": {
+          "type": "project",
+          "settings": {
+            "name": "Keepshield",
+            "placeholder": "Keepshield screenshot"
+          }
+        },
+        "project5": {
+          "type": "project",
+          "settings": {
+            "name": "Golp",
+            "placeholder": "Golp screenshot"
+          }
+        },
+        "project6": {
+          "type": "project",
+          "settings": {
+            "name": "PitchFit",
+            "placeholder": "PitchFit screenshot"
+          }
+        },
+        "project7": {
+          "type": "project",
+          "settings": {
+            "name": "Superior",
+            "placeholder": "Superior screenshot"
+          }
+        }
+      },
+      "block_order": [
+        "featured1",
+        "project2",
+        "project3",
+        "project4",
+        "project5",
+        "project6",
+        "project7"
+      ],
+      "settings": {}
+    },
+    "work_stats": {
+      "type": "custom-work-stats",
+      "blocks": {
+        "stat1": {
+          "type": "stat",
+          "settings": {
+            "value": "200+",
+            "label": "Projects Delivered"
+          }
+        },
+        "stat2": {
+          "type": "stat",
+          "settings": {
+            "value": "Up to 8%",
+            "label": "Store Conversion Rates"
+          }
+        },
+        "stat3": {
+          "type": "stat",
+          "settings": {
+            "value": "97%",
+            "label": "5-Star Reviews"
+          }
+        }
+      },
+      "block_order": [
+        "stat1",
+        "stat2",
+        "stat3"
+      ],
+      "settings": {}
+    },
+    "work_cta": {
+      "type": "custom-final-cta",
+      "settings": {
+        "heading": "Let's build what's next.",
+        "heading_tag": "h2",
+        "booking_label": "Book a call",
+        "booking_link": "/#book",
+        "contact_label": "Get in touch",
+        "contact_link": "",
+        "background": "#44774F",
+        "text_color": "#FFFFFF",
+        "heading_desktop": 60,
+        "heading_mobile": 40,
+        "padding_desktop": 72,
+        "padding_mobile": 56,
+        "spacing": 24,
+        "booking_background": "#C8F0B8",
+        "booking_text": "#1E3B2A",
+        "booking_border": "#C8F0B8",
+        "contact_text": "#FFFFFF",
+        "contact_border": "#FFFFFF"
+      }
+    }
+  },
+  "order": [
+    "work_hero",
+    "work_projects",
+    "work_stats",
+    "work_cta"
+  ]
+}
