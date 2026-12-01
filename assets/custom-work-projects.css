@@ -146,6 +146,16 @@
   font-weight: var(--font-subheading--weight);
 }
 
+.custom-work-projects .custom-work-projects__group--featured .custom-work-projects__tags li {
+  background: var(--work-projects-featured-tags-background);
+  color: var(--work-projects-featured-tags-text);
+}
+
+.custom-work-projects .custom-work-projects__group--project .custom-work-projects__tags li {
+  background: var(--work-projects-grid-tags-background);
+  color: var(--work-projects-grid-tags-text);
+}
+
 .custom-work-projects__link {
   align-self: flex-start;
   text-decoration: underline;

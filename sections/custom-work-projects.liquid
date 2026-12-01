@@ -7,6 +7,10 @@
   --work-projects-featured: {{ section.settings.featured_background | default: '#EEF5EC' }};
   --work-projects-featured-image: {{ section.settings.featured_placeholder | default: '#D9E8DA' }};
   --work-projects-grid-image: {{ section.settings.grid_placeholder | default: '#E6EFE7' }};
+  --work-projects-featured-tags-background: {{ section.settings.featured_tags_background | default: 'var(--work-projects-background)' }};
+  --work-projects-featured-tags-text: {{ section.settings.featured_tags_text | default: 'currentColor' }};
+  --work-projects-grid-tags-background: {{ section.settings.grid_tags_background | default: 'var(--work-projects-background)' }};
+  --work-projects-grid-tags-text: {{ section.settings.grid_tags_text | default: 'currentColor' }};
   --work-projects-top-desktop: {{ section.settings.top_desktop }}px;
   --work-projects-top-mobile: {{ section.settings.top_mobile }}px;
   --work-projects-bottom-desktop: {{ section.settings.bottom_desktop }}px;
@@ -117,6 +121,26 @@
       "type": "color",
       "id": "grid_placeholder",
       "label": "Grid image background"
+    },
+    {
+      "type": "color",
+      "id": "featured_tags_background",
+      "label": "Featured project tags background"
+    },
+    {
+      "type": "color",
+      "id": "featured_tags_text",
+      "label": "Featured project tags text"
+    },
+    {
+      "type": "color",
+      "id": "grid_tags_background",
+      "label": "Project grid tags background"
+    },
+    {
+      "type": "color",
+      "id": "grid_tags_text",
+      "label": "Project grid tags text"
     },
     {
       "type": "range",
