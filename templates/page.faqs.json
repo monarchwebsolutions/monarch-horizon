@@ -1,0 +1,144 @@
+{
+  "sections": {
+    "faq_hero": {
+      "type": "custom-work-hero",
+      "settings": {
+        "eyebrow": "FAQs",
+        "heading": "Questions,",
+        "accent": "answered.",
+        "introduction": "Pricing, timelines, what we need from you, and what happens after your store goes live.",
+        "heading_tag": "h1",
+        "heading_desktop": 88,
+        "heading_mobile": 48
+      }
+    },
+    "faq_content": {
+      "type": "custom-faq",
+      "blocks": {
+        "faq1": {
+          "type": "faq",
+          "settings": {
+            "question": "How much does a Shopify project cost?",
+            "answer": "<p>Every project is scoped after a discovery call, so you only pay for what your store needs. Packages start from [PRICE], with affordable options for small businesses.</p>",
+            "category": "pricing"
+          }
+        },
+        "faq2": {
+          "type": "faq",
+          "settings": {
+            "question": "How do payments work?",
+            "answer": "<p>[Payment terms, e.g. deposit at kickoff and balance at launch.]</p>",
+            "category": "pricing"
+          }
+        },
+        "faq3": {
+          "type": "faq",
+          "settings": {
+            "question": "Is the CRO audit really free?",
+            "answer": "<p>Yes. Rebuilds and migrations booked before December 31 include a free conversion audit of your current store.</p>",
+            "category": "pricing"
+          }
+        },
+        "faq4": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does a new store take?",
+            "answer": "<p>Most new storefronts take [X–Y weeks] from kickoff to launch, depending on the number of pages, products and custom features.</p>",
+            "category": "timelines"
+          }
+        },
+        "faq5": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does a migration take?",
+            "answer": "<p>Most migrations take [X–Y weeks]. Larger catalogues and order histories can take longer, and we'll confirm a timeline after the discovery call.</p>",
+            "category": "timelines"
+          }
+        },
+        "faq6": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you work to a launch deadline?",
+            "answer": "<p>Tell us your date on the discovery call and we'll confirm whether it's achievable before we start.</p>",
+            "category": "timelines"
+          }
+        },
+        "faq7": {
+          "type": "faq",
+          "settings": {
+            "question": "What do I need to provide?",
+            "answer": "<p>Your logo and brand assets, product information and photography, any copy you already have, and access to your Shopify admin. We'll send a full checklist at kickoff.</p>",
+            "category": "working"
+          }
+        },
+        "faq8": {
+          "type": "faq",
+          "settings": {
+            "question": "Who will I be working with?",
+            "answer": "<p>The founder leads every project, with dedicated specialists for design, development, QA and SEO.</p>",
+            "category": "working"
+          }
+        },
+        "faq9": {
+          "type": "faq",
+          "settings": {
+            "question": "Do I need to be on Shopify already?",
+            "answer": "<p>No. We build new stores from scratch and migrate stores from other platforms.</p>",
+            "category": "working"
+          }
+        },
+        "faq10": {
+          "type": "faq",
+          "settings": {
+            "question": "What happens after launch?",
+            "answer": "<p>We train your team to manage the store day to day, then stay on hand for post-project maintenance.</p>",
+            "category": "after"
+          }
+        },
+        "faq11": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you offer ongoing maintenance?",
+            "answer": "<p>Yes. [Maintenance plan details and pricing.]</p>",
+            "category": "after"
+          }
+        },
+        "faq12": {
+          "type": "faq",
+          "settings": {
+            "question": "What if something breaks?",
+            "answer": "<p>[Support process and response times.]</p>",
+            "category": "after"
+          }
+        }
+      },
+      "block_order": [
+        "faq1",
+        "faq2",
+        "faq3",
+        "faq4",
+        "faq5",
+        "faq6",
+        "faq7",
+        "faq8",
+        "faq9",
+        "faq10",
+        "faq11",
+        "faq12"
+      ],
+      "settings": {}
+    },
+    "faq_cta": {
+      "type": "custom-final-cta",
+      "settings": {
+        "heading": "Let's build what's next.",
+        "booking_link": "/#book"
+      }
+    }
+  },
+  "order": [
+    "faq_hero",
+    "faq_content",
+    "faq_cta"
+  ]
+}

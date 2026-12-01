@@ -1,0 +1,416 @@
+{{ 'custom-faq.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'custom-faq.js' | asset_url }}" defer></script>
+
+{% liquid
+  assign categories = 'pricing,timelines,working,after' | split: ','
+  assign labels = 'Pricing,Timelines,Working together,After launch' | split: ','
+%}
+<monarch-faq class="custom-faq" style="
+  --faq-background: {{ section.settings.background }};
+  --faq-text: {{ section.settings.text }};
+  --faq-panel: {{ section.settings.panel }};
+  --faq-rule: {{ section.settings.rule }};
+  --faq-question-desktop: {{ section.settings.question_desktop }}px;
+  --faq-question-mobile: {{ section.settings.question_mobile }}px;
+  --faq-help-desktop: {{ section.settings.help_desktop }}px;
+  --faq-help-mobile: {{ section.settings.help_mobile }}px;
+  --faq-top: {{ section.settings.top }}px;
+  --faq-bottom: {{ section.settings.bottom }}px;
+  --faq-mobile-padding: {{ section.settings.mobile_padding }}px;
+  --faq-gap: {{ section.settings.gap }}px;
+">
+  <div class="custom-faq__layout">
+    <div class="custom-faq__list">
+      <div class="custom-faq__categories" role="group" aria-label="FAQ categories" data-faq-categories hidden>
+        {% for category in categories %}
+          <button type="button" data-faq-category="{{ category }}" aria-pressed="false" hidden>
+            {{ labels[forloop.index0] }}
+          </button>
+        {% endfor %}
+      </div>
+
+      {% for category in categories %}
+        {% assign category_label = labels[forloop.index0] %}
+        {% capture items %}
+          {% for block in section.blocks %}
+            {% if block.settings.category == category %}
+              {% if block.settings.question != blank or request.design_mode %}
+                {% assign answer_id = 'FaqAnswer-' | append: section.id | append: '-' | append: block.id %}
+                <article class="custom-faq__item" data-faq-item {{ block.shopify_attributes }}>
+                  <{{ section.settings.question_tag }} class="custom-faq__question">
+                    <span data-faq-static>{{ block.settings.question | escape }}</span>
+                    <button type="button" data-faq-toggle aria-controls="{{ answer_id }}" aria-expanded="true" hidden>
+                      {{ block.settings.question | default: category_label | escape }}
+                      <span class="custom-faq__icon" aria-hidden="true"></span>
+                    </button>
+                  </{{ section.settings.question_tag }}>
+                  <div class="custom-faq__answer" id="{{ answer_id }}" data-faq-answer>{{ block.settings.answer }}</div>
+                </article>
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+        {% endcapture %}
+        {% assign items = items | strip %}
+        {% if items != blank %}
+          <div class="custom-faq__group" data-faq-group="{{ category }}">
+            <h2 class="custom-faq__group-title" data-faq-static>{{ category_label }}</h2>
+            {{ items }}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <aside class="custom-faq__help">
+      {% if section.settings.help_heading != blank %}
+        <{{ section.settings.help_tag }} class="custom-faq__help-title">{{ section.settings.help_heading | escape }}</{{ section.settings.help_tag }}>
+      {% endif %}
+      {% if section.settings.help_copy != blank %}
+        <div class="custom-faq__help-copy">{{ section.settings.help_copy }}</div>
+      {% endif %}
+      <div class="custom-faq__actions">
+        {% if section.settings.booking_label != blank %}
+          <a class="button" href="{{ section.settings.booking_url | default: '/#book' | escape }}">{{ section.settings.booking_label | escape }}</a>
+        {% endif %}
+        {% if section.settings.contact_label != blank %}
+          {% if section.settings.contact_url != blank %}
+            <a class="button-secondary" href="{{ section.settings.contact_url | escape }}">{{ section.settings.contact_label | escape }}</a>
+          {% else %}
+            <span class="button-secondary" role="link" aria-disabled="true">{{ section.settings.contact_label | escape }}</span>
+          {% endif %}
+        {% endif %}
+      </div>
+    </aside>
+  </div>
+</monarch-faq>
+
+{% schema %}
+{
+  "name": "Custom FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "id": "help_heading",
+      "label": "Help heading",
+      "default": "Still have questions?"
+    },
+    {
+      "type": "select",
+      "id": "help_tag",
+      "label": "Help heading tag",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "id": "help_copy",
+      "label": "Help text",
+      "default": "<p>Book a free 30-minute discovery call or send us a message and we'll help you work out what your store needs.</p>"
+    },
+    {
+      "type": "text",
+      "id": "booking_label",
+      "label": "Booking button label",
+      "default": "Book a call"
+    },
+    {
+      "type": "url",
+      "id": "booking_url",
+      "label": "Booking button link",
+      "info": "Leave blank to use /#book."
+    },
+    {
+      "type": "text",
+      "id": "contact_label",
+      "label": "Contact button label",
+      "default": "Get in touch"
+    },
+    {
+      "type": "url",
+      "id": "contact_url",
+      "label": "Contact button link"
+    },
+    {
+      "type": "select",
+      "id": "question_tag",
+      "label": "Question heading tag",
+      "default": "h3",
+      "options": [
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Section background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text",
+      "label": "Section text",
+      "default": "#1E3B2A"
+    },
+    {
+      "type": "color",
+      "id": "panel",
+      "label": "Help panel background",
+      "default": "#EEF5EC"
+    },
+    {
+      "type": "color",
+      "id": "rule",
+      "label": "Divider colour",
+      "default": "#DCE6DE"
+    },
+    {
+      "type": "range",
+      "id": "question_desktop",
+      "label": "Desktop question size",
+      "min": 16,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "question_mobile",
+      "label": "Mobile question size",
+      "min": 16,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "help_desktop",
+      "label": "Desktop help heading size",
+      "min": 20,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "help_mobile",
+      "label": "Mobile help heading size",
+      "min": 20,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "top",
+      "label": "Desktop top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "bottom",
+      "label": "Desktop bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 104
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding",
+      "label": "Mobile vertical padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Desktop column gap",
+      "min": 16,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer"
+        },
+        {
+          "type": "select",
+          "id": "category",
+          "label": "Category",
+          "default": "pricing",
+          "options": [
+            {
+              "value": "pricing",
+              "label": "Pricing"
+            },
+            {
+              "value": "timelines",
+              "label": "Timelines"
+            },
+            {
+              "value": "working",
+              "label": "Working together"
+            },
+            {
+              "value": "after",
+              "label": "After launch"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom FAQ",
+      "blocks": [
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How much does a Shopify project cost?",
+            "answer": "<p>Every project is scoped after a discovery call, so you only pay for what your store needs. Packages start from [PRICE], with affordable options for small businesses.</p>",
+            "category": "pricing"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How do payments work?",
+            "answer": "<p>[Payment terms, e.g. deposit at kickoff and balance at launch.]</p>",
+            "category": "pricing"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Is the CRO audit really free?",
+            "answer": "<p>Yes. Rebuilds and migrations booked before December 31 include a free conversion audit of your current store.</p>",
+            "category": "pricing"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How long does a new store take?",
+            "answer": "<p>Most new storefronts take [X–Y weeks] from kickoff to launch, depending on the number of pages, products and custom features.</p>",
+            "category": "timelines"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How long does a migration take?",
+            "answer": "<p>Most migrations take [X–Y weeks]. Larger catalogues and order histories can take longer, and we'll confirm a timeline after the discovery call.</p>",
+            "category": "timelines"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Can you work to a launch deadline?",
+            "answer": "<p>Tell us your date on the discovery call and we'll confirm whether it's achievable before we start.</p>",
+            "category": "timelines"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "What do I need to provide?",
+            "answer": "<p>Your logo and brand assets, product information and photography, any copy you already have, and access to your Shopify admin. We'll send a full checklist at kickoff.</p>",
+            "category": "working"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Who will I be working with?",
+            "answer": "<p>The founder leads every project, with dedicated specialists for design, development, QA and SEO.</p>",
+            "category": "working"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Do I need to be on Shopify already?",
+            "answer": "<p>No. We build new stores from scratch and migrate stores from other platforms.</p>",
+            "category": "working"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "What happens after launch?",
+            "answer": "<p>We train your team to manage the store day to day, then stay on hand for post-project maintenance.</p>",
+            "category": "after"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Do you offer ongoing maintenance?",
+            "answer": "<p>Yes. [Maintenance plan details and pricing.]</p>",
+            "category": "after"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "What if something breaks?",
+            "answer": "<p>[Support process and response times.]</p>",
+            "category": "after"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
