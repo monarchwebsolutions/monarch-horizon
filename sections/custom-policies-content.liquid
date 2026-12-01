@@ -1,8 +1,6 @@
 {{ 'custom-policies-content.css' | asset_url | stylesheet_tag }}
 
 {%- liquid
-  assign navigation_items = section.blocks | where: 'type', 'navigation'
-  assign article_sections = section.blocks | where: 'type', 'article'
   assign heading_tag = section.settings.heading_tag
   assign email = section.settings.email | strip
   assign contact_url = section.settings.contact_url | strip
@@ -26,34 +24,33 @@
   --policies-section-gap-mobile: {{ section.settings.section_gap_mobile }}px;
 ">
   <div class="custom-policies-content__inner">
-    {% if navigation_items.size > 0 %}
+    {%- capture policy_links -%}
+      {%- for block in section.blocks -%}
+        {%- assign body_text = block.settings.body | strip_html | replace: '&nbsp;', ' ' | strip -%}
+        {%- if body_text != blank and block.settings.title != blank -%}
+          <a class="custom-policies-content__item" href="#Policy-{{ section.id }}-{{ block.id }}">{{ block.settings.title | escape }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {% if policy_links != blank %}
       <nav class="custom-policies-content__nav" aria-label="{{ section.settings.navigation_label | escape }}">
-        {% for block in navigation_items %}
-          {% assign destination = block.settings.url | strip %}
-          {% if block.settings.label != blank %}
-            {% if destination == blank or destination == '#' %}
-              <span class="custom-policies-content__item"{% if block.settings.current %} aria-current="page"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</span>
-            {% else %}
-              <a class="custom-policies-content__item" href="{{ destination | escape }}"{% if block.settings.current %} aria-current="page"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>
-            {% endif %}
-          {% endif %}
-        {% endfor %}
+        {{ policy_links }}
       </nav>
     {% endif %}
 
-    <article class="custom-policies-content__article">
-      {% if section.settings.introduction != blank %}
-        <div class="custom-policies-content__prose custom-policies-content__intro">{{ section.settings.introduction }}</div>
-      {% endif %}
-      {% for block in article_sections %}
-        <section class="custom-policies-content__part" {{ block.shopify_attributes }}>
-          {% if block.settings.heading != blank %}
-            <{{ heading_tag }} class="custom-policies-content__heading">{{ block.settings.heading | escape }}</{{ heading_tag }}>
-          {% endif %}
-          {% if block.settings.body != blank %}
-            <div class="custom-policies-content__prose">{{ block.settings.body }}</div>
-          {% endif %}
-        </section>
+    <div class="custom-policies-content__article">
+      {% for block in section.blocks %}
+        {% assign body_text = block.settings.body | strip_html | replace: '&nbsp;', ' ' | strip %}
+        {% if body_text != blank or request.design_mode %}
+          <article class="custom-policies-content__policy" id="Policy-{{ section.id }}-{{ block.id }}" tabindex="-1" {{ block.shopify_attributes }}>
+            {% if block.settings.title != blank %}
+              <h2 class="custom-policies-content__heading">{{ block.settings.title | escape }}</h2>
+            {% endif %}
+            {% if body_text != blank %}
+              <div class="custom-policies-content__prose">{{ block.settings.body }}</div>
+            {% endif %}
+          </article>
+        {% endif %}
       {% endfor %}
       <section class="custom-policies-content__contact">
         {% if section.settings.contact_heading != blank %}
@@ -75,7 +72,7 @@
           {{ section.settings.contact_suffix | escape }}
         </p>
       </section>
-    </article>
+    </div>
   </div>
 </div>
 
@@ -88,12 +85,6 @@
       "id": "navigation_label",
       "label": "Navigation accessibility label",
       "default": "Policies"
-    },
-    {
-      "type": "richtext",
-      "id": "introduction",
-      "label": "Introduction",
-      "default": "<p>[Introduction — who Monarch Web Solutions is, what this policy covers and how to contact you about it. Paste the final text from Shopify admin › Settings › Policies.]</p>"
     },
     {
       "type": "text",
@@ -144,7 +135,7 @@
     {
       "type": "select",
       "id": "heading_tag",
-      "label": "Article and contact heading tag",
+      "label": "Contact heading tag",
       "default": "h2",
       "options": [
         {
@@ -187,7 +178,7 @@
     {
       "type": "color",
       "id": "panel_background",
-      "label": "Current navigation and contact panel background"
+      "label": "Contact panel background"
     },
     {
       "type": "color",
@@ -307,40 +298,19 @@
   ],
   "blocks": [
     {
-      "type": "navigation",
-      "name": "Policy navigation item",
+      "type": "policy",
+      "name": "Policy",
       "settings": [
         {
           "type": "text",
-          "id": "label",
-          "label": "Label"
-        },
-        {
-          "type": "url",
-          "id": "url",
-          "label": "Destination"
-        },
-        {
-          "type": "checkbox",
-          "id": "current",
-          "label": "Current item",
-          "default": false
-        }
-      ]
-    },
-    {
-      "type": "article",
-      "name": "Policy article section",
-      "settings": [
-        {
-          "type": "text",
-          "id": "heading",
-          "label": "Heading"
+          "id": "title",
+          "label": "Policy title"
         },
         {
           "type": "richtext",
           "id": "body",
-          "label": "Body"
+          "label": "Policy text",
+          "info": "Add the complete policy, including headings and paragraphs. Use Heading 3 for sections within the policy."
         }
       ]
     }
@@ -350,66 +320,28 @@
       "name": "Custom Policies content",
       "blocks": [
         {
-          "type": "navigation",
+          "type": "policy",
           "settings": {
-            "label": "Privacy policy",
-            "current": true
+            "title": "Privacy policy",
+            "body": "<p>[Introduction — who Monarch Web Solutions is, what this policy covers and how to contact you about it. Paste the final text from Shopify admin › Settings › Policies.]</p>\n<h3>Information we collect</h3>\n<p>[What personal information is collected — e.g. details submitted through the inquiry form, discovery call bookings and the email list.]</p>\n<h3>How we use your information</h3>\n<p>[How the information is used — e.g. responding to inquiries, scheduling calls, sending emails you signed up for.]</p>\n<h3>Sharing and third parties</h3>\n<p>[Services that process data on your behalf — e.g. Shopify, Calendly, email marketing provider.]</p>\n<h3>Cookies</h3>\n<p>[Cookie usage summary, with a link to the cookie policy and cookie settings.]</p>\n<h3>Your rights</h3>\n<p>[Rights to access, correct or delete data, and how to make a request.]</p>"
           }
         },
         {
-          "type": "navigation",
+          "type": "policy",
           "settings": {
-            "label": "Terms of service",
-            "current": false
+            "title": "Terms of service"
           }
         },
         {
-          "type": "navigation",
+          "type": "policy",
           "settings": {
-            "label": "Cookie policy",
-            "current": false
+            "title": "Cookie policy"
           }
         },
         {
-          "type": "navigation",
+          "type": "policy",
           "settings": {
-            "label": "Accessibility",
-            "current": false
-          }
-        },
-        {
-          "type": "article",
-          "settings": {
-            "heading": "Information we collect",
-            "body": "<p>[What personal information is collected — e.g. details submitted through the inquiry form, discovery call bookings and the email list.]</p>"
-          }
-        },
-        {
-          "type": "article",
-          "settings": {
-            "heading": "How we use your information",
-            "body": "<p>[How the information is used — e.g. responding to inquiries, scheduling calls, sending emails you signed up for.]</p>"
-          }
-        },
-        {
-          "type": "article",
-          "settings": {
-            "heading": "Sharing and third parties",
-            "body": "<p>[Services that process data on your behalf — e.g. Shopify, Calendly, email marketing provider.]</p>"
-          }
-        },
-        {
-          "type": "article",
-          "settings": {
-            "heading": "Cookies",
-            "body": "<p>[Cookie usage summary, with a link to the cookie policy and cookie settings.]</p>"
-          }
-        },
-        {
-          "type": "article",
-          "settings": {
-            "heading": "Your rights",
-            "body": "<p>[Rights to access, correct or delete data, and how to make a request.]</p>"
+            "title": "Accessibility"
           }
         }
       ]

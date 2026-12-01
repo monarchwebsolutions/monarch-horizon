@@ -19,80 +19,37 @@
     "policy_content": {
       "type": "custom-policies-content",
       "blocks": {
-        "navigation1": {
-          "type": "navigation",
+        "policy1": {
+          "type": "policy",
           "settings": {
-            "label": "Privacy policy",
-            "current": true
+            "title": "Privacy policy",
+            "body": "<p>[Introduction — who Monarch Web Solutions is, what this policy covers and how to contact you about it. Paste the final text from Shopify admin › Settings › Policies.]</p>\n<h3>Information we collect</h3>\n<p>[What personal information is collected — e.g. details submitted through the inquiry form, discovery call bookings and the email list.]</p>\n<h3>How we use your information</h3>\n<p>[How the information is used — e.g. responding to inquiries, scheduling calls, sending emails you signed up for.]</p>\n<h3>Sharing and third parties</h3>\n<p>[Services that process data on your behalf — e.g. Shopify, Calendly, email marketing provider.]</p>\n<h3>Cookies</h3>\n<p>[Cookie usage summary, with a link to the cookie policy and cookie settings.]</p>\n<h3>Your rights</h3>\n<p>[Rights to access, correct or delete data, and how to make a request.]</p>"
           }
         },
-        "navigation2": {
-          "type": "navigation",
+        "policy2": {
+          "type": "policy",
           "settings": {
-            "label": "Terms of service",
-            "current": false
+            "title": "Terms of service"
           }
         },
-        "navigation3": {
-          "type": "navigation",
+        "policy3": {
+          "type": "policy",
           "settings": {
-            "label": "Cookie policy",
-            "current": false
+            "title": "Cookie policy"
           }
         },
-        "navigation4": {
-          "type": "navigation",
+        "policy4": {
+          "type": "policy",
           "settings": {
-            "label": "Accessibility",
-            "current": false
-          }
-        },
-        "article5": {
-          "type": "article",
-          "settings": {
-            "heading": "Information we collect",
-            "body": "<p>[What personal information is collected — e.g. details submitted through the inquiry form, discovery call bookings and the email list.]</p>"
-          }
-        },
-        "article6": {
-          "type": "article",
-          "settings": {
-            "heading": "How we use your information",
-            "body": "<p>[How the information is used — e.g. responding to inquiries, scheduling calls, sending emails you signed up for.]</p>"
-          }
-        },
-        "article7": {
-          "type": "article",
-          "settings": {
-            "heading": "Sharing and third parties",
-            "body": "<p>[Services that process data on your behalf — e.g. Shopify, Calendly, email marketing provider.]</p>"
-          }
-        },
-        "article8": {
-          "type": "article",
-          "settings": {
-            "heading": "Cookies",
-            "body": "<p>[Cookie usage summary, with a link to the cookie policy and cookie settings.]</p>"
-          }
-        },
-        "article9": {
-          "type": "article",
-          "settings": {
-            "heading": "Your rights",
-            "body": "<p>[Rights to access, correct or delete data, and how to make a request.]</p>"
+            "title": "Accessibility"
           }
         }
       },
       "block_order": [
-        "navigation1",
-        "navigation2",
-        "navigation3",
-        "navigation4",
-        "article5",
-        "article6",
-        "article7",
-        "article8",
-        "article9"
+        "policy1",
+        "policy2",
+        "policy3",
+        "policy4"
       ],
       "settings": {}
     },

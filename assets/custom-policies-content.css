@@ -35,11 +35,6 @@
   text-decoration: none;
 }
 
-.custom-policies-content .custom-policies-content__item[aria-current='page'] {
-  background: var(--policies-panel);
-  font-weight: var(--font-subheading--weight);
-}
-
 .custom-policies-content a.custom-policies-content__item:hover {
   text-decoration: underline;
 }
@@ -55,11 +50,15 @@
   max-inline-size: 720px;
 }
 
-.custom-policies-content__part,
+.custom-policies-content__policy,
 .custom-policies-content__contact {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.custom-policies-content__policy {
+  scroll-margin-top: calc(var(--header-height, 0px) + 16px);
 }
 
 .custom-policies-content .custom-policies-content__heading {
@@ -75,8 +74,11 @@
   line-height: 1.7;
 }
 
-.custom-policies-content__intro {
-  font-size: calc(var(--policies-body-size) + 2px);
+.custom-policies-content__prose > :is(h2, h3, h4, h5, h6) {
+  margin-block: var(--policies-policy-gap, var(--policies-section-gap)) 12px;
+  color: var(--policies-text);
+  font: var(--font-heading--weight) var(--policies-heading-size) / 1.1 var(--font-heading--family);
+  text-transform: none;
 }
 
 .custom-policies-content__prose > :first-child {
@@ -90,6 +92,10 @@
 .custom-policies-content__prose :is(p, li) {
   color: inherit;
   font: inherit;
+}
+
+.custom-policies-content__prose > p:first-child {
+  font-size: calc(var(--policies-body-size) + 2px);
 }
 
 .custom-policies-content__contact {
@@ -131,6 +137,7 @@
   .custom-policies-content__article {
     --policies-heading-size: var(--policies-heading-mobile);
     --policies-body-size: var(--policies-body-mobile);
+    --policies-policy-gap: var(--policies-section-gap-mobile);
     gap: var(--policies-section-gap-mobile);
   }
 
