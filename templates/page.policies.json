@@ -1,0 +1,135 @@
+{
+  "sections": {
+    "policy_hero": {
+      "type": "custom-work-hero",
+      "settings": {
+        "eyebrow": "Policies",
+        "heading": "Privacy policy",
+        "accent": "",
+        "introduction": "Last updated [DATE]",
+        "heading_tag": "h1",
+        "heading_desktop": 72,
+        "heading_mobile": 44,
+        "top_desktop": 64,
+        "top_mobile": 64,
+        "bottom_desktop": 72,
+        "bottom_mobile": 72
+      }
+    },
+    "policy_content": {
+      "type": "custom-policies-content",
+      "blocks": {
+        "navigation1": {
+          "type": "navigation",
+          "settings": {
+            "label": "Privacy policy",
+            "current": true
+          }
+        },
+        "navigation2": {
+          "type": "navigation",
+          "settings": {
+            "label": "Terms of service",
+            "current": false
+          }
+        },
+        "navigation3": {
+          "type": "navigation",
+          "settings": {
+            "label": "Cookie policy",
+            "current": false
+          }
+        },
+        "navigation4": {
+          "type": "navigation",
+          "settings": {
+            "label": "Accessibility",
+            "current": false
+          }
+        },
+        "article5": {
+          "type": "article",
+          "settings": {
+            "heading": "Information we collect",
+            "body": "<p>[What personal information is collected — e.g. details submitted through the inquiry form, discovery call bookings and the email list.]</p>"
+          }
+        },
+        "article6": {
+          "type": "article",
+          "settings": {
+            "heading": "How we use your information",
+            "body": "<p>[How the information is used — e.g. responding to inquiries, scheduling calls, sending emails you signed up for.]</p>"
+          }
+        },
+        "article7": {
+          "type": "article",
+          "settings": {
+            "heading": "Sharing and third parties",
+            "body": "<p>[Services that process data on your behalf — e.g. Shopify, Calendly, email marketing provider.]</p>"
+          }
+        },
+        "article8": {
+          "type": "article",
+          "settings": {
+            "heading": "Cookies",
+            "body": "<p>[Cookie usage summary, with a link to the cookie policy and cookie settings.]</p>"
+          }
+        },
+        "article9": {
+          "type": "article",
+          "settings": {
+            "heading": "Your rights",
+            "body": "<p>[Rights to access, correct or delete data, and how to make a request.]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "navigation1",
+        "navigation2",
+        "navigation3",
+        "navigation4",
+        "article5",
+        "article6",
+        "article7",
+        "article8",
+        "article9"
+      ],
+      "settings": {}
+    },
+    "policy_cta": {
+      "type": "custom-final-cta",
+      "settings": {
+        "centre_content_mobile": false,
+        "heading": "Let's build what's next.",
+        "heading_tag": "h2",
+        "paragraph": "",
+        "booking_label": "Book a call",
+        "booking_link": "/#book",
+        "contact_label": "Get in touch",
+        "contact_link": "",
+        "booking_background": "#c8f0b8",
+        "booking_text": "#1e3b2a",
+        "booking_border": "#c8f0b8",
+        "booking_hover_background": "",
+        "booking_hover_text": "",
+        "contact_background": "",
+        "contact_text": "#ffffff",
+        "contact_border": "#ffffff",
+        "contact_hover_background": "",
+        "contact_hover_text": "",
+        "background": "#44774f",
+        "text_color": "#ffffff",
+        "heading_desktop": 60,
+        "heading_mobile": 40,
+        "padding_desktop": 72,
+        "padding_mobile": 56,
+        "spacing": 24
+      }
+    }
+  },
+  "order": [
+    "policy_hero",
+    "policy_content",
+    "policy_cta"
+  ]
+}

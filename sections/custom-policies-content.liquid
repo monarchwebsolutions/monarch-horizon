@@ -1,0 +1,419 @@
+{{ 'custom-policies-content.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign navigation_items = section.blocks | where: 'type', 'navigation'
+  assign article_sections = section.blocks | where: 'type', 'article'
+  assign heading_tag = section.settings.heading_tag
+  assign email = section.settings.email | strip
+  assign contact_url = section.settings.contact_url | strip
+-%}
+<div class="custom-policies-content" style="
+  --policies-background: {{ section.settings.background | default: 'var(--color-background)' }};
+  --policies-text: {{ section.settings.text_color | default: '#1E3B2A' }};
+  --policies-muted: {{ section.settings.muted_color | default: '#3E4F44' }};
+  --policies-panel: {{ section.settings.panel_background | default: '#EEF5EC' }};
+  --policies-border: {{ section.settings.border_color | default: '#DCE6DE' }};
+  --policies-heading-desktop: {{ section.settings.heading_desktop }}px;
+  --policies-heading-mobile: {{ section.settings.heading_mobile }}px;
+  --policies-body-desktop: {{ section.settings.body_desktop }}px;
+  --policies-body-mobile: {{ section.settings.body_mobile }}px;
+  --policies-top-desktop: {{ section.settings.top_desktop }}px;
+  --policies-top-mobile: {{ section.settings.top_mobile }}px;
+  --policies-bottom-desktop: {{ section.settings.bottom_desktop }}px;
+  --policies-bottom-mobile: {{ section.settings.bottom_mobile }}px;
+  --policies-column-gap: {{ section.settings.column_gap }}px;
+  --policies-section-gap: {{ section.settings.section_gap }}px;
+  --policies-section-gap-mobile: {{ section.settings.section_gap_mobile }}px;
+">
+  <div class="custom-policies-content__inner">
+    {% if navigation_items.size > 0 %}
+      <nav class="custom-policies-content__nav" aria-label="{{ section.settings.navigation_label | escape }}">
+        {% for block in navigation_items %}
+          {% assign destination = block.settings.url | strip %}
+          {% if block.settings.label != blank %}
+            {% if destination == blank or destination == '#' %}
+              <span class="custom-policies-content__item"{% if block.settings.current %} aria-current="page"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</span>
+            {% else %}
+              <a class="custom-policies-content__item" href="{{ destination | escape }}"{% if block.settings.current %} aria-current="page"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </nav>
+    {% endif %}
+
+    <article class="custom-policies-content__article">
+      {% if section.settings.introduction != blank %}
+        <div class="custom-policies-content__prose custom-policies-content__intro">{{ section.settings.introduction }}</div>
+      {% endif %}
+      {% for block in article_sections %}
+        <section class="custom-policies-content__part" {{ block.shopify_attributes }}>
+          {% if block.settings.heading != blank %}
+            <{{ heading_tag }} class="custom-policies-content__heading">{{ block.settings.heading | escape }}</{{ heading_tag }}>
+          {% endif %}
+          {% if block.settings.body != blank %}
+            <div class="custom-policies-content__prose">{{ block.settings.body }}</div>
+          {% endif %}
+        </section>
+      {% endfor %}
+      <section class="custom-policies-content__contact">
+        {% if section.settings.contact_heading != blank %}
+          <{{ heading_tag }} class="custom-policies-content__heading">{{ section.settings.contact_heading | escape }}</{{ heading_tag }}>
+        {% endif %}
+        <p>
+          {{ section.settings.email_prefix | escape }}
+          {% if email == blank or email == '#' %}
+            {{ section.settings.email_label | escape }}
+          {% else %}
+            <a href="mailto:{{ email | escape }}">{{ section.settings.email_label | escape }}</a>
+          {% endif %}
+          {{ section.settings.contact_connector | escape }}
+          {% if contact_url == blank or contact_url == '#' %}
+            {{ section.settings.contact_label | escape -}}
+          {% else %}
+            <a href="{{ contact_url | escape }}">{{ section.settings.contact_label | escape }}</a>
+          {%- endif -%}
+          {{ section.settings.contact_suffix | escape }}
+        </p>
+      </section>
+    </article>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Custom Policies content",
+  "settings": [
+    {
+      "type": "text",
+      "id": "navigation_label",
+      "label": "Navigation accessibility label",
+      "default": "Policies"
+    },
+    {
+      "type": "richtext",
+      "id": "introduction",
+      "label": "Introduction",
+      "default": "<p>[Introduction — who Monarch Web Solutions is, what this policy covers and how to contact you about it. Paste the final text from Shopify admin › Settings › Policies.]</p>"
+    },
+    {
+      "type": "text",
+      "id": "contact_heading",
+      "label": "Contact heading",
+      "default": "Questions about this policy?"
+    },
+    {
+      "type": "text",
+      "id": "email_prefix",
+      "label": "Text before email",
+      "default": "Email"
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "label": "Email label",
+      "default": "[privacy contact email]"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Privacy email address"
+    },
+    {
+      "type": "text",
+      "id": "contact_connector",
+      "label": "Text before contact form",
+      "default": "or use our"
+    },
+    {
+      "type": "text",
+      "id": "contact_label",
+      "label": "Contact form label",
+      "default": "contact form"
+    },
+    {
+      "type": "url",
+      "id": "contact_url",
+      "label": "Contact form destination"
+    },
+    {
+      "type": "text",
+      "id": "contact_suffix",
+      "label": "Text after contact form",
+      "default": "."
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Article and contact heading tag",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Section background"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Section text"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Article text colour"
+    },
+    {
+      "type": "color",
+      "id": "panel_background",
+      "label": "Current navigation and contact panel background"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Navigation border colour"
+    },
+    {
+      "type": "range",
+      "id": "heading_desktop",
+      "label": "Desktop article heading size",
+      "min": 18,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "heading_mobile",
+      "label": "Mobile article heading size",
+      "min": 18,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "body_desktop",
+      "label": "Desktop article body size",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "body_mobile",
+      "label": "Mobile article body size",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "top_desktop",
+      "label": "Desktop top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "top_mobile",
+      "label": "Mobile top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "bottom_desktop",
+      "label": "Desktop bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 104
+    },
+    {
+      "type": "range",
+      "id": "bottom_mobile",
+      "label": "Mobile bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Desktop column gap",
+      "min": 16,
+      "max": 96,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "section_gap",
+      "label": "Article section gap",
+      "min": 12,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "section_gap_mobile",
+      "label": "Mobile article section gap",
+      "min": 12,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    }
+  ],
+  "blocks": [
+    {
+      "type": "navigation",
+      "name": "Policy navigation item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Destination"
+        },
+        {
+          "type": "checkbox",
+          "id": "current",
+          "label": "Current item",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "article",
+      "name": "Policy article section",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Body"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Policies content",
+      "blocks": [
+        {
+          "type": "navigation",
+          "settings": {
+            "label": "Privacy policy",
+            "current": true
+          }
+        },
+        {
+          "type": "navigation",
+          "settings": {
+            "label": "Terms of service",
+            "current": false
+          }
+        },
+        {
+          "type": "navigation",
+          "settings": {
+            "label": "Cookie policy",
+            "current": false
+          }
+        },
+        {
+          "type": "navigation",
+          "settings": {
+            "label": "Accessibility",
+            "current": false
+          }
+        },
+        {
+          "type": "article",
+          "settings": {
+            "heading": "Information we collect",
+            "body": "<p>[What personal information is collected — e.g. details submitted through the inquiry form, discovery call bookings and the email list.]</p>"
+          }
+        },
+        {
+          "type": "article",
+          "settings": {
+            "heading": "How we use your information",
+            "body": "<p>[How the information is used — e.g. responding to inquiries, scheduling calls, sending emails you signed up for.]</p>"
+          }
+        },
+        {
+          "type": "article",
+          "settings": {
+            "heading": "Sharing and third parties",
+            "body": "<p>[Services that process data on your behalf — e.g. Shopify, Calendly, email marketing provider.]</p>"
+          }
+        },
+        {
+          "type": "article",
+          "settings": {
+            "heading": "Cookies",
+            "body": "<p>[Cookie usage summary, with a link to the cookie policy and cookie settings.]</p>"
+          }
+        },
+        {
+          "type": "article",
+          "settings": {
+            "heading": "Your rights",
+            "body": "<p>[Rights to access, correct or delete data, and how to make a request.]</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
