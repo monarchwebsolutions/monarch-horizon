@@ -50,6 +50,16 @@
   gap: 32px 20px;
 }
 
+@media (min-width: 1068px) {
+  .custom-team-specialists__grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+
+  .custom-team-specialists__grid > .custom-team-specialists__card[hidden] {
+    display: none;
+  }
+}
+
 .custom-team-specialists__card {
   display: flex;
   flex-direction: column;
