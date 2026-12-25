@@ -498,7 +498,7 @@
       "name": "Custom featured projects",
       "settings": {
         "all_projects_url": "shopify://pages/our-work",
-        "heading": "Our Work",
+        "heading": "Featured Projects",
         "heading_tag": "h2",
         "anchor": "work",
         "background_color": "{{ settings.color_palette.color7 }}",
