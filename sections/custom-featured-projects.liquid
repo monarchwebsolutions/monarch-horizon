@@ -46,7 +46,7 @@
     {%- endif -%}
 
     {%- if section.blocks.size > 0 -%}
-      <div class="custom-featured-projects__grid" style="--custom-project-count: {{ section.blocks.size }};">
+      <div class="custom-featured-projects__grid" style="--custom-project-count: {{ section.blocks.size | at_most: 3 }};">
         {%- for block in section.blocks -%}
           <article class="custom-featured-projects__card" {{ block.shopify_attributes }}>
             <div class="custom-featured-projects__panel"{% if block.settings.panel_background != blank %} style="--custom-project-panel-override: {{ block.settings.panel_background }};"{% endif %}>
@@ -104,7 +104,7 @@
 {
   "name": "Custom featured projects",
   "tag": "section",
-  "max_blocks": 3,
+  "max_blocks": 6,
   "settings": [
     {
       "type": "text",
