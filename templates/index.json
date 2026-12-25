@@ -513,6 +513,13 @@
             "label": "Projects Delivered"
           }
         },
+        "stat_sales": {
+          "type": "stat",
+          "settings": {
+            "value": "$10M+",
+            "label": "Annual Sales Across Client Stores"
+          }
+        },
         "stat_JtdjKV": {
           "type": "stat",
           "settings": {
@@ -539,6 +546,7 @@
         "comparison_row_rifKif",
         "comparison_row_n3BT8J",
         "stat_7NAg3D",
+        "stat_sales",
         "stat_JtdjKV",
         "stat_E4mw8x"
       ],
