@@ -291,6 +291,16 @@
             "new_tab": true
           }
         },
+        "client_superior": {
+          "type": "client",
+          "settings": {
+            "image": "shopify://shop_images/client-superior.jpg",
+            "title": "Superior Pool Heating",
+            "note": "",
+            "url": "https://www.superiorpoolheating.com/",
+            "new_tab": true
+          }
+        },
         "client_kobo": {
           "type": "client",
           "settings": {
@@ -311,14 +321,14 @@
             "new_tab": true
           }
         },
-        "client_superior": {
+        "client_77pwNe": {
           "type": "client",
           "settings": {
-            "image": "shopify://shop_images/client-superior.jpg",
-            "title": "Superior Pool Heating",
+            "image": "shopify://shop_images/Screenshot_2026-12-25_at_2.17.28_PM.png",
+            "title": "Aqualivia",
             "note": "",
-            "url": "https://www.superiorpoolheating.com/",
-            "new_tab": true
+            "url": "",
+            "new_tab": false
           }
         },
         "client_freewell": {
@@ -384,9 +394,10 @@
         "client_abc360",
         "client_rtr",
         "client_trueames",
+        "client_superior",
         "client_kobo",
         "client_aroom",
-        "client_superior",
+        "client_77pwNe",
         "client_freewell",
         "client_keepshield",
         "client_pitchfit",
