@@ -47,6 +47,7 @@
   color: inherit;
   font-size: clamp(17px, 1.6cqi, 23px);
   line-height: 1.5;
+  text-wrap: balance;
 }
 
 .custom-booking .custom-booking__button {
@@ -74,6 +75,15 @@
   inline-size: 100%;
   block-size: 100%;
   border: 0;
+}
+
+.custom-booking .custom-booking__note {
+  margin: 0;
+  color: inherit;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: balance;
 }
 
 .custom-booking .custom-booking__fallback {
