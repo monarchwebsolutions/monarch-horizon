@@ -64,8 +64,8 @@
           data-url="{{ event_url | escape }}"
           data-title="{{ section.settings.embed_title | escape }}"
         ></custom-booking-calendly>
-        <a class="custom-booking__fallback" href="{{ event_url | escape }}">
-          {{ section.settings.fallback_label | escape }}
+        <a class="custom-booking__fallback" href="{{ event_url | escape }}" target="_blank" rel="noopener noreferrer">
+          {{ section.settings.fallback_label | escape }}<span class="visually-hidden"> (opens in a new tab)</span>
         </a>
       {% else %}
         <div class="custom-booking__placeholder">
