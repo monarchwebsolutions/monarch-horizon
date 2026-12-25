@@ -17,7 +17,8 @@
           "name": "Hero headline and tagline",
           "settings": {
             "headline": "Sell <strong>More</strong>",
-            "accent_line": "<strong>Products</strong> Online",
+            "accent_line": "<strong>Products</strong>",
+            "third_line": "Online",
             "tagline": "Premium Shopify store design, development, and optimization for DTC brands"
           },
           "blocks": {}
