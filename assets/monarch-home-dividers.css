@@ -1,9 +1,34 @@
-.shopify-section .custom-featured-projects {
-  box-shadow: inset 0 -12px 18px -16px rgb(12 43 29 / 24%);
+/* Let the review background extend into the adjacent sections. */
+.shopify-section .custom-reviews {
+  position: relative;
 }
 
-.shopify-section .custom-booking {
-  box-shadow: inset 0 12px 18px -16px rgb(12 43 29 / 24%);
+.custom-reviews__wave {
+  display: none;
+  position: absolute;
+  inset-inline: 0;
+  block-size: clamp(18px, 2.8vw, 44px);
+  color: var(--reviews-background);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.custom-reviews__wave svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 -3px 4px rgb(12 43 29 / 10%));
+}
+
+.shopify-section:has(.custom-featured-projects) + .shopify-section .custom-reviews__wave--top {
+  display: block;
+  bottom: calc(100% - 1px);
+}
+
+.shopify-section:has(+ .shopify-section .custom-booking) .custom-reviews__wave--bottom {
+  display: block;
+  top: calc(100% - 1px);
+  transform: rotate(180deg);
 }
 
 /* Count only sections with a divider, even when the homepage is reordered. */
