@@ -817,7 +817,7 @@
       "settings": {
         "anchor": "book",
         "show_booking_button": false,
-        "calendly_url": "https://calendly.com/monarchwebsolutions/discovery",
+        "calendly_url": "https://calendly.com/monarchwebsolutions/intro-call-live-audit",
         "embed_title": "Calendly booking",
         "fallback_label": "Open booking page",
         "placeholder_label": "Calendly booking embed — placeholder",
