@@ -264,7 +264,7 @@
         "client_abc360": {
           "type": "client",
           "settings": {
-            "image": "shopify://shop_images/client-abc360.jpg",
+            "image": "shopify://shop_images/abc360-thumbnail.jpg",
             "title": "ABC360",
             "note": "",
             "url": "https://abc360bar.com/",
@@ -429,7 +429,7 @@
         "project_xTheRr": {
           "type": "project",
           "settings": {
-            "image": "shopify://shop_images/client-abc360.jpg",
+            "image": "shopify://shop_images/abc360-thumbnail.jpg",
             "panel_background": "",
             "name": "ABC 360 Bar",
             "category": "Food & nutrition",
@@ -497,6 +497,7 @@
       ],
       "name": "Custom featured projects",
       "settings": {
+        "all_projects_url": "shopify://pages/our-work",
         "heading": "Good products. Better storefronts.",
         "heading_tag": "h2",
         "anchor": "work",
@@ -511,8 +512,7 @@
         "top_desktop": 100,
         "bottom_desktop": 100,
         "top_mobile": 56,
-        "bottom_mobile": 56,
-        "all_projects_url": "shopify://pages/our-work"
+        "bottom_mobile": 56
       }
     },
     "custom_why_monarch_yVRCzA": {
