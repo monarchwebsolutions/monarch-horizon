@@ -421,7 +421,7 @@
             "panel_background": "",
             "name": "Craftmix",
             "category": "Beverage",
-            "headline": "A Shopify rebuild that also supports new offers.",
+            "headline": "Custom Shopify Store Development & Optimization",
             "description": "<p>We rebuilt the storefront and later developed dedicated campaign pages for cocktail and mocktail mixes and hydration products.</p><p>Each campaign had a landing page where shoppers could understand the product, see the trial offer, and learn how the subscription works.</p>",
             "url": ""
           }
@@ -433,7 +433,7 @@
             "panel_background": "",
             "name": "ABC 360 Bar",
             "category": "Food & nutrition",
-            "headline": "A storefront built to help shoppers choose their first box.",
+            "headline": "Full Shopify Store Design & Development",
             "description": "<p>We launched a Shopify store for a protein meal bar brand with multiple flavors, pack sizes, and a variety sampler.</p><p>Shoppers can compare the options, learn what makes each bar different, and start with a sampler before committing to a full box.</p>",
             "url": ""
           }
@@ -445,8 +445,43 @@
             "panel_background": "",
             "name": "StronGRR",
             "category": "Supplement",
-            "headline": "A Shopify landing page that also supports new offers.",
+            "headline": "Landing Page Design & Development",
             "description": "<p>We developed dedicated campaign pages for performance supplement brand products.</p><p>Each campaign had a landing page where shoppers could understand the product, see the trial offer, and learn how the subscription works.</p>",
+            "url": ""
+          }
+        },
+        "project_FjTDnT": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/client-rtr.jpg",
+            "panel_background": "",
+            "name": "RTR Vehicles",
+            "category": "Automotive",
+            "headline": "Shopify Store Audit & Conversion-Rate Optimization (CRO)",
+            "description": "",
+            "url": ""
+          }
+        },
+        "project_yLf6TY": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/client-trueames.jpg",
+            "panel_background": "",
+            "name": "True Ames",
+            "category": "Sports & Recreation",
+            "headline": "Shopify Store Migration & Custom Development",
+            "description": "",
+            "url": ""
+          }
+        },
+        "project_FmbcrL": {
+          "type": "project",
+          "settings": {
+            "panel_background": "",
+            "name": "Project placeholder",
+            "category": "",
+            "headline": "",
+            "description": "",
             "url": ""
           }
         }
@@ -454,7 +489,10 @@
       "block_order": [
         "project_VUhJgc",
         "project_xTheRr",
-        "project_QMTc9C"
+        "project_QMTc9C",
+        "project_FjTDnT",
+        "project_yLf6TY",
+        "project_FmbcrL"
       ],
       "name": "Custom featured projects",
       "settings": {
