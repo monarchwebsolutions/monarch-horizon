@@ -40,8 +40,8 @@
     "work_projects": {
       "type": "custom-work-projects",
       "blocks": {
-        "featured1": {
-          "type": "featured",
+        "project1": {
+          "type": "project",
           "settings": {
             "image": "shopify://shop_images/craftmix-thumbnail.jpg",
             "placeholder": "Craftmix storefront screenshot",
@@ -67,7 +67,7 @@
             "tags": "Full Design & Development\nLanding Pages\nCRO\nCPG Brand\nHealth & Supplements",
             "url": "",
             "link_label": "Visit the live store",
-            "heading_tag": "h3"
+            "heading_tag": "h2"
           }
         },
         "project3": {
@@ -82,7 +82,7 @@
             "tags": "Landing Page Design & Development\nCRO\nCPG Brand",
             "url": "",
             "link_label": "Visit the live store",
-            "heading_tag": "h3"
+            "heading_tag": "h2"
           }
         },
         "project4": {
@@ -97,7 +97,7 @@
             "tags": "Full Design & Development\nCPG Brand\nHealth & Supplements",
             "url": "",
             "link_label": "Visit the live store",
-            "heading_tag": "h3"
+            "heading_tag": "h2"
           }
         },
         "project5": {
@@ -112,7 +112,7 @@
             "tags": "",
             "url": "",
             "link_label": "Visit the live store",
-            "heading_tag": "h3"
+            "heading_tag": "h2"
           }
         },
         "project6": {
@@ -127,7 +127,7 @@
             "tags": "",
             "url": "",
             "link_label": "Visit the live store",
-            "heading_tag": "h3"
+            "heading_tag": "h2"
           }
         },
         "project7": {
@@ -139,15 +139,15 @@
             "category": "Supplement",
             "headline": "A Shopify landing page that also supports new offers.",
             "description": "lorem ipsum dolor sit amet consectetur adipiscing elit reprehenderit id repellendus est reprehenderit fugiat ea fugiat ut repellendus consectetur assumenda in harum amet cillum et aut  repellendus est reprehenderit fugiat ea fugiat ut",
-            "tags": "Rebuild\nLorem ipsum",
+            "tags": "Rebuild",
             "url": "",
             "link_label": "Visit the live store",
-            "heading_tag": "h3"
+            "heading_tag": "h2"
           }
         }
       },
       "block_order": [
-        "featured1",
+        "project1",
         "project2",
         "project3",
         "project4",
@@ -156,22 +156,17 @@
         "project7"
       ],
       "settings": {
-        "featured_label": "Featured project",
         "background": "",
         "text_color": "",
-        "featured_background": "",
-        "featured_placeholder": "",
         "grid_placeholder": "",
-        "featured_tags_background": "",
-        "featured_tags_text": "",
-        "grid_tags_background": "{{ settings.color_palette.color3 }}",
-        "grid_tags_text": "{{ settings.color_palette.background }}",
-        "top_desktop": 72,
-        "top_mobile": 40,
+        "grid_tags_background": "{{ settings.color_palette.color4 }}",
+        "grid_tags_text": "{{ settings.color_palette.color1 }}",
+        "top_desktop": 48,
+        "top_mobile": 32,
         "bottom_desktop": 72,
         "bottom_mobile": 56,
-        "gap_desktop": 64,
-        "gap_mobile": 40
+        "gap_desktop": 40,
+        "gap_mobile": 28
       }
     },
     "work_stats": {
