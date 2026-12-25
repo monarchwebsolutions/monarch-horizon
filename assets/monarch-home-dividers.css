@@ -1,7 +1,11 @@
-/* Anchor each rule to its section pair, even when the homepage is reordered. */
+/* Keep the recessed lower edge with Featured Projects when sections move. */
+.shopify-section .custom-featured-projects {
+  box-shadow: inset 0 -12px 18px -16px rgb(12 43 29 / 24%);
+}
+
 :is(
   .shopify-section:has(.custom-client-slider) + .shopify-section .custom-why-monarch,
-  .shopify-section:has(.custom-featured-projects) + .shopify-section .custom-reviews,
+  .shopify-section .custom-featured-projects,
   .shopify-section:has(.custom-booking) + .shopify-section .custom-final-cta
 )::before {
   content: "";
@@ -15,7 +19,7 @@
   animation: monarch-divider-sweep 14s linear infinite;
 }
 
-.shopify-section:has(.custom-featured-projects) + .shopify-section .custom-reviews::before {
+.shopify-section .custom-featured-projects::before {
   background-size: 30% 100%;
   animation-direction: reverse;
   animation-duration: 17s;
@@ -41,7 +45,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #MainContent :is(.custom-why-monarch, .custom-reviews, .custom-final-cta)::before {
+  #MainContent :is(.custom-why-monarch, .custom-featured-projects, .custom-final-cta)::before {
     animation: none;
   }
 }
