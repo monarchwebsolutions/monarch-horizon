@@ -434,7 +434,7 @@
             "name": "ABC 360 Bar",
             "category": "Food & nutrition",
             "headline": "Full Shopify Store Design & Development",
-            "description": "<p>Designed and developed a complete Shopify store for ABC 360 Bar, a meal replacement bar brand. Built a nutrition comparison table, set up variety packs, and integrated Appstle so customers can subscribe to their favorite flavors at a discount.</p>",
+            "description": "<p>Designed and developed a Shopify store for ABC 360 Bar, a meal replacement bar brand. Customers can now compare nutrition by flavor, try several flavors in a variety pack, or subscribe to regular deliveries at a discount.</p><p>Built a custom nutrition comparison table, configured pack sizes and flavor options, and integrated Appstle to show subscription savings directly on the product page.</p>",
             "url": "https://abc360bar.com/"
           }
         },
@@ -446,7 +446,7 @@
             "name": "RTR Vehicles",
             "category": "Automotive",
             "headline": "Shopify Store Audit & Conversion-Rate Optimization (CRO)",
-            "description": "<p>Audited RTR Vehicles’ Shopify Plus store and prioritized improvements ahead of Black Friday. Updated the navigation, product pages, cart, and checkout. From Black Friday through Christmas Eve 2025, RTR’s conversion rate was up 22% year over year.</p>",
+            "description": "<p>Audited and optimized RTR Vehicles’ Shopify Plus store ahead of Black Friday. From Black Friday through Christmas Eve 2025, the store’s conversion rate was 22% higher than during the same period in 2024.</p><p>Prioritized updates based on the audit findings, reorganized navigation around parts, wheels, and merchandise, and simplified the steps from product selection through checkout.</p>",
             "url": "https://www.rtrvehicles.com/"
           }
         },
@@ -458,7 +458,7 @@
             "name": "StronGRR",
             "category": "Supplement",
             "headline": "Shopify Landing Page Design & Development",
-            "description": "<p>Created a custom Shopify landing page for StronGRR’s creatine supplement. Highlighted third-party testing and product comparisons, then built a purchase section where customers can compare bundle pricing, select a subscription, and choose their delivery schedule.</p>",
+            "description": "<p>Created a Shopify landing page for StronGRR’s creatine supplement that lets athletes review testing credentials, compare bundle prices, and place an order without leaving the page.</p><p>Designed and developed a side-by-side product comparison, highlighted independent testing and customer reviews, and built a custom order form with one-time purchase and subscription options.</p>",
             "url": "https://strongrrsupplements.com/pages/creatine"
           }
         },
@@ -470,7 +470,7 @@
             "name": "True Ames",
             "category": "Sports & Recreation",
             "headline": "Shopify Store Migration & Custom Development",
-            "description": "<p>Consolidated retail and wholesale operations for True Ames, a surfboard fin manufacturer, into one Shopify Plus store. Migrated wholesale accounts and order history, configured account-specific pricing, and built a custom tool that lets surfers compare fin shapes to scale.</p>",
+            "description": "<p>Consolidated two Shopify stores for True Ames, a surfboard fin manufacturer. The team now manages retail and wholesale orders in one place, and wholesale customers see their assigned pricing when they sign in.</p><p>Migrated wholesale accounts and order history to Shopify Plus, configured customer-specific catalogs, and developed an interactive tool that lets surfers compare fin shapes side by side at the same scale.</p>",
             "url": "https://www.trueames.com/"
           }
         },
@@ -482,7 +482,7 @@
             "name": "Greenpet",
             "category": "Pet Care",
             "headline": "WooCommerce to Shopify Store Migration &   Redesign",
-            "description": "<p>Migrated Greenpet, an Australian pet care retailer, from WooCommerce to Shopify. Redesigned the storefront, transferred the product catalog, customer accounts, and reviews, and connected Shopify to the team’s existing systems for in-store sales, accounting, and shipping.</p>",
+            "description": "<p>Migrated Greenpet, an Australian pet care retailer, from WooCommerce to Shopify. The redesign made the catalog easier to navigate while allowing the team to keep its existing systems for in-store sales, accounting, and shipping.</p><p>Reorganized store navigation, transferred product data, customer accounts, and reviews, and connected the new store to Hike, Xero, and Starshipit.</p>",
             "url": "https://greenpet.com.au/"
           }
         }
