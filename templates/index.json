@@ -271,46 +271,6 @@
             "new_tab": true
           }
         },
-        "client_superior": {
-          "type": "client",
-          "settings": {
-            "image": "shopify://shop_images/client-superior.jpg",
-            "title": "Superior Pool Heating",
-            "note": "",
-            "url": "https://www.superiorpoolheating.com/",
-            "new_tab": true
-          }
-        },
-        "client_aroom": {
-          "type": "client",
-          "settings": {
-            "image": "shopify://shop_images/client-aroom.jpg",
-            "title": "A Room of Her Own",
-            "note": "",
-            "url": "https://aroomofherown.com/",
-            "new_tab": true
-          }
-        },
-        "client_keepshield": {
-          "type": "client",
-          "settings": {
-            "image": "shopify://shop_images/client-keepshield.jpg",
-            "title": "Keepshield",
-            "note": "",
-            "url": "https://www.keepshieldlabs.com/",
-            "new_tab": true
-          }
-        },
-        "client_pitchfit": {
-          "type": "client",
-          "settings": {
-            "image": "shopify://shop_images/client-pitchfit.jpg",
-            "title": "PitchFit",
-            "note": "",
-            "url": "https://drinkpitchfit.com/",
-            "new_tab": true
-          }
-        },
         "client_rtr": {
           "type": "client",
           "settings": {
@@ -321,13 +281,13 @@
             "new_tab": true
           }
         },
-        "client_houston": {
+        "client_trueames": {
           "type": "client",
           "settings": {
-            "image": "shopify://shop_images/client-houston.jpg",
-            "title": "Houston Greek Festival",
+            "image": "shopify://shop_images/client-trueames.jpg",
+            "title": "True Ames",
             "note": "",
-            "url": "https://www.greekfestival.org/",
+            "url": "https://www.trueames.com/",
             "new_tab": true
           }
         },
@@ -341,13 +301,23 @@
             "new_tab": true
           }
         },
-        "client_doggrief": {
+        "client_aroom": {
           "type": "client",
           "settings": {
-            "image": "shopify://shop_images/client-doggrief.jpg",
-            "title": "Dog Grief Guide",
+            "image": "shopify://shop_images/client-aroom.jpg",
+            "title": "A Room of Her Own",
             "note": "",
-            "url": "https://doggriefguide.com/",
+            "url": "https://aroomofherown.com/",
+            "new_tab": true
+          }
+        },
+        "client_superior": {
+          "type": "client",
+          "settings": {
+            "image": "shopify://shop_images/client-superior.jpg",
+            "title": "Superior Pool Heating",
+            "note": "",
+            "url": "https://www.superiorpoolheating.com/",
             "new_tab": true
           }
         },
@@ -361,13 +331,47 @@
             "new_tab": true
           }
         },
-        "client_trueames": {
+        "client_keepshield": {
           "type": "client",
+          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/client-trueames.jpg",
-            "title": "True Ames",
+            "image": "shopify://shop_images/client-keepshield.jpg",
+            "title": "Keepshield",
             "note": "",
-            "url": "https://www.trueames.com/",
+            "url": "https://www.keepshieldlabs.com/",
+            "new_tab": true
+          }
+        },
+        "client_pitchfit": {
+          "type": "client",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/client-pitchfit.jpg",
+            "title": "PitchFit",
+            "note": "",
+            "url": "https://drinkpitchfit.com/",
+            "new_tab": true
+          }
+        },
+        "client_houston": {
+          "type": "client",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/client-houston.jpg",
+            "title": "Houston Greek Festival",
+            "note": "",
+            "url": "https://www.greekfestival.org/",
+            "new_tab": true
+          }
+        },
+        "client_doggrief": {
+          "type": "client",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/client-doggrief.jpg",
+            "title": "Dog Grief Guide",
+            "note": "",
+            "url": "https://doggriefguide.com/",
             "new_tab": true
           }
         }
@@ -378,16 +382,16 @@
         "client_strongrr",
         "client_klaris",
         "client_abc360",
-        "client_superior",
+        "client_rtr",
+        "client_trueames",
+        "client_kobo",
         "client_aroom",
+        "client_superior",
+        "client_freewell",
         "client_keepshield",
         "client_pitchfit",
-        "client_rtr",
         "client_houston",
-        "client_kobo",
-        "client_doggrief",
-        "client_freewell",
-        "client_trueames"
+        "client_doggrief"
       ],
       "name": "Custom client slider",
       "settings": {
@@ -395,7 +399,7 @@
         "background_color": "",
         "text_color": "",
         "autoplay": true,
-        "speed": 20,
+        "speed": 30,
         "image_ratio": "3 / 2",
         "desktop_width": 290,
         "mobile_width": 236,
