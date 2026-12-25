@@ -91,6 +91,22 @@
   --button-border-color: var(--final-cta-contact-border, var(--color-secondary-button-hover-border));
 }
 
+[data-template="index"] .custom-final-cta__inner {
+  max-inline-size: 720px;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: min(32px, var(--final-cta-spacing));
+}
+
+[data-template="index"] .custom-final-cta__paragraph {
+  margin-inline: auto;
+}
+
+[data-template="index"] .custom-final-cta__actions {
+  justify-content: center;
+}
+
 @container (max-width: 760px) {
   .custom-final-cta .custom-final-cta__inner {
     flex-direction: column;
