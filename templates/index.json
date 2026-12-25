@@ -422,110 +422,6 @@
         "mobile_bottom": 36
       }
     },
-    "custom_featured_projects_8dieTE": {
-      "type": "custom-featured-projects",
-      "blocks": {
-        "project_xTheRr": {
-          "type": "project",
-          "settings": {
-            "image": "shopify://shop_images/abc360-thumbnail.jpg",
-            "panel_background": "",
-            "name": "ABC 360 Bar",
-            "category": "Food & nutrition",
-            "headline": "Full Shopify Store Design & Development",
-            "description": "<p>Designed and developed a Shopify store for ABC 360 Bar, a meal replacement bar brand. Customers can now compare nutrition by flavor, try several flavors in a variety pack, or subscribe to regular deliveries at a discount.</p><p>Built a custom nutrition comparison table, configured pack sizes and flavor options, and integrated Appstle to show subscription savings directly on the product page.</p>",
-            "url": "https://abc360bar.com/"
-          }
-        },
-        "project_VUhJgc": {
-          "type": "project",
-          "settings": {
-            "image": "shopify://shop_images/client-craftmix.jpg",
-            "panel_background": "",
-            "name": "Craftmix",
-            "category": "Beverage",
-            "headline": "Custom Shopify Store Development & Ongoing Maintenance",
-            "description": "<p>Rebuilt the Shopify store for Craftmix, a fast-growing beverage brand, resulting in a modern, optimized user experience built on a flexible foundation that supports the brand’s evolving needs as it continues to scale.&nbsp;<br/><br/>Collaborated on a fully custom design, handled full development, and optimized the site for search and accessibility. Monarch continues to provide ongoing maintenance and custom &nbsp;development.</p>",
-            "url": "https://www.craftmix.com/"
-          }
-        },
-        "project_QMTc9C": {
-          "type": "project",
-          "settings": {
-            "image": "shopify://shop_images/client-strongrr.jpg",
-            "panel_background": "",
-            "name": "StronGRR",
-            "category": "Supplement",
-            "headline": "Shopify Landing Page Design & Development",
-            "description": "<p>Created a Shopify landing page for StronGRR’s creatine supplement that lets athletes review testing credentials, compare bundle prices, and place an order without leaving the page.</p><p>Designed and developed a side-by-side product comparison, highlighted independent testing and customer reviews, and built a custom order form with one-time purchase and subscription options.</p>",
-            "url": "https://strongrrsupplements.com/pages/creatine"
-          }
-        },
-        "project_yLf6TY": {
-          "type": "project",
-          "settings": {
-            "image": "shopify://shop_images/client-trueames.jpg",
-            "panel_background": "",
-            "name": "True Ames",
-            "category": "Sports & Recreation",
-            "headline": "Shopify Store Migration & Custom Development",
-            "description": "<p>Consolidated two Shopify stores for True Ames, a surfboard fin manufacturer. The team now manages retail and wholesale orders in one place, and wholesale customers see their assigned pricing when they sign in.</p><p>Migrated wholesale accounts and order history to Shopify Plus, configured customer-specific catalogs, and developed an interactive tool that lets surfers compare fin shapes side by side at the same scale.</p>",
-            "url": "https://www.trueames.com/"
-          }
-        },
-        "project_FjTDnT": {
-          "type": "project",
-          "settings": {
-            "image": "shopify://shop_images/client-rtr.jpg",
-            "panel_background": "",
-            "name": "RTR Vehicles",
-            "category": "Automotive",
-            "headline": "Shopify Store Audit & Conversion-Rate Optimization (CRO)",
-            "description": "<p>Audited and optimized RTR Vehicles’ Shopify Plus store ahead of Black Friday. From Black Friday through Christmas Eve 2025, the store’s conversion rate was 22% higher than during the same period in 2024.</p><p>Prioritized updates based on the audit findings, reorganized navigation around parts, wheels, and merchandise, and simplified the steps from product selection through checkout.</p>",
-            "url": "https://www.rtrvehicles.com/"
-          }
-        },
-        "project_FmbcrL": {
-          "type": "project",
-          "settings": {
-            "image": "shopify://shop_images/client-greenpet.jpg",
-            "panel_background": "",
-            "name": "Greenpet",
-            "category": "Pet Care",
-            "headline": "WooCommerce to Shopify Store Migration &   Redesign",
-            "description": "<p>Migrated Greenpet, an Australian pet care retailer, from WooCommerce to Shopify. The redesign made the catalog easier to navigate while allowing the team to keep its existing systems for in-store sales, accounting, and shipping.</p><p>Reorganized store navigation, transferred product data, customer accounts, and reviews, and connected the new store to Hike, Xero, and Starshipit.</p>",
-            "url": "https://greenpet.com.au/"
-          }
-        }
-      },
-      "block_order": [
-        "project_xTheRr",
-        "project_VUhJgc",
-        "project_QMTc9C",
-        "project_yLf6TY",
-        "project_FjTDnT",
-        "project_FmbcrL"
-      ],
-      "name": "Custom featured projects",
-      "settings": {
-        "all_projects_url": "shopify://pages/our-work",
-        "heading": "Featured Projects",
-        "heading_tag": "h2",
-        "anchor": "work",
-        "background_color": "{{ settings.color_palette.color7 }}",
-        "text_color": "",
-        "heading_desktop": 66,
-        "heading_mobile": 38,
-        "heading_gap_desktop": 44,
-        "heading_gap_mobile": 28,
-        "gap_desktop": 40,
-        "gap_mobile": 40,
-        "top_desktop": 100,
-        "bottom_desktop": 100,
-        "top_mobile": 56,
-        "bottom_mobile": 56
-      }
-    },
     "custom_why_monarch_yVRCzA": {
       "type": "custom-why-monarch",
       "blocks": {
@@ -680,54 +576,108 @@
         "padding_bottom_mobile": 48
       }
     },
-    "custom_booking_TCPETt": {
-      "type": "custom-booking",
+    "custom_featured_projects_8dieTE": {
+      "type": "custom-featured-projects",
       "blocks": {
-        "heading_nYqtFT": {
-          "type": "heading",
+        "project_xTheRr": {
+          "type": "project",
           "settings": {
-            "text": "Your next chapter starts here.",
-            "tag": "h2"
+            "image": "shopify://shop_images/abc360-thumbnail.jpg",
+            "panel_background": "",
+            "name": "ABC 360 Bar",
+            "category": "Food & nutrition",
+            "headline": "Full Shopify Store Design & Development",
+            "description": "<p>Designed and developed a Shopify store for ABC 360 Bar, a meal replacement bar brand. Customers can now compare nutrition by flavor, try several flavors in a variety pack, or subscribe to regular deliveries at a discount.</p><p>Built a custom nutrition comparison table, configured pack sizes and flavor options, and integrated Appstle to show subscription savings directly on the product page.</p>",
+            "url": "https://abc360bar.com/"
           }
         },
-        "paragraph_8NjcXH": {
-          "type": "paragraph",
+        "project_VUhJgc": {
+          "type": "project",
           "settings": {
-            "text": ""
+            "image": "shopify://shop_images/client-craftmix.jpg",
+            "panel_background": "",
+            "name": "Craftmix",
+            "category": "Beverage",
+            "headline": "Custom Shopify Store Development & Ongoing Maintenance",
+            "description": "<p>Rebuilt the Shopify store for Craftmix, a fast-growing beverage brand, resulting in a modern, optimized user experience built on a flexible foundation that supports the brand’s evolving needs as it continues to scale.&nbsp;<br/><br/>Collaborated on a fully custom design, handled full development, and optimized the site for search and accessibility. Monarch continues to provide ongoing maintenance and custom &nbsp;development.</p>",
+            "url": "https://www.craftmix.com/"
           }
         },
-        "button_6aghhq": {
-          "type": "button",
+        "project_QMTc9C": {
+          "type": "project",
           "settings": {
-            "label": "Book a call",
-            "link": ""
+            "image": "shopify://shop_images/client-strongrr.jpg",
+            "panel_background": "",
+            "name": "StronGRR",
+            "category": "Supplement",
+            "headline": "Shopify Landing Page Design & Development",
+            "description": "<p>Created a Shopify landing page for StronGRR’s creatine supplement that lets athletes review testing credentials, compare bundle prices, and place an order without leaving the page.</p><p>Designed and developed a side-by-side product comparison, highlighted independent testing and customer reviews, and built a custom order form with one-time purchase and subscription options.</p>",
+            "url": "https://strongrrsupplements.com/pages/creatine"
+          }
+        },
+        "project_yLf6TY": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/client-trueames.jpg",
+            "panel_background": "",
+            "name": "True Ames",
+            "category": "Sports & Recreation",
+            "headline": "Shopify Store Migration & Custom Development",
+            "description": "<p>Consolidated two Shopify stores for True Ames, a surfboard fin manufacturer. The team now manages retail and wholesale orders in one place, and wholesale customers see their assigned pricing when they sign in.</p><p>Migrated wholesale accounts and order history to Shopify Plus, configured customer-specific catalogs, and developed an interactive tool that lets surfers compare fin shapes side by side at the same scale.</p>",
+            "url": "https://www.trueames.com/"
+          }
+        },
+        "project_FjTDnT": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/client-rtr.jpg",
+            "panel_background": "",
+            "name": "RTR Vehicles",
+            "category": "Automotive",
+            "headline": "Shopify Store Audit & Conversion-Rate Optimization (CRO)",
+            "description": "<p>Audited and optimized RTR Vehicles’ Shopify Plus store ahead of Black Friday. From Black Friday through Christmas Eve 2025, the store’s conversion rate was 22% higher than during the same period in 2024.</p><p>Prioritized updates based on the audit findings, reorganized navigation around parts, wheels, and merchandise, and simplified the steps from product selection through checkout.</p>",
+            "url": "https://www.rtrvehicles.com/"
+          }
+        },
+        "project_FmbcrL": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/client-greenpet.jpg",
+            "panel_background": "",
+            "name": "Greenpet",
+            "category": "Pet Care",
+            "headline": "WooCommerce to Shopify Store Migration &   Redesign",
+            "description": "<p>Migrated Greenpet, an Australian pet care retailer, from WooCommerce to Shopify. The redesign made the catalog easier to navigate while allowing the team to keep its existing systems for in-store sales, accounting, and shipping.</p><p>Reorganized store navigation, transferred product data, customer accounts, and reviews, and connected the new store to Hike, Xero, and Starshipit.</p>",
+            "url": "https://greenpet.com.au/"
           }
         }
       },
       "block_order": [
-        "heading_nYqtFT",
-        "paragraph_8NjcXH",
-        "button_6aghhq"
+        "project_xTheRr",
+        "project_VUhJgc",
+        "project_QMTc9C",
+        "project_yLf6TY",
+        "project_FjTDnT",
+        "project_FmbcrL"
       ],
-      "name": "Custom booking",
+      "name": "Custom featured projects",
       "settings": {
-        "anchor": "book",
-        "show_booking_button": false,
-        "calendly_url": "https://calendly.com/monarchwebsolutions/discovery",
-        "embed_title": "Calendly booking",
-        "fallback_label": "Open booking page",
-        "placeholder_label": "Calendly booking embed — placeholder",
-        "placeholder_note": "Replace with the live Calendly inline widget at build.",
-        "embed_desktop": 700,
-        "embed_mobile": 760,
+        "all_projects_url": "shopify://pages/our-work",
+        "heading": "Featured Projects",
+        "heading_tag": "h2",
+        "anchor": "work",
         "background_color": "{{ settings.color_palette.color7 }}",
-        "text_color": "{{ settings.color_palette.foreground }}",
+        "text_color": "",
         "heading_desktop": 66,
         "heading_mobile": 38,
-        "top_desktop": 72,
-        "bottom_desktop": 72,
-        "top_mobile": 48,
-        "bottom_mobile": 48
+        "heading_gap_desktop": 44,
+        "heading_gap_mobile": 28,
+        "gap_desktop": 40,
+        "gap_mobile": 40,
+        "top_desktop": 100,
+        "bottom_desktop": 100,
+        "top_mobile": 56,
+        "bottom_mobile": 56
       }
     },
     "custom_reviews_iGYNnm": {
@@ -833,12 +783,62 @@
         "autoplay_seconds": 5
       }
     },
+    "custom_booking_TCPETt": {
+      "type": "custom-booking",
+      "blocks": {
+        "heading_nYqtFT": {
+          "type": "heading",
+          "settings": {
+            "text": "Your next chapter starts here.",
+            "tag": "h2"
+          }
+        },
+        "paragraph_8NjcXH": {
+          "type": "paragraph",
+          "settings": {
+            "text": ""
+          }
+        },
+        "button_6aghhq": {
+          "type": "button",
+          "settings": {
+            "label": "Book a call",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_nYqtFT",
+        "paragraph_8NjcXH",
+        "button_6aghhq"
+      ],
+      "name": "Custom booking",
+      "settings": {
+        "anchor": "book",
+        "show_booking_button": false,
+        "calendly_url": "https://calendly.com/monarchwebsolutions/discovery",
+        "embed_title": "Calendly booking",
+        "fallback_label": "Open booking page",
+        "placeholder_label": "Calendly booking embed — placeholder",
+        "placeholder_note": "Replace with the live Calendly inline widget at build.",
+        "embed_desktop": 700,
+        "embed_mobile": 760,
+        "background_color": "{{ settings.color_palette.color7 }}",
+        "text_color": "{{ settings.color_palette.foreground }}",
+        "heading_desktop": 66,
+        "heading_mobile": 38,
+        "top_desktop": 72,
+        "bottom_desktop": 72,
+        "top_mobile": 48,
+        "bottom_mobile": 48
+      }
+    },
     "custom_final_cta_yi6JaN": {
       "type": "custom-final-cta",
       "name": "Custom final CTA",
       "settings": {
         "centre_content_mobile": true,
-        "heading": "Let’s build what’s next.",
+        "heading": "Let’s talk Shop.",
         "heading_tag": "h2",
         "paragraph": "",
         "booking_label": "Book a call",
@@ -871,8 +871,8 @@
     "custom_client_slider_8WEKXX",
     "custom_why_monarch_yVRCzA",
     "custom_featured_projects_8dieTE",
-    "custom_booking_TCPETt",
     "custom_reviews_iGYNnm",
+    "custom_booking_TCPETt",
     "custom_final_cta_yi6JaN"
   ]
 }
