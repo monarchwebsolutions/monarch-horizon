@@ -421,7 +421,7 @@
             "panel_background": "",
             "name": "Craftmix",
             "category": "Beverage",
-            "headline": "Custom Shopify Store Development & Optimization",
+            "headline": "Custom Shopify Store Development & Ongoing Maintenance",
             "description": "<p>We rebuilt the storefront and later developed dedicated campaign pages for cocktail and mocktail mixes and hydration products.</p><p>Each campaign had a landing page where shoppers could understand the product, see the trial offer, and learn how the subscription works.</p>",
             "url": ""
           }
@@ -429,24 +429,12 @@
         "project_xTheRr": {
           "type": "project",
           "settings": {
-            "image": "shopify://shop_images/abc360.jpg",
+            "image": "shopify://shop_images/abc360-thumbnail.jpg",
             "panel_background": "",
             "name": "ABC 360 Bar",
             "category": "Food & nutrition",
             "headline": "Full Shopify Store Design & Development",
             "description": "<p>We launched a Shopify store for a protein meal bar brand with multiple flavors, pack sizes, and a variety sampler.</p><p>Shoppers can compare the options, learn what makes each bar different, and start with a sampler before committing to a full box.</p>",
-            "url": ""
-          }
-        },
-        "project_QMTc9C": {
-          "type": "project",
-          "settings": {
-            "image": "shopify://shop_images/stronGRR.jpg",
-            "panel_background": "",
-            "name": "StronGRR",
-            "category": "Supplement",
-            "headline": "Landing Page Design & Development",
-            "description": "<p>We developed dedicated campaign pages for performance supplement brand products.</p><p>Each campaign had a landing page where shoppers could understand the product, see the trial offer, and learn how the subscription works.</p>",
             "url": ""
           }
         },
@@ -459,6 +447,18 @@
             "category": "Automotive",
             "headline": "Shopify Store Audit & Conversion-Rate Optimization (CRO)",
             "description": "",
+            "url": ""
+          }
+        },
+        "project_QMTc9C": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/client-strongrr.jpg",
+            "panel_background": "",
+            "name": "StronGRR",
+            "category": "Supplement",
+            "headline": "Shopify Landing Page Design & Development",
+            "description": "<p>We developed dedicated campaign pages for performance supplement brand products.</p><p>Each campaign had a landing page where shoppers could understand the product, see the trial offer, and learn how the subscription works.</p>",
             "url": ""
           }
         },
@@ -477,10 +477,11 @@
         "project_FmbcrL": {
           "type": "project",
           "settings": {
+            "image": "shopify://shop_images/client-greenpet.jpg",
             "panel_background": "",
-            "name": "Project placeholder",
-            "category": "",
-            "headline": "",
+            "name": "Greenpet",
+            "category": "Pet Care",
+            "headline": "WooCommerce to Shopify Store Migration &   Redesign",
             "description": "",
             "url": ""
           }
@@ -489,8 +490,8 @@
       "block_order": [
         "project_VUhJgc",
         "project_xTheRr",
-        "project_QMTc9C",
         "project_FjTDnT",
+        "project_QMTc9C",
         "project_yLf6TY",
         "project_FmbcrL"
       ],
