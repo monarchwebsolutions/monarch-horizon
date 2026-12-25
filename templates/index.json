@@ -805,7 +805,7 @@
         "paragraph_8NjcXH": {
           "type": "paragraph",
           "settings": {
-            "text": ""
+            "text": "Every call includes a live audit of your existing store or business and targeted recommendations to help you make more sales."
           }
         },
         "button_6aghhq": {
@@ -827,6 +827,7 @@
         "show_booking_button": false,
         "calendly_url": "https://calendly.com/monarchwebsolutions/intro-call-live-audit",
         "embed_title": "Calendly booking",
+        "booking_note": "Cancel anytime - No strings attached",
         "fallback_label": "Open booking page",
         "placeholder_label": "Calendly booking embed — placeholder",
         "placeholder_note": "Replace with the live Calendly inline widget at build.",
