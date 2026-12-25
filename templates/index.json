@@ -410,7 +410,7 @@
         "background_color": "",
         "text_color": "",
         "autoplay": true,
-        "speed": 80,
+        "speed": 30,
         "image_ratio": "3 / 2",
         "desktop_width": 290,
         "mobile_width": 236,
