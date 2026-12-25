@@ -718,13 +718,53 @@
             "company": "Craftmix",
             "source": "upwork"
           }
+        },
+        "review_freewell": {
+          "type": "review",
+          "settings": {
+            "quote": "“I would highly recommend him as working with him makes us feel like he truly has our best interest at heart.”",
+            "name": "Shandi N.",
+            "company": "FREEWELL",
+            "source": "upwork"
+          }
+        },
+        "review_klaris": {
+          "type": "review",
+          "settings": {
+            "quote": "“Daniel has consistently delivered quality work in a timely manner at a very reasonable price.”",
+            "name": "Chase H.",
+            "company": "Klaris",
+            "source": "designrush"
+          }
+        },
+        "review_trueames": {
+          "type": "review",
+          "settings": {
+            "quote": "“Without hesitation, I would engage Daniel on future Shopify projects. I highly recommend him for Shopify buildouts and optimizations of all kinds.”",
+            "name": "Gabriel M.",
+            "company": "True Ames",
+            "source": "upwork"
+          }
+        },
+        "review_craftmix2": {
+          "type": "review",
+          "settings": {
+            "quote": "“Awesome experience, timely work, got the job done, really easygoing and a nice guy A+”",
+            "name": "Daniel I.",
+            "company": "Craftmix",
+            "source": "upwork"
+          }
         }
       },
       "block_order": [
         "review_ACA6cx",
         "review_FYcqQn",
         "review_NQeeiD",
-        "review_craftmix"
+        "review_craftmix",
+        "review_freewell",
+        "review_klaris",
+        "review_trueames",
+        "review_craftmix2"
       ],
       "name": "Custom reviews carousel",
       "settings": {
