@@ -210,6 +210,37 @@
   line-height: 1.35;
 }
 
+.custom-why-monarch__stats:has(> :nth-child(4):last-child) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.5cqi, 20px);
+
+  & > li {
+    padding-inline: clamp(10px, 1.5cqi, 22px);
+  }
+
+  & .custom-why-monarch__value {
+    font-size: clamp(40px, 5.2cqi, 76px);
+  }
+
+  & .custom-why-monarch__stat-label {
+    font-size: clamp(14px, 1.25cqi, 16px);
+    text-wrap: balance;
+  }
+
+  @container (max-width: 760px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    & > li {
+      padding: 20px 8px;
+      gap: 8px;
+    }
+
+    & .custom-why-monarch__value {
+      font-size: clamp(32px, 10.5cqi, 54px);
+    }
+  }
+}
+
 @container (max-width: 760px) {
   .custom-why-monarch .custom-why-monarch__content {
     gap: var(--why-gap-mobile);
