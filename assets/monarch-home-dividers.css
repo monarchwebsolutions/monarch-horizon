@@ -1,9 +1,8 @@
-.shopify-section .custom-featured-projects {
-  box-shadow: inset 0 -12px 18px -16px rgb(12 43 29 / 24%);
-}
-
+.shopify-section .custom-featured-projects,
 .shopify-section .custom-booking {
-  box-shadow: inset 0 12px 18px -16px rgb(12 43 29 / 24%);
+  box-shadow:
+    inset 0 12px 18px -16px rgb(12 43 29 / 24%),
+    inset 0 -12px 18px -16px rgb(12 43 29 / 24%);
 }
 
 /* Reviews adds two lines, so it leaves the order of single dividers unchanged. */
@@ -57,8 +56,7 @@
 }
 
 .shopify-section:has(.custom-booking) + .shopify-section .custom-final-cta::before {
-  background-color: #c9f3b933;
-  background-image: linear-gradient(90deg, transparent, #c9f3b9b3, transparent);
+  color: var(--color-foreground);
   background-size: 28% 100%;
 }
 
