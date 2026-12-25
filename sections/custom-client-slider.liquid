@@ -58,15 +58,6 @@
                       | image_url: width: image_width
                       | image_tag: class: 'custom-client-slider__image', widths: '240, 360, 480, 600, 720, 960, 1200, 1440', sizes: image_sizes, loading: 'lazy', alt: image_alt
                     }}
-                  {%- elsif block.settings.screenshot_asset != blank -%}
-                    <img
-                      class="custom-client-slider__image"
-                      src="{{ block.settings.screenshot_asset | asset_url | escape }}"
-                      width="1024"
-                      height="683"
-                      loading="lazy"
-                      alt="{{ image_alt | escape }}"
-                    >
                   {%- else -%}
                     <div class="custom-client-slider__placeholder">Website screenshot placeholder</div>
                   {%- endif -%}
@@ -241,12 +232,6 @@
           "type": "image_picker",
           "id": "image",
           "label": "Website screenshot"
-        },
-        {
-          "type": "text",
-          "id": "screenshot_asset",
-          "label": "Theme screenshot filename",
-          "info": "Used when no image is selected above."
         },
         {
           "type": "text",
