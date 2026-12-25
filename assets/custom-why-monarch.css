@@ -211,32 +211,34 @@
 }
 
 .custom-why-monarch__stats:has(> :nth-child(4):last-child) {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(12px, 1.5cqi, 20px);
+  --stat-rule: color-mix(in srgb, var(--why-card-text) 26%, transparent);
+  --stat-inset: clamp(18px, 3cqi, 44px);
+  grid-template: repeat(2, 1fr) / repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border-radius: 16px;
+  background:
+    linear-gradient(var(--stat-rule), var(--stat-rule)) center / 1px calc(100% - 2 * var(--stat-inset)) no-repeat,
+    linear-gradient(var(--stat-rule), var(--stat-rule)) center / calc(100% - 2 * var(--stat-inset)) 1px no-repeat,
+    var(--why-card-background);
 
   & > li {
-    padding-inline: clamp(10px, 1.5cqi, 22px);
+    background: transparent;
+    padding: clamp(22px, 2.8cqi, 38px) clamp(8px, 2cqi, 24px);
+    gap: 8px;
   }
 
   & .custom-why-monarch__value {
-    font-size: clamp(40px, 5.2cqi, 76px);
+    font-size: clamp(54px, 6cqi, 78px);
   }
 
   & .custom-why-monarch__stat-label {
-    font-size: clamp(14px, 1.25cqi, 16px);
+    font-size: clamp(14px, 1.7cqi, 17px);
     text-wrap: balance;
   }
 
   @container (max-width: 760px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    & > li {
-      padding: 20px 8px;
-      gap: 8px;
-    }
-
     & .custom-why-monarch__value {
-      font-size: clamp(32px, 10.5cqi, 54px);
+      font-size: clamp(32px, 11cqi, 54px);
     }
   }
 }
