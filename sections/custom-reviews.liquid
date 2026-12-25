@@ -4,7 +4,7 @@
 {%- assign title_id = 'CustomReviewsTitle-' | append: section.id -%}
 {%- assign track_id = 'CustomReviewsTrack-' | append: section.id -%}
 {%- capture review_wave -%}
-  <svg viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <svg width="100%" height="100%" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     <path fill="currentColor" d="M0 20 C240 -26 460 66 740 26 S1170 4 1440 22 V40 H0 Z"/>
   </svg>
 {%- endcapture -%}
@@ -24,7 +24,7 @@
     --reviews-spacing: {{ section.settings.spacing }}px;
   "
 >
-  {% if request.page_type == 'index' %}
+  {% if template.name == 'index' %}
     <div class="custom-reviews__wave custom-reviews__wave--top">{{ review_wave }}</div>
   {% endif %}
   <section class="custom-reviews__inner" aria-labelledby="{{ title_id }}">
@@ -94,7 +94,7 @@
       </a>
     {% endif %}
   </section>
-  {% if request.page_type == 'index' %}
+  {% if template.name == 'index' %}
     <div class="custom-reviews__wave custom-reviews__wave--bottom">{{ review_wave }}</div>
   {% endif %}
 </custom-reviews>
