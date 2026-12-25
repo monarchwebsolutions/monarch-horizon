@@ -1,0 +1,47 @@
+/* Anchor each rule to its section pair, even when the homepage is reordered. */
+:is(
+  .shopify-section:has(.custom-client-slider) + .shopify-section .custom-why-monarch,
+  .shopify-section:has(.custom-featured-projects) + .shopify-section .custom-reviews,
+  .shopify-section:has(.custom-booking) + .shopify-section .custom-final-cta
+)::before {
+  content: "";
+  display: block;
+  block-size: 2px;
+  background-color: var(--why-rule, color-mix(in srgb, currentColor 14%, transparent));
+  background-image: linear-gradient(90deg, transparent, #4d805d99 38%, #a2df86 50%, #4d805d99 62%, transparent);
+  background-repeat: no-repeat;
+  background-size: 38% 100%;
+  background-position: center;
+  animation: monarch-divider-sweep 14s linear infinite;
+}
+
+.shopify-section:has(.custom-featured-projects) + .shopify-section .custom-reviews::before {
+  background-size: 30% 100%;
+  animation-direction: reverse;
+  animation-duration: 17s;
+  animation-delay: -5s;
+}
+
+.shopify-section:has(.custom-booking) + .shopify-section .custom-final-cta::before {
+  --glint: linear-gradient(90deg, transparent, #c9f3b9b3, transparent);
+  background-color: #c9f3b933;
+  background-image: var(--glint), var(--glint);
+  background-size: 28% 100%;
+  animation: monarch-divider-part 12s ease-in-out -2s infinite;
+}
+
+@keyframes monarch-divider-sweep {
+  from { background-position: -62% 0; }
+  to { background-position: 162% 0; }
+}
+
+@keyframes monarch-divider-part {
+  0%, 100% { background-position: 50% 0, 50% 0; opacity: 0.35; }
+  45%, 55% { background-position: 0% 0, 100% 0; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #MainContent :is(.custom-why-monarch, .custom-reviews, .custom-final-cta)::before {
+    animation: none;
+  }
+}

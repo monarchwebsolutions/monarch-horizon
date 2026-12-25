@@ -9,28 +9,6 @@
   font-weight: var(--font-body--weight);
 }
 
-/* Keep the divider on the shared edge if sections are reordered. */
-.shopify-section:has(.custom-client-slider) + .shopify-section .custom-why-monarch::before {
-  content: "";
-  display: block;
-  block-size: 2px;
-  background:
-    linear-gradient(90deg, transparent, #4d805d99 38%, #a2df86 50%, #4d805d99 62%, transparent)
-      50% 0 / 38% 100% no-repeat,
-    var(--why-rule);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .shopify-section:has(.custom-client-slider) + .shopify-section .custom-why-monarch::before {
-    animation: monarch-divider-sweep 14s linear infinite;
-  }
-}
-
-@keyframes monarch-divider-sweep {
-  from { background-position: -62% 0; }
-  to { background-position: 162% 0; }
-}
-
 .custom-why-monarch .custom-why-monarch__content {
   box-sizing: content-box;
   max-inline-size: 1280px;
