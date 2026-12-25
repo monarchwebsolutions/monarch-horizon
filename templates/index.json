@@ -414,18 +414,6 @@
     "custom_featured_projects_8dieTE": {
       "type": "custom-featured-projects",
       "blocks": {
-        "project_VUhJgc": {
-          "type": "project",
-          "settings": {
-            "image": "shopify://shop_images/client-craftmix.jpg",
-            "panel_background": "",
-            "name": "Craftmix",
-            "category": "Beverage",
-            "headline": "Custom Shopify Store Development & Ongoing Maintenance",
-            "description": "<p>Rebuilt the Shopify store for Craftmix, a fast-growing beverage brand, resulting in a modern, optimized user experience built on a flexible foundation that supports the brand’s evolving needs as it continues to scale.&nbsp;<br/><br/>Collaborated on a fully custom design, handled full development, and optimized the site for search and accessibility. Monarch continues to provide ongoing maintenance and custom &nbsp;development.</p>",
-            "url": "https://www.craftmix.com/"
-          }
-        },
         "project_xTheRr": {
           "type": "project",
           "settings": {
@@ -438,16 +426,16 @@
             "url": "https://abc360bar.com/"
           }
         },
-        "project_FjTDnT": {
+        "project_VUhJgc": {
           "type": "project",
           "settings": {
-            "image": "shopify://shop_images/client-rtr.jpg",
+            "image": "shopify://shop_images/client-craftmix.jpg",
             "panel_background": "",
-            "name": "RTR Vehicles",
-            "category": "Automotive",
-            "headline": "Shopify Store Audit & Conversion-Rate Optimization (CRO)",
-            "description": "<p>Audited and optimized RTR Vehicles’ Shopify Plus store ahead of Black Friday. From Black Friday through Christmas Eve 2025, the store’s conversion rate was 22% higher than during the same period in 2024.</p><p>Prioritized updates based on the audit findings, reorganized navigation around parts, wheels, and merchandise, and simplified the steps from product selection through checkout.</p>",
-            "url": "https://www.rtrvehicles.com/"
+            "name": "Craftmix",
+            "category": "Beverage",
+            "headline": "Custom Shopify Store Development & Ongoing Maintenance",
+            "description": "<p>Rebuilt the Shopify store for Craftmix, a fast-growing beverage brand, resulting in a modern, optimized user experience built on a flexible foundation that supports the brand’s evolving needs as it continues to scale.&nbsp;<br/><br/>Collaborated on a fully custom design, handled full development, and optimized the site for search and accessibility. Monarch continues to provide ongoing maintenance and custom &nbsp;development.</p>",
+            "url": "https://www.craftmix.com/"
           }
         },
         "project_QMTc9C": {
@@ -474,6 +462,18 @@
             "url": "https://www.trueames.com/"
           }
         },
+        "project_FjTDnT": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/client-rtr.jpg",
+            "panel_background": "",
+            "name": "RTR Vehicles",
+            "category": "Automotive",
+            "headline": "Shopify Store Audit & Conversion-Rate Optimization (CRO)",
+            "description": "<p>Audited and optimized RTR Vehicles’ Shopify Plus store ahead of Black Friday. From Black Friday through Christmas Eve 2025, the store’s conversion rate was 22% higher than during the same period in 2024.</p><p>Prioritized updates based on the audit findings, reorganized navigation around parts, wheels, and merchandise, and simplified the steps from product selection through checkout.</p>",
+            "url": "https://www.rtrvehicles.com/"
+          }
+        },
         "project_FmbcrL": {
           "type": "project",
           "settings": {
@@ -488,11 +488,11 @@
         }
       },
       "block_order": [
-        "project_VUhJgc",
         "project_xTheRr",
-        "project_FjTDnT",
+        "project_VUhJgc",
         "project_QMTc9C",
         "project_yLf6TY",
+        "project_FjTDnT",
         "project_FmbcrL"
       ],
       "name": "Custom featured projects",
