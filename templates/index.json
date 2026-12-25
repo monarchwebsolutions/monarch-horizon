@@ -798,7 +798,7 @@
         "heading_nYqtFT": {
           "type": "heading",
           "settings": {
-            "text": "Your next chapter starts here.",
+            "text": "Book a Free Intro Call",
             "tag": "h2"
           }
         },
@@ -847,12 +847,12 @@
       "name": "Custom final CTA",
       "settings": {
         "centre_content_mobile": true,
-        "heading": "Let’s talk Shop.",
+        "heading": "Let’s begin.",
         "heading_tag": "h2",
         "paragraph": "",
-        "booking_label": "Book a call",
+        "booking_label": "Book a Call",
         "booking_link": "",
-        "contact_label": "Get in touch",
+        "contact_label": "Send a Message",
         "contact_link": "/",
         "booking_background": "",
         "booking_text": "",
