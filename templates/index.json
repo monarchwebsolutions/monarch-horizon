@@ -683,12 +683,12 @@
     "custom_reviews_iGYNnm": {
       "type": "custom-reviews",
       "blocks": {
-        "review_ACA6cx": {
+        "review_NQeeiD": {
           "type": "review",
           "settings": {
-            "quote": "“Daniel was a huge breath of fresh air, and we are so grateful to have worked with him that we brought him on retainer afterward.”",
-            "name": "Shandi N.",
-            "company": "FREEWELL",
+            "quote": "“Over multiple projects, Daniel has consistently delivered outstanding work while maintaining excellent communication.”",
+            "name": "Gabriel M.",
+            "company": "True Ames",
             "source": "upwork"
           }
         },
@@ -701,12 +701,12 @@
             "source": "designrush"
           }
         },
-        "review_NQeeiD": {
+        "review_ACA6cx": {
           "type": "review",
           "settings": {
-            "quote": "“Over multiple projects, Daniel has consistently delivered outstanding work while maintaining excellent communication.”",
-            "name": "Gabriel M.",
-            "company": "True Ames",
+            "quote": "“Daniel was a huge breath of fresh air, and we are so grateful to have worked with him that we brought him on retainer afterward.”",
+            "name": "Shandi N.",
+            "company": "FREEWELL",
             "source": "upwork"
           }
         },
@@ -718,13 +718,53 @@
             "company": "Craftmix",
             "source": "upwork"
           }
+        },
+        "review_sarang": {
+          "type": "review",
+          "settings": {
+            "quote": "“Daniel was fantastic to work with and extremely patient with us. Would highly recommend working with him.”",
+            "name": "Ian E.",
+            "company": "Sarang Snacks",
+            "source": "upwork"
+          }
+        },
+        "review_claim": {
+          "type": "review",
+          "settings": {
+            "quote": "“He's a great communicator and he has a really deep technical knowledge.”",
+            "name": "Thomas W.",
+            "company": "Claim Catalyst",
+            "source": "upwork"
+          }
+        },
+        "review_goodvibe": {
+          "type": "review",
+          "settings": {
+            "quote": "“What impressed me most about Daniel was his kindness, professionalism, and genuine care for the success of my business.”",
+            "name": "Erica D.",
+            "company": "Good Vibe City",
+            "source": "upwork"
+          }
+        },
+        "review_ringleader": {
+          "type": "review",
+          "settings": {
+            "quote": "“He for sure went above and beyond any of my expectations and I will 110% be using him when I need more development work.”",
+            "name": "Kyle M.",
+            "company": "Ring Leader Games",
+            "source": "upwork"
+          }
         }
       },
       "block_order": [
-        "review_ACA6cx",
-        "review_klaris",
         "review_NQeeiD",
-        "review_craftmix"
+        "review_klaris",
+        "review_ACA6cx",
+        "review_craftmix",
+        "review_sarang",
+        "review_claim",
+        "review_goodvibe",
+        "review_ringleader"
       ],
       "name": "Custom reviews carousel",
       "settings": {
