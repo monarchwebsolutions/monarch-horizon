@@ -18,7 +18,7 @@
           "type": "logo",
           "name": "t:names.logo",
           "settings": {
-            "inverse": false,
+            "inverse": true,
             "font": "heading",
             "text_color": "",
             "unit": "pixel",
@@ -218,7 +218,7 @@
       "settings": {
         "section_width": "page-width",
         "gap": 20,
-        "background_color": "{{ settings.color_palette.background }}",
+        "background_color": "{{ settings.color_palette.color1 }}",
         "padding-block-start": 30,
         "padding-block-end": 30
       }
@@ -248,7 +248,7 @@
         "social_links_Ew63Kq": {
           "type": "social-links",
           "settings": {
-            "icon_color": "",
+            "icon_color": "{{ settings.color_palette.color4 }}",
             "facebook_url": "https://www.facebook.com/",
             "instagram_url": "https://www.instagram.com/",
             "youtube_url": "https://www.youtube.com/",
@@ -275,9 +275,9 @@
       "settings": {
         "section_width": "page-width",
         "gap": 24,
-        "background_color": "{{ settings.color_palette.background }}",
-        "divider_thickness": 0,
-        "divider_color": "",
+        "background_color": "{{ settings.color_palette.color1 }}",
+        "divider_thickness": 1,
+        "divider_color": "#c9f3b938",
         "padding-block-start": 20,
         "padding-block-end": 48
       }
