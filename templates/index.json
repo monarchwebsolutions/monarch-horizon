@@ -530,7 +530,7 @@
         "stat_E4mw8x": {
           "type": "stat",
           "settings": {
-            "value": "97%",
+            "value": "87%",
             "label": "5-Star Reviews"
           }
         }
@@ -545,10 +545,10 @@
         "comparison_row_fiJLMD",
         "comparison_row_rifKif",
         "comparison_row_n3BT8J",
-        "stat_7NAg3D",
         "stat_sales",
         "stat_JtdjKV",
-        "stat_E4mw8x"
+        "stat_E4mw8x",
+        "stat_7NAg3D"
       ],
       "name": "Custom Why Monarch",
       "settings": {
