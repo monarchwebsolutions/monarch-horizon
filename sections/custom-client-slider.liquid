@@ -51,13 +51,22 @@
                   <a class="custom-client-slider__link" href="{{ block.settings.url | escape }}"{% if block.settings.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>
                 {%- endif -%}
                 <figure class="custom-client-slider__figure">
+                  {%- assign image_alt = 'Screenshot of the ' | append: client_name | append: ' website' -%}
                   {%- if block.settings.image != blank -%}
-                    {%- assign image_alt = 'Screenshot of the ' | append: client_name | append: ' website' -%}
                     {{
                       block.settings.image
                       | image_url: width: image_width
                       | image_tag: class: 'custom-client-slider__image', widths: '240, 360, 480, 600, 720, 960, 1200, 1440', sizes: image_sizes, loading: 'lazy', alt: image_alt
                     }}
+                  {%- elsif block.settings.screenshot_asset != blank -%}
+                    <img
+                      class="custom-client-slider__image"
+                      src="{{ block.settings.screenshot_asset | asset_url | escape }}"
+                      width="1024"
+                      height="768"
+                      loading="lazy"
+                      alt="{{ image_alt | escape }}"
+                    >
                   {%- else -%}
                     <div class="custom-client-slider__placeholder">Website screenshot placeholder</div>
                   {%- endif -%}
@@ -122,8 +131,12 @@
       "type": "select",
       "id": "image_ratio",
       "label": "Image ratio",
-      "default": "1000 / 541",
+      "default": "4 / 3",
       "options": [
+        {
+          "value": "4 / 3",
+          "label": "4:3 (1024 × 768)"
+        },
         {
           "value": "1000 / 541",
           "label": "Reference (1000:541)"
@@ -228,6 +241,12 @@
           "type": "image_picker",
           "id": "image",
           "label": "Website screenshot"
+        },
+        {
+          "type": "text",
+          "id": "screenshot_asset",
+          "label": "Theme screenshot filename",
+          "info": "Used when no image is selected above."
         },
         {
           "type": "text",

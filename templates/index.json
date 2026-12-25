@@ -221,96 +221,173 @@
     "custom_client_slider_8WEKXX": {
       "type": "custom-client-slider",
       "blocks": {
-        "client_tzMdXQ": {
+        "client_greenpet": {
           "type": "client",
           "settings": {
-            "image": "shopify://shop_images/abc360.jpg",
-            "name": "abc360",
-            "note": "",
-            "url": "/",
-            "new_tab": false
-          }
-        },
-        "client_LfVMnc": {
-          "type": "client",
-          "settings": {
-            "image": "shopify://shop_images/craftmix.jpg",
-            "name": "Craftmix",
-            "note": "",
-            "url": "/",
-            "new_tab": false
-          }
-        },
-        "client_Cbzdm4": {
-          "type": "client",
-          "settings": {
-            "image": "shopify://shop_images/stronGRR.jpg",
-            "name": "StronGRR Supplements",
-            "note": "",
-            "url": "/",
-            "new_tab": false
-          }
-        },
-        "client_adxLMR": {
-          "type": "client",
-          "settings": {
-            "image": "shopify://shop_images/greenpet.jpg",
+            "screenshot_asset": "client-greenpet.jpg",
             "name": "Greenpet",
             "note": "",
-            "url": "/",
-            "new_tab": false
+            "url": "https://greenpet.com.au/",
+            "new_tab": true
           }
         },
-        "client_bMeaMr": {
+        "client_craftmix": {
           "type": "client",
           "settings": {
-            "image": "shopify://shop_images/keepshield.jpg",
+            "screenshot_asset": "client-craftmix.jpg",
+            "name": "Craftmix",
+            "note": "",
+            "url": "https://www.craftmix.com/",
+            "new_tab": true
+          }
+        },
+        "client_strongrr": {
+          "type": "client",
+          "settings": {
+            "screenshot_asset": "client-strongrr.jpg",
+            "name": "Strongrr",
+            "note": "",
+            "url": "https://l9ytlyx25pycmpzn-86038839590.shopifypreview.com/pages/creatine",
+            "new_tab": true
+          }
+        },
+        "client_klaris": {
+          "type": "client",
+          "settings": {
+            "screenshot_asset": "client-klaris.jpg",
+            "name": "Klaris",
+            "note": "",
+            "url": "https://craftklaris.com/",
+            "new_tab": true
+          }
+        },
+        "client_abc360": {
+          "type": "client",
+          "settings": {
+            "screenshot_asset": "client-abc360.jpg",
+            "name": "ABC360",
+            "note": "",
+            "url": "https://abc360bar.com/",
+            "new_tab": true
+          }
+        },
+        "client_superior": {
+          "type": "client",
+          "settings": {
+            "screenshot_asset": "client-superior.jpg",
+            "name": "Superior Pool Heating",
+            "note": "",
+            "url": "https://www.superiorpoolheating.com/",
+            "new_tab": true
+          }
+        },
+        "client_aroom": {
+          "type": "client",
+          "settings": {
+            "screenshot_asset": "client-aroom.jpg",
+            "name": "A Room of Her Own",
+            "note": "",
+            "url": "https://aroomofherown.com/",
+            "new_tab": true
+          }
+        },
+        "client_keepshield": {
+          "type": "client",
+          "settings": {
+            "screenshot_asset": "client-keepshield.jpg",
             "name": "Keepshield",
             "note": "",
-            "url": "",
-            "new_tab": false
+            "url": "https://www.keepshieldlabs.com/",
+            "new_tab": true
           }
         },
-        "client_GcyfBX": {
+        "client_pitchfit": {
           "type": "client",
           "settings": {
-            "image": "shopify://shop_images/golp-1.jpg",
-            "name": "Golp",
-            "note": "",
-            "url": "/",
-            "new_tab": false
-          }
-        },
-        "client_THYHMe": {
-          "type": "client",
-          "settings": {
-            "image": "shopify://shop_images/pitchfit.jpg",
+            "screenshot_asset": "client-pitchfit.jpg",
             "name": "PitchFit",
             "note": "",
-            "url": "/",
-            "new_tab": false
+            "url": "https://drinkpitchfit.com/",
+            "new_tab": true
           }
         },
-        "client_wTqE7k": {
+        "client_rtr": {
           "type": "client",
           "settings": {
-            "image": "shopify://shop_images/superior-pool-heating.jpg",
-            "name": "Superior",
+            "screenshot_asset": "client-rtr.jpg",
+            "name": "RTR Vehicles",
             "note": "",
-            "url": "/",
-            "new_tab": false
+            "url": "https://www.rtrvehicles.com/",
+            "new_tab": true
+          }
+        },
+        "client_houston": {
+          "type": "client",
+          "settings": {
+            "screenshot_asset": "client-houston.jpg",
+            "name": "Houston Greek Festival",
+            "note": "",
+            "url": "https://www.greekfestival.org/",
+            "new_tab": true
+          }
+        },
+        "client_kobo": {
+          "type": "client",
+          "settings": {
+            "screenshot_asset": "client-kobo.jpg",
+            "name": "KOBO Fishing",
+            "note": "",
+            "url": "https://kobofishing.com/",
+            "new_tab": true
+          }
+        },
+        "client_doggrief": {
+          "type": "client",
+          "settings": {
+            "screenshot_asset": "client-doggrief.jpg",
+            "name": "Dog Grief Guide",
+            "note": "",
+            "url": "https://doggriefguide.com/",
+            "new_tab": true
+          }
+        },
+        "client_freewell": {
+          "type": "client",
+          "settings": {
+            "screenshot_asset": "client-freewell.jpg",
+            "name": "FREEWELL",
+            "note": "",
+            "url": "https://www.livefreewell.com/",
+            "new_tab": true
+          }
+        },
+        "client_trueames": {
+          "type": "client",
+          "settings": {
+            "screenshot_asset": "client-trueames.jpg",
+            "name": "True Ames",
+            "note": "",
+            "url": "https://www.trueames.com/",
+            "new_tab": true
           }
         }
       },
       "block_order": [
-        "client_tzMdXQ",
-        "client_LfVMnc",
-        "client_Cbzdm4",
-        "client_adxLMR",
-        "client_bMeaMr",
-        "client_GcyfBX",
-        "client_THYHMe",
-        "client_wTqE7k"
+        "client_greenpet",
+        "client_craftmix",
+        "client_strongrr",
+        "client_klaris",
+        "client_abc360",
+        "client_superior",
+        "client_aroom",
+        "client_keepshield",
+        "client_pitchfit",
+        "client_rtr",
+        "client_houston",
+        "client_kobo",
+        "client_doggrief",
+        "client_freewell",
+        "client_trueames"
       ],
       "name": "Custom client slider",
       "settings": {
@@ -319,7 +396,7 @@
         "text_color": "",
         "autoplay": true,
         "speed": 20,
-        "image_ratio": "1000 / 541",
+        "image_ratio": "4 / 3",
         "desktop_width": 290,
         "mobile_width": 236,
         "desktop_gap": 20,
