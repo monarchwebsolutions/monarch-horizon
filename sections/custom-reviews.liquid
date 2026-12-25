@@ -15,6 +15,7 @@
     --reviews-mobile-size: {{ section.settings.heading_mobile }}px;
     --reviews-desktop-padding: {{ section.settings.padding_desktop }}px;
     --reviews-mobile-padding: {{ section.settings.padding_mobile }}px;
+    --reviews-cta: {{ settings.color_palette.color3 | default: '#4D805D' }};
     --reviews-spacing: {{ section.settings.spacing }}px;
   "
 >
@@ -67,6 +68,9 @@
         {% endfor %}
       </ul>
     </div>
+    {% if section.settings.reviews_url != blank %}
+      <a class="custom-reviews__cta" href="{{ section.settings.reviews_url | escape }}">See more reviews</a>
+    {% endif %}
   </section>
 </custom-reviews>
 
@@ -78,6 +82,7 @@
     { "type": "select", "id": "heading_tag", "label": "Heading tag", "default": "h2", "options": [
       { "value": "h2", "label": "H2" }, { "value": "h3", "label": "H3" }, { "value": "h4", "label": "H4" }
     ] },
+    { "type": "url", "id": "reviews_url", "label": "See more reviews link" },
     { "type": "color", "id": "background", "label": "Section background" },
     { "type": "color", "id": "text_color", "label": "Section text" },
     { "type": "color", "id": "card_background", "label": "Card background", "default": "#EFF7EB" },

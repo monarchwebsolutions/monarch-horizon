@@ -686,72 +686,72 @@
         "review_ACA6cx": {
           "type": "review",
           "settings": {
-            "quote": "“Daniel was a huge breath of fresh air.”",
+            "quote": "“Daniel was a huge breath of fresh air, and we are so grateful to have worked with him that we brought him on retainer afterward.”",
             "name": "Shandi Nichelle",
-            "company": "FREEWELL",
-            "role": "founder"
+            "company": "Founder, FREEWELL",
+            "role": ""
           }
         },
         "review_FYcqQn": {
           "type": "review",
           "settings": {
-            "quote": "“Dan has been so good, professional, and easy to work with.”",
-            "name": "",
-            "company": "Ring Leader Games",
+            "quote": "“He's been a rock solid, dependable developer who clearly communicates costs, timelines and expectations.”",
+            "name": "Charles H.",
+            "company": "CEO & Founder, Klaris",
             "role": ""
           }
         },
         "review_NQeeiD": {
           "type": "review",
           "settings": {
-            "quote": "“Daniel was a huge breath of fresh air.”",
-            "name": "Shandi Nichelle",
-            "company": "FREEWELL",
-            "role": "founder"
+            "quote": "“Over multiple projects, Daniel has consistently delivered outstanding work while maintaining excellent communication.”",
+            "name": "Gabriel M.",
+            "company": "Twinzer Fin Tool",
+            "role": ""
           }
         },
         "review_3Yeq6p": {
           "type": "review",
           "settings": {
-            "quote": "“Dan has been so good, professional, and easy to work with.”",
-            "name": "",
-            "company": "Ring Leader Games",
+            "quote": "“Based on my ideas, Daniel did his research and designed and completed a perfect website for me…on time.”",
+            "name": "Upwork client",
+            "company": "Custom Shopify Store Build",
             "role": ""
           }
         },
         "review_nUAQyc": {
           "type": "review",
           "settings": {
-            "quote": "“Daniel was a huge breath of fresh air.”",
-            "name": "Shandi Nichelle",
-            "company": "FREEWELL",
-            "role": "founder"
+            "quote": "“What impressed me most about Daniel was his kindness, professionalism, and genuine care for the success of my business.”",
+            "name": "Erica D.",
+            "company": "Store Optimization and SEO",
+            "role": ""
           }
         },
         "review_WJbH6f": {
           "type": "review",
           "settings": {
-            "quote": "“Dan has been so good, professional, and easy to work with.”",
-            "name": "",
-            "company": "Ring Leader Games",
+            "quote": "“I never felt like I was being sold something that I didn't need.”",
+            "name": "Kristen Eisen",
+            "company": "Owner, Been & Gone Travel",
             "role": ""
           }
         },
         "review_XVNyq4": {
           "type": "review",
           "settings": {
-            "quote": "“Dan has been so good, professional, and easy to work with.”",
-            "name": "",
-            "company": "Ring Leader Games",
+            "quote": "“Dan was able to get everything I needed knocked out really quickly. He's a great communicator and he has a really deep technical knowledge.”",
+            "name": "Thomas W.",
+            "company": "Website Migration + Updates",
             "role": ""
           }
         },
         "review_z8jG4B": {
           "type": "review",
           "settings": {
-            "quote": "“Dan has been so good, professional, and easy to work with.”",
-            "name": "",
-            "company": "Ring Leader Games",
+            "quote": "“Daniel was fantastic to work with and extremely patient with us. Would highly recommend working with him.”",
+            "name": "Ian E.",
+            "company": "Shopify Store Design & Development",
             "role": ""
           }
         }
@@ -780,7 +780,8 @@
         "padding_mobile": 48,
         "spacing": 32,
         "autoplay": false,
-        "autoplay_seconds": 5
+        "autoplay_seconds": 5,
+        "reviews_url": "https://www.upwork.com/freelancers/danielg63"
       }
     },
     "custom_booking_TCPETt": {
