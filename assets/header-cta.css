@@ -1,0 +1,65 @@
+#header-component .header__cta {
+  display: inline-grid;
+  place-items: center;
+  min-block-size: 44px;
+  padding: 8px 18px;
+  border: 1px solid #4d805d;
+  border-radius: 999px;
+  background-color: #c9f3b9;
+  color: #153527;
+  font-family: var(--font-subheading--family);
+  font-weight: var(--font-subheading--weight);
+  font-size: 16px;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  box-shadow: 0 3px 10px rgb(21 53 39 / 12%);
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    color 240ms ease,
+    box-shadow 280ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: #153527;
+      border-color: #c9f3b9;
+      color: #fafafa;
+      box-shadow: 0 6px 16px rgb(21 53 39 / 20%);
+      transform: translateY(-2px);
+    }
+  }
+
+  &:focus-visible {
+    background-color: #153527;
+    border-color: #c9f3b9;
+    color: #fafafa;
+    outline: 2px solid #153527;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px #fafafa;
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 4px rgb(21 53 39 / 14%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    transform: none;
+
+    &:hover,
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+@media screen and (max-width: 749px) {
+  #header-component .header__cta {
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+}
