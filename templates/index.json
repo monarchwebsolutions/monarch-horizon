@@ -695,7 +695,7 @@
         "review_klaris": {
           "type": "review",
           "settings": {
-            "quote": "“I have been extremely satisfied with Daniel's output, continue to work with him on new projects and would highly recommend him to others in my network.”",
+            "quote": "“I have been extremely satisfied with Daniel's output, continue to work with him on new projects and would highly recommend him to others.”",
             "name": "Chase H.",
             "company": "Klaris",
             "source": "designrush"
@@ -770,6 +770,7 @@
       "settings": {
         "heading": "What clients say",
         "heading_tag": "h2",
+        "reviews_url": "https://www.upwork.com/freelancers/danielg63",
         "background": "",
         "text_color": "",
         "card_background": "#eff7eb",
@@ -780,8 +781,7 @@
         "padding_mobile": 48,
         "spacing": 32,
         "autoplay": false,
-        "autoplay_seconds": 5,
-        "reviews_url": "https://www.upwork.com/freelancers/danielg63"
+        "autoplay_seconds": 5
       }
     },
     "custom_booking_TCPETt": {
