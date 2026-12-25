@@ -410,7 +410,7 @@
         "background_color": "{{ settings.color_palette.color7 }}",
         "text_color": "",
         "autoplay": true,
-        "speed": 30,
+        "speed": 25,
         "image_ratio": "3 / 2",
         "desktop_width": 230,
         "mobile_width": 180,
@@ -506,13 +506,6 @@
             "agency": "cross"
           }
         },
-        "stat_7NAg3D": {
-          "type": "stat",
-          "settings": {
-            "value": "200+",
-            "label": "Projects Delivered"
-          }
-        },
         "stat_sales": {
           "type": "stat",
           "settings": {
@@ -532,6 +525,13 @@
           "settings": {
             "value": "97%",
             "label": "5-Star Reviews"
+          }
+        },
+        "stat_7NAg3D": {
+          "type": "stat",
+          "settings": {
+            "value": "200+",
+            "label": "Projects Delivered"
           }
         }
       },
