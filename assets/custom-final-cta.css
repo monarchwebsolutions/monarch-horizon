@@ -91,8 +91,20 @@
   --button-border-color: var(--final-cta-contact-border, var(--color-secondary-button-hover-border));
 }
 
+[data-template="index"] .custom-final-cta {
+  --cta-inset: clamp(20px, 4.4vw, 64px);
+  display: flow-root;
+  background: var(--color-background);
+}
+
 [data-template="index"] .custom-final-cta__inner {
-  max-inline-size: 720px;
+  box-sizing: border-box;
+  inline-size: calc(100% - 2 * var(--cta-inset));
+  max-inline-size: 960px;
+  margin-block: var(--cta-inset);
+  padding-inline: clamp(16px, 4cqi, 48px);
+  border-radius: 12px;
+  background: var(--final-cta-background);
   flex-direction: column;
   align-items: center;
   text-align: center;
