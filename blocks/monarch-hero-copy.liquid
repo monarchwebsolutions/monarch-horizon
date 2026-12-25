@@ -1,9 +1,9 @@
 <div class="monarch-hero-copy" {{ block.shopify_attributes }}>
   {% if block.settings.headline != blank or block.settings.accent_line != blank %}
     <h1 class="monarch-hero-title">
-      {{ block.settings.headline | escape }}
+      {{ block.settings.headline }}
       {% if block.settings.accent_line != blank %}
-        <span>{{ block.settings.accent_line | escape }}</span>
+        <span class="monarch-hero-title-line">{{ block.settings.accent_line }}</span>
       {% endif %}
     </h1>
   {% endif %}
@@ -19,16 +19,17 @@
   "tag": null,
   "settings": [
     {
-      "type": "text",
+      "type": "inline_richtext",
       "id": "headline",
       "label": "Headline first line",
       "default": "Shopify Stores"
     },
     {
-      "type": "text",
+      "type": "inline_richtext",
       "id": "accent_line",
-      "label": "Headline accent line",
-      "default": "That Sell"
+      "label": "Headline second line",
+      "info": "Use bold formatting on either headline line to highlight words in Light Green.",
+      "default": "<strong>That Sell</strong>"
     },
     {
       "type": "textarea",
