@@ -65,6 +65,7 @@
 }
 
 .custom-reviews .custom-reviews__track {
+  /* Contain absolutely positioned link labels within the scrolling area. */
   position: relative;
   overflow-x: auto;
   overscroll-behavior-x: contain;
