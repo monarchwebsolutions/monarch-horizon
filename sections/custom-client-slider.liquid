@@ -45,7 +45,7 @@
         <div class="custom-client-slider__track">
           <ul class="custom-client-slider__list" role="list">
             {%- for block in section.blocks -%}
-              {%- assign client_name = block.settings.name | default: 'Client website' -%}
+              {%- assign client_name = block.settings.title | default: 'Client website' -%}
               <li class="custom-client-slider__card" {{ block.shopify_attributes }}>
                 {%- if block.settings.url != blank -%}
                   <a class="custom-client-slider__link" href="{{ block.settings.url | escape }}"{% if block.settings.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>
@@ -250,7 +250,7 @@
         },
         {
           "type": "text",
-          "id": "name",
+          "id": "title",
           "label": "Business name",
           "default": "Client name"
         },
@@ -280,37 +280,37 @@
         {
           "type": "client",
           "settings": {
-            "name": "Craftmix"
+            "title": "Craftmix"
           }
         },
         {
           "type": "client",
           "settings": {
-            "name": "StronGRR Supplements"
+            "title": "StronGRR Supplements"
           }
         },
         {
           "type": "client",
           "settings": {
-            "name": "Greenpet"
+            "title": "Greenpet"
           }
         },
         {
           "type": "client",
           "settings": {
-            "name": "Keepshield"
+            "title": "Keepshield"
           }
         },
         {
           "type": "client",
           "settings": {
-            "name": "Golp"
+            "title": "Golp"
           }
         },
         {
           "type": "client",
           "settings": {
-            "name": "PitchFit"
+            "title": "PitchFit"
           }
         }
       ]
