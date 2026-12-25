@@ -396,7 +396,7 @@
         "text_color": "",
         "autoplay": true,
         "speed": 20,
-        "image_ratio": "16 / 9",
+        "image_ratio": "3 / 2",
         "desktop_width": 290,
         "mobile_width": 236,
         "desktop_gap": 20,
