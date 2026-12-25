@@ -81,7 +81,9 @@
       </ul>
     </div>
     {% if section.settings.reviews_url != blank %}
-      <a class="custom-reviews__cta" href="{{ section.settings.reviews_url | escape }}">See more reviews</a>
+      <a class="custom-reviews__cta" href="{{ section.settings.reviews_url | escape }}" target="_blank" rel="noopener noreferrer">
+        See more reviews<span class="visually-hidden"> (opens in a new tab)</span>
+      </a>
     {% endif %}
   </section>
 </custom-reviews>
