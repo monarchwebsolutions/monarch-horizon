@@ -44,23 +44,14 @@
               {% if block.settings.quote != blank %}
                 <blockquote>{{ block.settings.quote | escape | newline_to_br }}</blockquote>
               {% endif %}
-              {% if block.settings.name != blank or block.settings.company != blank or block.settings.role != blank %}
+              {% if block.settings.name != blank or block.settings.company != blank %}
                 <figcaption>
-                  {%- liquid
-                    echo block.settings.name | escape
-                    if block.settings.company != blank
-                      if block.settings.name != blank
-                        echo ', '
-                      endif
-                      echo block.settings.company | escape
-                    endif
-                    if block.settings.role != blank
-                      if block.settings.name != blank or block.settings.company != blank
-                        echo ' '
-                      endif
-                      echo block.settings.role | escape
-                    endif
-                  -%}
+                  {% if block.settings.name != blank %}
+                    <strong>{{ block.settings.name | escape }}</strong>
+                  {% endif %}
+                  {% if block.settings.company != blank %}
+                    <span>{{ block.settings.company | escape }}</span>
+                  {% endif %}
                   {% liquid
                     assign source_url = blank
                     case block.settings.source
@@ -122,9 +113,8 @@
       "name": "Review",
       "settings": [
         { "type": "textarea", "id": "quote", "label": "Quote" },
-        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "name", "label": "First name and last initial" },
         { "type": "text", "id": "company", "label": "Company" },
-        { "type": "text", "id": "role", "label": "Role" },
         {
           "type": "select",
           "id": "source",
@@ -142,8 +132,8 @@
   "presets": [{
     "name": "Custom reviews carousel",
     "blocks": [
-      { "type": "review", "settings": { "quote": "“Daniel was a huge breath of fresh air.”", "name": "Shandi Nichelle", "company": "FREEWELL", "role": "founder" } },
-      { "type": "review", "settings": { "quote": "“Dan has been so good, professional, and easy to work with.”", "company": "Ring Leader Games" } }
+      {"type":"review","settings":{"quote":"“Daniel was a huge breath of fresh air, and we are so grateful to have worked with him that we brought him on retainer afterward.”","name":"Shandi N.","company":"FREEWELL","source":"upwork"}},
+      {"type":"review","settings":{"quote":"“He's been a rock solid, dependable developer who clearly communicates costs, timelines and expectations.”","name":"Charles H.","company":"Klaris","source":"upwork"}}
     ]
   }]
 }

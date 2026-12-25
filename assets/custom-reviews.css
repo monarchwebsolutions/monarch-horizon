@@ -113,6 +113,16 @@
   font-weight: var(--font-subheading--weight);
 }
 
+.custom-reviews .custom-reviews__card figcaption > strong {
+  display: block;
+  font-weight: 700;
+}
+
+.custom-reviews .custom-reviews__card figcaption > span {
+  display: block;
+  font-weight: 400;
+}
+
 .custom-reviews .custom-reviews__source {
   display: flex;
   align-items: center;
