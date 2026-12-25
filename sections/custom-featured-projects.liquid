@@ -93,9 +93,19 @@
                 | image_tag: class: 'custom-featured-projects__second-image', widths: '360, 540, 720, 900, 1200, 1440, 1800', sizes: image_sizes, loading: 'lazy'
               }}
             {%- endif -%}
+            {%- if block.settings.url != blank -%}
+              <a
+                class="custom-featured-projects__button"
+                href="{{ block.settings.url | escape }}"
+                aria-label="View project{% if block.settings.name != blank %} for {{ block.settings.name | escape }}{% endif %}"
+              >View project</a>
+            {%- endif -%}
           </article>
         {%- endfor -%}
       </div>
+    {%- endif -%}
+    {%- if section.settings.all_projects_url != blank -%}
+      <a class="custom-featured-projects__button custom-featured-projects__button--all" href="{{ section.settings.all_projects_url | escape }}">See all projects</a>
     {%- endif -%}
   </div>
 </div>
@@ -106,6 +116,11 @@
   "tag": "section",
   "max_blocks": 6,
   "settings": [
+    {
+      "type": "url",
+      "id": "all_projects_url",
+      "label": "See all projects link"
+    },
     {
       "type": "text",
       "id": "heading",

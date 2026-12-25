@@ -417,25 +417,25 @@
         "project_VUhJgc": {
           "type": "project",
           "settings": {
-            "image": "shopify://shop_images/craftmix.jpg",
+            "image": "shopify://shop_images/client-craftmix.jpg",
             "panel_background": "",
             "name": "Craftmix",
             "category": "Beverage",
             "headline": "Custom Shopify Store Development & Ongoing Maintenance",
-            "description": "<p>We rebuilt the storefront and later developed dedicated campaign pages for cocktail and mocktail mixes and hydration products.</p><p>Each campaign had a landing page where shoppers could understand the product, see the trial offer, and learn how the subscription works.</p>",
-            "url": ""
+            "description": "<p>We rebuilt Craftmix’s Shopify store and created landing pages for its drink mixes and hydration products. Subscribers can start with a sample pack and automatically switch to a full box on their first renewal.</p>",
+            "url": "https://www.craftmix.com/"
           }
         },
         "project_xTheRr": {
           "type": "project",
           "settings": {
-            "image": "shopify://shop_images/abc360-thumbnail.jpg",
+            "image": "shopify://shop_images/client-abc360.jpg",
             "panel_background": "",
             "name": "ABC 360 Bar",
             "category": "Food & nutrition",
             "headline": "Full Shopify Store Design & Development",
-            "description": "<p>We launched a Shopify store for a protein meal bar brand with multiple flavors, pack sizes, and a variety sampler.</p><p>Shoppers can compare the options, learn what makes each bar different, and start with a sampler before committing to a full box.</p>",
-            "url": ""
+            "description": "<p>We designed and built a storefront where shoppers can compare nutrition by flavor, try a variety pack, and see how much they’ll save with a subscription before adding a box to their cart.</p>",
+            "url": "https://abc360bar.com/"
           }
         },
         "project_FjTDnT": {
@@ -446,8 +446,8 @@
             "name": "RTR Vehicles",
             "category": "Automotive",
             "headline": "Shopify Store Audit & Conversion-Rate Optimization (CRO)",
-            "description": "",
-            "url": ""
+            "description": "<p>We audited RTR’s Shopify Plus store and updated navigation, product pages, and checkout ahead of Black Friday. From Black Friday through Christmas Eve 2025, RTR’s conversion rate was 22% higher than the year before.</p>",
+            "url": "https://www.rtrvehicles.com/"
           }
         },
         "project_QMTc9C": {
@@ -458,8 +458,8 @@
             "name": "StronGRR",
             "category": "Supplement",
             "headline": "Shopify Landing Page Design & Development",
-            "description": "<p>We developed dedicated campaign pages for performance supplement brand products.</p><p>Each campaign had a landing page where shoppers could understand the product, see the trial offer, and learn how the subscription works.</p>",
-            "url": ""
+            "description": "<p>We built a creatine landing page that puts third-party testing and product comparisons alongside the buying options. Shoppers can compare bundle savings, choose a delivery schedule, and add to cart without leaving the page.</p>",
+            "url": "https://strongrrsupplements.com/pages/creatine"
           }
         },
         "project_yLf6TY": {
@@ -470,8 +470,8 @@
             "name": "True Ames",
             "category": "Sports & Recreation",
             "headline": "Shopify Store Migration & Custom Development",
-            "description": "",
-            "url": ""
+            "description": "<p>We combined retail and wholesale in one Shopify Plus store, preserving order history and account-specific pricing. We also built a tool that lets surfers compare fin shapes side by side at the same scale.</p>",
+            "url": "https://www.trueames.com/"
           }
         },
         "project_FmbcrL": {
@@ -482,8 +482,8 @@
             "name": "Greenpet",
             "category": "Pet Care",
             "headline": "WooCommerce to Shopify Store Migration &   Redesign",
-            "description": "",
-            "url": ""
+            "description": "<p>We redesigned Greenpet’s store and moved its catalog, customer accounts, and reviews from WooCommerce to Shopify. Connecting Hike, Xero, and Starshipit let the team keep its existing tools for in-store sales, accounting, and shipping.</p>",
+            "url": "https://greenpet.com.au/"
           }
         }
       },
@@ -511,7 +511,8 @@
         "top_desktop": 100,
         "bottom_desktop": 100,
         "top_mobile": 56,
-        "bottom_mobile": 56
+        "bottom_mobile": 56,
+        "all_projects_url": "shopify://pages/our-work"
       }
     },
     "custom_why_monarch_yVRCzA": {
