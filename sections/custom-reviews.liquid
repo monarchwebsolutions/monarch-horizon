@@ -61,6 +61,27 @@
                       echo block.settings.role | escape
                     endif
                   -%}
+                  {% liquid
+                    assign source_url = blank
+                    case block.settings.source
+                      when 'upwork'
+                        assign source_url = 'https://www.upwork.com/freelancers/danielg63'
+                        assign source_name = 'Upwork'
+                      when 'designrush'
+                        assign source_url = 'https://www.designrush.com/agency/profile/monarch-web-solutions'
+                        assign source_name = 'DesignRush'
+                    endcase
+                  %}
+                  {% if source_url != blank %}
+                    <a class="custom-reviews__source" href="{{ source_url }}" target="_blank" rel="noopener noreferrer">
+                      <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                        <circle cx="10" cy="10" r="9" fill="currentColor"/>
+                        <path d="m5.8 10 2.8 2.8 5.7-5.7" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      <span>Verified on {{ source_name }}</span>
+                      <span class="visually-hidden"> (opens in a new tab)</span>
+                    </a>
+                  {% endif %}
                 </figcaption>
               {% endif %}
             </figure>
@@ -103,7 +124,18 @@
         { "type": "textarea", "id": "quote", "label": "Quote" },
         { "type": "text", "id": "name", "label": "Name" },
         { "type": "text", "id": "company", "label": "Company" },
-        { "type": "text", "id": "role", "label": "Role" }
+        { "type": "text", "id": "role", "label": "Role" },
+        {
+          "type": "select",
+          "id": "source",
+          "label": "Verified review source",
+          "default": "none",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "upwork", "label": "Upwork" },
+            { "value": "designrush", "label": "DesignRush" }
+          ]
+        }
       ]
     }
   ],

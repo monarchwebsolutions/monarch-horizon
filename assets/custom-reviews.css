@@ -113,6 +113,34 @@
   font-weight: var(--font-subheading--weight);
 }
 
+.custom-reviews .custom-reviews__source {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  min-height: 28px;
+  margin-top: 6px;
+  color: var(--reviews-quote);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.custom-reviews .custom-reviews__source svg {
+  color: var(--reviews-cta);
+  flex-shrink: 0;
+}
+
+.custom-reviews .custom-reviews__source:hover {
+  text-decoration-thickness: 2px;
+}
+
+.custom-reviews .custom-reviews__source:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
 .custom-reviews .custom-reviews__cta {
   justify-self: center;
   display: inline-flex;
