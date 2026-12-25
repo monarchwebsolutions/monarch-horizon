@@ -186,7 +186,6 @@
   text-decoration: none;
 }
 
-.custom-featured-projects .custom-featured-projects__button--all,
 .custom-featured-projects .custom-featured-projects__button:hover {
   border-color: transparent;
   background: var(--color-primary-button-background);
@@ -194,6 +193,9 @@
 }
 
 .custom-featured-projects .custom-featured-projects__button--all {
+  border-color: transparent;
+  background: var(--custom-project-muted);
+  color: #fff;
   justify-self: center;
   min-height: 56px;
   padding-inline: 32px;
