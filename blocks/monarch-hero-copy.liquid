@@ -1,7 +1,7 @@
 <div class="monarch-hero-copy" {{ block.shopify_attributes }}>
   {% if block.settings.headline != blank or block.settings.accent_line != blank or block.settings.third_line != blank %}
-    <h1 class="monarch-hero-title">
-      {{ block.settings.headline }}
+    <h1 class="monarch-hero-title{% if block.settings.third_line != blank %} monarch-hero-title--three-lines{% endif %}">
+      <span class="monarch-hero-title-line">{{ block.settings.headline }}</span>
       {% if block.settings.accent_line != blank %}
         <span class="monarch-hero-title-line">{{ block.settings.accent_line }}</span>
       {% endif %}

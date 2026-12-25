@@ -16,7 +16,7 @@
           "type": "monarch-hero-copy",
           "name": "Hero headline and tagline",
           "settings": {
-            "headline": "Sell <strong>More</strong>",
+            "headline": "Sell More",
             "accent_line": "<strong>Products</strong>",
             "third_line": "Online",
             "tagline": "Premium Shopify store design, development, and optimization for DTC brands"
