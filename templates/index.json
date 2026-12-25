@@ -324,7 +324,7 @@
         "client_77pwNe": {
           "type": "client",
           "settings": {
-            "image": "shopify://shop_images/Screenshot_2026-12-25_at_2.17.28_PM.png",
+            "image": "shopify://shop_images/Screenshot_2026-12-25_at_2.19.46_PM.png",
             "title": "Aqualivia",
             "note": "",
             "url": "",
@@ -410,7 +410,7 @@
         "background_color": "",
         "text_color": "",
         "autoplay": true,
-        "speed": 30,
+        "speed": 80,
         "image_ratio": "3 / 2",
         "desktop_width": 290,
         "mobile_width": 236,
@@ -869,8 +869,8 @@
     "hero_jVaWmY",
     "custom_hero_pXeimY",
     "custom_client_slider_8WEKXX",
-    "custom_featured_projects_8dieTE",
     "custom_why_monarch_yVRCzA",
+    "custom_featured_projects_8dieTE",
     "custom_booking_TCPETt",
     "custom_reviews_iGYNnm",
     "custom_final_cta_yi6JaN"
