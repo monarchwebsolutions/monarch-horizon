@@ -412,8 +412,8 @@
         "autoplay": true,
         "speed": 30,
         "image_ratio": "3 / 2",
-        "desktop_width": 200,
-        "mobile_width": 160,
+        "desktop_width": 230,
+        "mobile_width": 180,
         "desktop_gap": 14,
         "mobile_gap": 12,
         "desktop_top": 32,
@@ -695,7 +695,7 @@
         "review_klaris": {
           "type": "review",
           "settings": {
-            "quote": "“Daniel has consistently delivered quality work in a timely manner at a very reasonable price.”",
+            "quote": "“I have been extremely satisfied with Daniel's output, continue to work with him on new projects and would highly recommend him to others in my network.”",
             "name": "Chase H.",
             "company": "Klaris",
             "source": "designrush"
