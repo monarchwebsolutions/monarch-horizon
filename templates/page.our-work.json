@@ -49,7 +49,7 @@
             "category": "BEVERAGE",
             "headline": "A Shopify rebuild that also supports new offers.",
             "description": "We rebuilt the storefront and later developed dedicated campaign pages for cocktail and mocktail mixes and hydration products. Each campaign had a landing page where shoppers could understand the product, see the trial offer, and learn how the subscription works.",
-            "tags": "Rebuild\nCampaign pages\nSubscriptions",
+            "tags": "Custom Development\nCPG Brand\nFood & Beverage",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -79,7 +79,7 @@
             "category": "SUPPLEMENT",
             "headline": "A Shopify landing page that also supports new offers.",
             "description": "We developed dedicated campaign pages for performance supplement products. Each campaign had a landing page where shoppers could understand the product, see the trial offer, and learn how the subscription works.",
-            "tags": "Landing Page Design & Development\nCRO\nCPG Brand",
+            "tags": "Landing Pages\nCRO\nCPG Brand",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -139,7 +139,7 @@
             "category": "Supplement",
             "headline": "A Shopify landing page that also supports new offers.",
             "description": "lorem ipsum dolor sit amet consectetur adipiscing elit reprehenderit id repellendus est reprehenderit fugiat ea fugiat ut repellendus consectetur assumenda in harum amet cillum et aut  repellendus est reprehenderit fugiat ea fugiat ut",
-            "tags": "Rebuild",
+            "tags": "",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
