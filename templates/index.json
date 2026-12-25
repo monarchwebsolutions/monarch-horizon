@@ -245,7 +245,7 @@
           "type": "client",
           "settings": {
             "image": "shopify://shop_images/client-strongrr.jpg",
-            "title": "StronGRR",
+            "title": "StronGRR Supplements",
             "note": "",
             "url": "https://strongrrsupplements.com/pages/creatine",
             "new_tab": true
@@ -609,7 +609,7 @@
             "image": "shopify://shop_images/client-strongrr.jpg",
             "panel_background": "",
             "name": "StronGRR",
-            "category": "Supplement",
+            "category": "Supplements",
             "headline": "Shopify Landing Page Design & Development",
             "description": "<p>Created a Shopify landing page for StronGRR’s creatine supplement that lets athletes review testing credentials, compare bundle prices, and place an order without leaving the page.</p><p>Designed and developed a side-by-side product comparison, highlighted independent testing and customer reviews, and built a custom order form with one-time purchase and subscription options.</p>",
             "url": "https://strongrrsupplements.com/pages/creatine"
