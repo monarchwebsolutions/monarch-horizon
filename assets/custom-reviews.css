@@ -65,6 +65,7 @@
 }
 
 .custom-reviews .custom-reviews__track {
+  position: relative;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
