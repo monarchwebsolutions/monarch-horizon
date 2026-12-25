@@ -64,6 +64,9 @@
           data-url="{{ event_url | escape }}"
           data-title="{{ section.settings.embed_title | escape }}"
         ></custom-booking-calendly>
+        {% if section.settings.booking_note != blank %}
+          <p class="custom-booking__note">{{ section.settings.booking_note | escape }}</p>
+        {% endif %}
         <a class="custom-booking__fallback" href="{{ event_url | escape }}" target="_blank" rel="noopener noreferrer">
           {{ section.settings.fallback_label | escape }}<span class="visually-hidden"> (opens in a new tab)</span>
         </a>
@@ -92,6 +95,7 @@
     { "type": "checkbox", "id": "show_booking_button", "label": "Show booking button", "default": false },
     { "type": "url", "id": "calendly_url", "label": "Calendly event URL", "info": "Enter an HTTPS calendly.com scheduling link. Leave empty to show the placeholder." },
     { "type": "text", "id": "embed_title", "label": "Embed title", "default": "Calendly booking" },
+    { "type": "text", "id": "booking_note", "label": "Note below booking form" },
     { "type": "text", "id": "fallback_label", "label": "Booking page link label", "default": "Open booking page", "info": "Opens the Calendly event in a new tab." },
     { "type": "text", "id": "placeholder_label", "label": "Placeholder label", "default": "Calendly booking embed — placeholder" },
     { "type": "text", "id": "placeholder_note", "label": "Placeholder note", "default": "Replace with the live Calendly inline widget at build." },
