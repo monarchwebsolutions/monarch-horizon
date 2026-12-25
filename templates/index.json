@@ -710,48 +710,12 @@
             "source": "upwork"
           }
         },
-        "review_3Yeq6p": {
+        "review_craftmix": {
           "type": "review",
           "settings": {
-            "quote": "“Based on my ideas, Daniel did his research and designed and completed a perfect website for me…on time.”",
-            "name": "Sonny F.",
-            "company": "Janine Louise Ceramics",
-            "source": "upwork"
-          }
-        },
-        "review_nUAQyc": {
-          "type": "review",
-          "settings": {
-            "quote": "“What impressed me most about Daniel was his kindness, professionalism, and genuine care for the success of my business.”",
-            "name": "Erica D.",
-            "company": "Good Vibe City",
-            "source": "upwork"
-          }
-        },
-        "review_WJbH6f": {
-          "type": "review",
-          "settings": {
-            "quote": "“I never felt like I was being sold something that I didn't need.”",
-            "name": "Kristen E.",
-            "company": "Been & Gone Travel",
-            "source": "designrush"
-          }
-        },
-        "review_XVNyq4": {
-          "type": "review",
-          "settings": {
-            "quote": "“Dan was able to get everything I needed knocked out really quickly. He's a great communicator and he has a really deep technical knowledge.”",
-            "name": "Thomas W.",
-            "company": "Claim Catalyst",
-            "source": "upwork"
-          }
-        },
-        "review_z8jG4B": {
-          "type": "review",
-          "settings": {
-            "quote": "“Daniel was fantastic to work with and extremely patient with us. Would highly recommend working with him.”",
-            "name": "Ian E.",
-            "company": "Sarang Snacks",
+            "quote": "“Quick service, does his job extremely well, always gets everything done easily and on time. Highly recommend!”",
+            "name": "Daniel I.",
+            "company": "Craftmix",
             "source": "upwork"
           }
         }
@@ -760,11 +724,7 @@
         "review_ACA6cx",
         "review_FYcqQn",
         "review_NQeeiD",
-        "review_3Yeq6p",
-        "review_nUAQyc",
-        "review_WJbH6f",
-        "review_XVNyq4",
-        "review_z8jG4B"
+        "review_craftmix"
       ],
       "name": "Custom reviews carousel",
       "settings": {
