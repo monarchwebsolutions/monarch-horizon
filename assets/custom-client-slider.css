@@ -9,13 +9,12 @@
 }
 
 .custom-client-slider .custom-client-slider__inner {
-  width: min(1280px, calc(100% - 2 * clamp(20px, 5vw, 72px)));
-  margin-inline: auto;
   padding-block: var(--custom-client-desktop-top) var(--custom-client-desktop-bottom);
 }
 
 .custom-client-slider .custom-client-slider__heading {
-  margin: 0 0 20px;
+  width: min(1280px, calc(100% - 2 * clamp(20px, 5vw, 72px)));
+  margin: 0 auto 20px;
   color: inherit;
   font: 600 13px / 1.4 var(--font-body--family);
   letter-spacing: 0.16em;
@@ -27,7 +26,7 @@
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   scroll-behavior: auto;
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 .custom-client-slider .custom-client-slider__viewport::-webkit-scrollbar {
@@ -43,7 +42,7 @@
 
 .custom-client-slider .custom-client-slider__list {
   margin: 0;
-  padding: 4px 2px;
+  padding: 4px 0;
   list-style: none;
 }
 
