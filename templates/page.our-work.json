@@ -200,6 +200,22 @@
             "heading_tag": "h2"
           }
         },
+        "project_stoke": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/client-stoke.jpg",
+            "placeholder": "Stoke Equipment Co. screenshot",
+            "name": "Stoke Equipment Co.",
+            "category": "Automotive",
+            "headline": "",
+            "description": "",
+            "project_types": "Store Audit\nTheme Customization\nSEO",
+            "business_types": "Automotive",
+            "url": "",
+            "link_label": "Visit the live store",
+            "heading_tag": "h2"
+          }
+        },
         "project3": {
           "type": "project",
           "settings": {
@@ -260,13 +276,14 @@
         "project_9KRKr3",
         "project_G6XT9f",
         "project_ka9wjR",
+        "project_stoke",
         "project3",
         "project_WDqpiN",
         "project_ba77yH"
       ],
       "settings": {
-        "project_type_order": "Full Store Design & Development\nCRO\nLanding Page Design & Development\nTheme Customization\nMigration\nStore Audit\nFull Store Development",
-        "business_type_order": "CPG Brand\nFood & Beverage\nHealth & Wellness\nBeauty\nAppliances\nRecreation",
+        "project_type_order": "Full Store Design & Development\nCRO\nLanding Page Design & Development\nTheme Customization\nMigration\nStore Audit\nFull Store Development\nSEO",
+        "business_type_order": "CPG Brand\nFood & Beverage\nHealth & Wellness\nBeauty\nAppliances\nRecreation\nAutomotive",
         "background": "",
         "text_color": "",
         "grid_placeholder": "",

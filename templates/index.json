@@ -351,6 +351,16 @@
             "new_tab": true
           }
         },
+        "client_stoke": {
+          "type": "client",
+          "settings": {
+            "image": "shopify://shop_images/client-stoke.jpg",
+            "title": "Stoke Equipment Co.",
+            "note": "",
+            "url": "https://stoke-equip.co.nz/",
+            "new_tab": true
+          }
+        },
         "client_keepshield": {
           "type": "client",
           "disabled": true,
@@ -410,6 +420,7 @@
         "client_77pwNe",
         "client_freewell",
         "client_bellavita",
+        "client_stoke",
         "client_keepshield",
         "client_pitchfit",
         "client_houston",
