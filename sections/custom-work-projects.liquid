@@ -91,31 +91,31 @@
             {% if block.settings.description != blank %}
               <p class="custom-work-projects__description">{{ block.settings.description | escape | newline_to_br }}</p>
             {% endif %}
-            {% for filter_type in filter_types %}
-              {% liquid
-                assign tag_field = filter_type | append: '_types'
-                assign tag_text = block.settings[tag_field] | strip
-                if tag_text == blank
-                  continue
-                endif
-                assign tags = tag_text | newline_to_br | split: '<br />'
-                assign label_key = 'work_projects.' | append: filter_type | append: '_type'
-                assign label_id = 'WorkTags-' | append: section.id | append: '-' | append: block.id | append: '-' | append: filter_type
-              %}
-              <div class="custom-work-projects__tag-group">
-                <span class="custom-work-projects__tag-label" id="{{ label_id }}">{{ label_key | t | escape }}</span>
-                <ul class="custom-work-projects__tags" data-tag-type="{{ filter_type }}" role="list" aria-labelledby="{{ label_id }}">
-                  {% for entry in tags %}
-                    {% assign tag_label = entry | strip %}
-                    {% if tag_label != blank %}<li>{{ tag_label | escape }}</li>{% endif %}
-                  {% endfor %}
-                </ul>
-              </div>
-            {% endfor %}
-            {% if project_url != blank and project_url != '#' and block.settings.link_label != blank %}
-              <a class="custom-work-projects__link" href="{{ project_url | escape }}">{{ block.settings.link_label | escape }}</a>
-            {% endif %}
           </div>
+          {% for filter_type in filter_types %}
+            {% liquid
+              assign tag_field = filter_type | append: '_types'
+              assign tag_text = block.settings[tag_field] | strip
+              if tag_text == blank
+                continue
+              endif
+              assign tags = tag_text | newline_to_br | split: '<br />'
+              assign label_key = 'work_projects.' | append: filter_type | append: '_type'
+              assign label_id = 'WorkTags-' | append: section.id | append: '-' | append: block.id | append: '-' | append: filter_type
+            %}
+            <div class="custom-work-projects__tag-group custom-work-projects__tag-group--{{ filter_type }}">
+              <span class="custom-work-projects__tag-label" id="{{ label_id }}">{{ label_key | t | escape }}</span>
+              <ul class="custom-work-projects__tags" data-tag-type="{{ filter_type }}" role="list" aria-labelledby="{{ label_id }}">
+                {% for entry in tags %}
+                  {% assign tag_label = entry | strip %}
+                  {% if tag_label != blank %}<li>{{ tag_label | escape }}</li>{% endif %}
+                {% endfor %}
+              </ul>
+            </div>
+          {% endfor %}
+          {% if project_url != blank and project_url != '#' and block.settings.link_label != blank %}
+            <a class="custom-work-projects__link" href="{{ project_url | escape }}">{{ block.settings.link_label | escape }}</a>
+          {% endif %}
         </article>
       {% endfor %}
     </div>

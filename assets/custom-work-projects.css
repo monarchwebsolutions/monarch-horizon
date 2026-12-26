@@ -162,8 +162,10 @@
 }
 
 .custom-work-projects__media {
+  position: relative;
   display: grid;
   place-items: center;
+  width: 100%;
   min-width: 0;
   aspect-ratio: 3 / 2;
   border-radius: 10px;
@@ -178,6 +180,8 @@
 }
 
 .custom-work-projects__media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   min-height: 0;
@@ -246,8 +250,33 @@
 
 .custom-work-projects__link {
   align-self: flex-start;
+  justify-self: start;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+/* Align each tag group across the cards in its row, even when other tags wrap. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 680px) {
+    .custom-work-projects__card {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      align-items: start;
+    }
+
+    .custom-work-projects__tag-group--business {
+      grid-row: 4;
+    }
+
+    .custom-work-projects__grid:has(.custom-work-projects__link) .custom-work-projects__card {
+      grid-row: span 5;
+    }
+
+    .custom-work-projects__link {
+      grid-row: 5;
+    }
+  }
 }
 
 @media (max-width: 749px) {
