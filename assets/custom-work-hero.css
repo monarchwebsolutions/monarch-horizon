@@ -52,8 +52,13 @@
   text-transform: none;
 }
 
-.custom-work-hero__heading :is(em, i) {
+.custom-work-hero__heading :is(strong, b) {
   color: var(--work-hero-accent);
+  font-weight: inherit;
+}
+
+.custom-work-hero__heading :is(em, i) {
+  color: inherit;
   font-style: italic;
 }
 

@@ -4,7 +4,7 @@
       "type": "custom-work-hero",
       "settings": {
         "eyebrow": "Policies",
-        "heading": "Privacy policy",
+        "heading": "<p>Privacy policy</p>",
         "introduction": "Last updated [DATE]",
         "heading_tag": "h1",
         "heading_desktop": 72,

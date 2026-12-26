@@ -4,7 +4,7 @@
       "type": "custom-work-hero",
       "settings": {
         "eyebrow": "FAQs",
-        "heading": "Questions, <em>answered.</em>",
+        "heading": "<p>Questions, <strong><em>answered.</em></strong></p>",
         "introduction": "Pricing, timelines, what we need from you, and what happens after your store goes live.",
         "heading_tag": "h1",
         "heading_desktop": 88,
