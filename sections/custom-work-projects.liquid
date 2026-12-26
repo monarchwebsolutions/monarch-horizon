@@ -7,6 +7,7 @@
   --work-projects-grid-image: {{ section.settings.grid_placeholder | default: '#E6EFE7' }};
   --work-projects-grid-tags-background: {{ section.settings.grid_tags_background | default: '#C9F3B9' }};
   --work-projects-grid-tags-text: {{ section.settings.grid_tags_text | default: '#153527' }};
+  --work-projects-business-color: {{ settings.color_palette.color3 | default: '#4D805D' }};
   --work-projects-top-desktop: {{ section.settings.top_desktop }}px;
   --work-projects-top-mobile: {{ section.settings.top_mobile }}px;
   --work-projects-bottom-desktop: {{ section.settings.bottom_desktop }}px;
@@ -19,7 +20,6 @@
       {% assign filter_types = 'project,business' | split: ',' %}
       {% for filter_type in filter_types %}
         {% liquid
-          assign order_setting = filter_type | append: '_type_order'
           assign label_key = 'work_projects.' | append: filter_type | append: '_type'
           assign filter_label = label_key | t
           assign filter_id = 'WorkFilter-' | append: section.id | append: '-' | append: filter_type
@@ -29,7 +29,6 @@
           role="group"
           aria-labelledby="{{ filter_id }}-label"
           data-filter-type="{{ filter_type }}"
-          data-order="{{ section.settings[order_setting] | escape }}"
         >
           <span class="custom-work-projects__label" id="{{ filter_id }}-label">{{ filter_label | escape }}</span>
           <div class="custom-work-projects__rail">
@@ -92,27 +91,27 @@
               <p class="custom-work-projects__description">{{ block.settings.description | escape | newline_to_br }}</p>
             {% endif %}
           </div>
-          {% for filter_type in filter_types %}
-            {% liquid
-              assign tag_field = filter_type | append: '_types'
-              assign tag_text = block.settings[tag_field] | strip
-              if tag_text == blank
-                continue
-              endif
-              assign tags = tag_text | newline_to_br | split: '<br />'
-              assign label_key = 'work_projects.' | append: filter_type | append: '_type'
-              assign label_id = 'WorkTags-' | append: section.id | append: '-' | append: block.id | append: '-' | append: filter_type
-            %}
-            <div class="custom-work-projects__tag-group custom-work-projects__tag-group--{{ filter_type }}">
-              <span class="custom-work-projects__tag-label" id="{{ label_id }}">{{ label_key | t | escape }}</span>
-              <ul class="custom-work-projects__tags" data-tag-type="{{ filter_type }}" role="list" aria-labelledby="{{ label_id }}">
-                {% for entry in tags %}
-                  {% assign tag_label = entry | strip %}
-                  {% if tag_label != blank %}<li>{{ tag_label | escape }}</li>{% endif %}
-                {% endfor %}
-              </ul>
+          {% if block.settings.project_types != blank or block.settings.business_types != blank %}
+            <div class="custom-work-projects__tag-groups">
+              {% for filter_type in filter_types %}
+                {% liquid
+                  assign tag_field = filter_type | append: '_types'
+                  assign tag_text = block.settings[tag_field] | strip
+                  if tag_text == blank
+                    continue
+                  endif
+                  assign tags = tag_text | newline_to_br | split: '<br />'
+                  assign label_key = 'work_projects.' | append: filter_type | append: '_type'
+                %}
+                <ul class="custom-work-projects__tags" data-tag-type="{{ filter_type }}" role="list" aria-label="{{ label_key | t | escape }}">
+                  {% for entry in tags %}
+                    {% assign tag_label = entry | strip %}
+                    {% if tag_label != blank %}<li>{{ tag_label | escape }}</li>{% endif %}
+                  {% endfor %}
+                </ul>
+              {% endfor %}
             </div>
-          {% endfor %}
+          {% endif %}
           {% if project_url != blank and project_url != '#' and block.settings.link_label != blank %}
             <a class="custom-work-projects__link" href="{{ project_url | escape }}">{{ block.settings.link_label | escape }}</a>
           {% endif %}
@@ -126,26 +125,6 @@
 {
   "name": "Custom Work projects",
   "settings": [
-    {
-      "type": "header",
-      "content": "Filter tabs"
-    },
-    {
-      "type": "paragraph",
-      "content": "Enter one tag per line in display order. Each project block sets which tags appear in each row. Unlisted tags appear last in their row."
-    },
-    {
-      "type": "textarea",
-      "id": "project_type_order",
-      "label": "Project type order",
-      "default": "Full Store Design & Development\nCRO\nLanding Page Design & Development\nTheme Customization\nMigration\nStore Audit\nFull Store Development"
-    },
-    {
-      "type": "textarea",
-      "id": "business_type_order",
-      "label": "Business type order",
-      "default": "CPG Brand\nFood & Beverage\nHealth & Wellness\nBeauty\nAppliances\nRecreation"
-    },
     {
       "type": "header",
       "content": "Colors"
@@ -168,12 +147,12 @@
     {
       "type": "color",
       "id": "grid_tags_background",
-      "label": "Tag background"
+      "label": "Project pill background"
     },
     {
       "type": "color",
       "id": "grid_tags_text",
-      "label": "Tag text"
+      "label": "Project pill text"
     },
     {
       "type": "header",

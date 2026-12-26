@@ -67,14 +67,10 @@ if (!customElements.get('monarch-work-projects')) {
         row.hidden = labels.size === 0;
         if (row.hidden) continue;
 
-        // Each block assigns its tags to a row. Section settings only order that row.
-        const order = row.dataset.order.split(/\r?\n/).map(normalize);
-        const keys = new Set(order.filter((key) => labels.has(key)));
-        for (const key of [...labels.keys()].sort()) keys.add(key);
-
+        // Map insertion order follows the first occurrence in the project blocks.
         const options = row.querySelector('.custom-work-projects__options');
         options.replaceChildren();
-        for (const key of ['', ...keys]) {
+        for (const key of ['', ...labels.keys()]) {
           const button = document.createElement('button');
           button.type = 'button';
           button.textContent = key ? labels.get(key) : options.dataset.all;
