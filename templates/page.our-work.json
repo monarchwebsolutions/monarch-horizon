@@ -73,7 +73,7 @@
         "project3": {
           "type": "project",
           "settings": {
-            "image": "shopify://shop_images/StronGRR-thumbnail.jpg",
+            "image": "shopify://shop_images/client-strongrr.jpg",
             "placeholder": "StronGRR screenshot",
             "name": "StronGRR",
             "category": "SUPPLEMENT",
@@ -85,60 +85,126 @@
             "heading_tag": "h2"
           }
         },
-        "project4": {
+        "project_C3JJYd": {
           "type": "project",
           "settings": {
-            "image": "shopify://shop_images/Keepshield-thumbnail.jpg",
-            "placeholder": "Keepshield screenshot",
-            "name": "Keepshield",
-            "category": "Supplement",
-            "headline": "A Shopify landing page that also supports new offers.",
-            "description": "lorem ipsum dolor sit amet consectetur adipiscing elit reprehenderit id repellendus est reprehenderit fugiat ea fugiat ut repellendus consectetur assumenda in harum amet cillum et aut  repellendus est reprehenderit fugiat ea fugiat ut",
-            "tags": "Full Design & Development\nCPG Brand\nHealth & Supplements",
-            "url": "",
-            "link_label": "Visit the live store",
-            "heading_tag": "h2"
-          }
-        },
-        "project5": {
-          "type": "project",
-          "settings": {
-            "image": "shopify://shop_images/golp-thumbnail.jpg",
-            "placeholder": "Golp screenshot",
-            "name": "Golp",
-            "category": "Supplement",
-            "headline": "A Shopify landing page that also supports new offers.",
-            "description": "lorem ipsum dolor sit amet consectetur adipiscing elit reprehenderit id repellendus est reprehenderit fugiat ea fugiat ut repellendus consectetur assumenda in harum amet cillum et aut  repellendus est reprehenderit fugiat ea fugiat ut",
+            "placeholder": "",
+            "name": "",
+            "category": "",
+            "headline": "",
+            "description": "",
             "tags": "",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
           }
         },
-        "project6": {
+        "project_9KRKr3": {
           "type": "project",
           "settings": {
-            "image": "shopify://shop_images/pitchfit-thumbnail.jpg",
-            "placeholder": "PitchFit screenshot",
-            "name": "PitchFit",
-            "category": "Supplement",
-            "headline": "A Shopify landing page that also supports new offers.",
-            "description": "lorem ipsum dolor sit amet consectetur adipiscing elit reprehenderit id repellendus est reprehenderit fugiat ea fugiat ut repellendus consectetur assumenda in harum amet cillum et aut  repellendus est reprehenderit fugiat ea fugiat ut",
+            "placeholder": "",
+            "name": "",
+            "category": "",
+            "headline": "",
+            "description": "",
             "tags": "",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
           }
         },
-        "project7": {
+        "project_G6XT9f": {
           "type": "project",
           "settings": {
-            "image": "shopify://shop_images/superior-thumbnail.jpg",
-            "placeholder": "Superior screenshot",
-            "name": "Superior",
-            "category": "Supplement",
-            "headline": "A Shopify landing page that also supports new offers.",
-            "description": "lorem ipsum dolor sit amet consectetur adipiscing elit reprehenderit id repellendus est reprehenderit fugiat ea fugiat ut repellendus consectetur assumenda in harum amet cillum et aut  repellendus est reprehenderit fugiat ea fugiat ut",
+            "placeholder": "",
+            "name": "",
+            "category": "",
+            "headline": "",
+            "description": "",
+            "tags": "",
+            "url": "",
+            "link_label": "Visit the live store",
+            "heading_tag": "h2"
+          }
+        },
+        "project_ba77yH": {
+          "type": "project",
+          "settings": {
+            "placeholder": "",
+            "name": "",
+            "category": "",
+            "headline": "",
+            "description": "",
+            "tags": "",
+            "url": "",
+            "link_label": "Visit the live store",
+            "heading_tag": "h2"
+          }
+        },
+        "project_WDqpiN": {
+          "type": "project",
+          "settings": {
+            "placeholder": "",
+            "name": "",
+            "category": "",
+            "headline": "",
+            "description": "",
+            "tags": "",
+            "url": "",
+            "link_label": "Visit the live store",
+            "heading_tag": "h2"
+          }
+        },
+        "project_ka9wjR": {
+          "type": "project",
+          "settings": {
+            "placeholder": "",
+            "name": "",
+            "category": "",
+            "headline": "",
+            "description": "",
+            "tags": "",
+            "url": "",
+            "link_label": "Visit the live store",
+            "heading_tag": "h2"
+          }
+        },
+        "project_4HiyKw": {
+          "type": "project",
+          "settings": {
+            "placeholder": "",
+            "name": "",
+            "category": "",
+            "headline": "",
+            "description": "",
+            "tags": "",
+            "url": "",
+            "link_label": "Visit the live store",
+            "heading_tag": "h2"
+          }
+        },
+        "project_Nam9mK": {
+          "type": "project",
+          "settings": {
+            "placeholder": "",
+            "name": "",
+            "category": "",
+            "headline": "",
+            "description": "",
+            "tags": "",
+            "url": "",
+            "link_label": "Visit the live store",
+            "heading_tag": "h2"
+          }
+        },
+        "project_hMQRpx": {
+          "type": "project",
+          "settings": {
+            "placeholder": "",
+            "name": "",
+            "category": "",
+            "headline": "",
+            "description": "",
             "tags": "",
             "url": "",
             "link_label": "Visit the live store",
@@ -150,10 +216,15 @@
         "project1",
         "project2",
         "project3",
-        "project4",
-        "project5",
-        "project6",
-        "project7"
+        "project_C3JJYd",
+        "project_9KRKr3",
+        "project_G6XT9f",
+        "project_ba77yH",
+        "project_WDqpiN",
+        "project_ka9wjR",
+        "project_4HiyKw",
+        "project_Nam9mK",
+        "project_hMQRpx"
       ],
       "settings": {
         "background": "",
