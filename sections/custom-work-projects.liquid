@@ -15,8 +15,49 @@
   --work-projects-gap-mobile: {{ section.settings.gap_mobile }}px;
 ">
   <monarch-work-projects class="custom-work-projects__inner">
-    <div class="custom-work-projects__filters" role="group" aria-label="Filter projects by tag" hidden></div>
-    <span class="visually-hidden" role="status"></span>
+    <div class="custom-work-projects__filters" hidden>
+      {% assign filter_types = 'project,business' | split: ',' %}
+      {% for filter_type in filter_types %}
+        {% liquid
+          assign order_setting = filter_type | append: '_type_order'
+          assign label_key = 'work_projects.' | append: filter_type | append: '_type'
+          assign filter_label = label_key | t
+          assign filter_id = 'WorkFilter-' | append: section.id | append: '-' | append: filter_type
+        %}
+        <div
+          class="custom-work-projects__row"
+          role="group"
+          aria-labelledby="{{ filter_id }}-label"
+          data-filter-type="{{ filter_type }}"
+          data-order="{{ section.settings[order_setting] | escape }}"
+        >
+          <span class="custom-work-projects__label" id="{{ filter_id }}-label">{{ filter_label | escape }}</span>
+          <div class="custom-work-projects__rail">
+            <div class="custom-work-projects__scroll" id="{{ filter_id }}">
+              <div class="custom-work-projects__options" data-all="{{ 'work_projects.all' | t | escape }}"></div>
+            </div>
+            <div class="custom-work-projects__arrows" hidden>
+              <button type="button" aria-controls="{{ filter_id }}" aria-label="{{ 'work_projects.previous' | t: group: filter_label | escape }}">
+                {{- 'icon-chevron-left.svg' | inline_asset_content -}}
+              </button>
+              <button type="button" aria-controls="{{ filter_id }}" aria-label="{{ 'work_projects.next' | t: group: filter_label | escape }}">
+                {{- 'icon-chevron-right.svg' | inline_asset_content -}}
+              </button>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <span
+      class="visually-hidden"
+      role="status"
+      data-one="{{ 'work_projects.one_result' | t | escape }}"
+      data-many="{{ 'work_projects.results' | t: total: '[total]' | escape }}"
+    ></span>
+    <div class="custom-work-projects__empty" hidden>
+      {{ 'work_projects.no_match' | t | escape }}
+      <button type="button">{{ 'work_projects.reset' | t | escape }}</button>
+    </div>
     <div class="custom-work-projects__grid" id="WorkProjects-{{ section.id }}">
       {% for block in section.blocks %}
         {% liquid
@@ -74,6 +115,32 @@
   "name": "Custom Work projects",
   "settings": [
     {
+      "type": "header",
+      "content": "Filter tabs"
+    },
+    {
+      "type": "paragraph",
+      "content": "Enter one tag per line in display order. Move a tag between lists to change its row. Only tags used by a project appear."
+    },
+    {
+      "type": "textarea",
+      "id": "project_type_order",
+      "label": "Project type order",
+      "default": "Full Store Design & Development\nCRO\nTheme Customization\nCustom Development\nLanding Page Design & Development\nMigration\nStore Audit\nFull Store Development\nFull Design & Development\nDesign",
+      "info": "Tags missing from both lists appear at the end of this row."
+    },
+    {
+      "type": "textarea",
+      "id": "business_type_order",
+      "label": "Business type order",
+      "default": "CPG Brand\nFood & Beverage\nHealth & Wellness\nBeauty\nAppliances\nRecreation",
+      "info": "If a tag appears in both lists, it appears only under Business Type."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
       "type": "color",
       "id": "background",
       "label": "Section background"
@@ -97,6 +164,10 @@
       "type": "color",
       "id": "grid_tags_text",
       "label": "Tag text"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
     },
     {
       "type": "range",
@@ -199,7 +270,7 @@
           "type": "textarea",
           "id": "tags",
           "label": "Tags, one per line",
-          "info": "Each unique tag becomes a filter above the projects."
+          "info": "Set each tag’s row and position under Filter tabs in the section settings."
         },
         {
           "type": "url",

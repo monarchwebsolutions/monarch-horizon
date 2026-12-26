@@ -8,6 +8,17 @@
  * ------------------------------------------------------------
  */
 {
+  "work_projects": {
+    "project_type": "Project Type",
+    "business_type": "Business Type",
+    "all": "All",
+    "previous": "Show previous {{ group }} filters",
+    "next": "Show more {{ group }} filters",
+    "one_result": "1 project shown",
+    "results": "{{ total }} projects shown",
+    "no_match": "No projects match both filters.",
+    "reset": "Clear filters"
+  },
   "accessibility": {
     "account": "Account",
     "active_filters": "Active filters:",
