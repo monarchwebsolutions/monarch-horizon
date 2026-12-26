@@ -1,0 +1,23 @@
+{%- if text != blank -%}
+  <p class="monarch-hero-services">{{ text | escape | newline_to_br }}</p>
+{%- endif -%}
+
+{% stylesheet %}
+  .monarch-hero-services {
+    margin: 0;
+    color: #c9f3b9;
+    font-family: var(--font-subheading--family);
+    font-weight: var(--font-subheading--weight);
+    font-size: 12px;
+    line-height: 1.6;
+    text-transform: uppercase;
+
+    @media screen and (min-width: 1100px) {
+      font-size: 16px;
+    }
+
+    @media screen and (min-width: 1450px) {
+      font-size: 20px;
+    }
+  }
+{% endstylesheet %}

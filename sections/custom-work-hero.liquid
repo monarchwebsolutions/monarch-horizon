@@ -52,7 +52,9 @@
         {{ heading }}
       </{{ section.settings.heading_tag }}>
     {% endif %}
-    {% if section.settings.introduction != blank %}
+    {% if section.settings.services_style %}
+      {% render 'monarch-hero-services', text: section.settings.introduction %}
+    {% elsif section.settings.introduction != blank %}
       <p class="custom-work-hero__intro">{{ section.settings.introduction | escape | newline_to_br }}</p>
     {% endif %}
   </div>
@@ -112,6 +114,12 @@
       "id": "introduction",
       "label": "Introduction",
       "default": "Shopify builds, rebuilds and campaign pages for ambitious CPG brands — designed to help shoppers understand the product and buy with confidence."
+    },
+    {
+      "type": "checkbox",
+      "id": "services_style",
+      "label": "Use homepage services style",
+      "default": false
     },
     {
       "type": "range",
@@ -191,7 +199,8 @@
     {
       "type": "color",
       "id": "intro_color",
-      "label": "Introduction colour"
+      "label": "Introduction colour",
+      "visible_if": "{{ section.settings.services_style == false }}"
     },
     {
       "type": "color",
