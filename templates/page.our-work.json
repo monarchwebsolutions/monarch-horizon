@@ -55,6 +55,21 @@
             "heading_tag": "h2"
           }
         },
+        "project_Nam9mK": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/Screenshot_2026-12-25_at_2.19.46_PM.png",
+            "placeholder": "",
+            "name": "Aqualivia",
+            "category": "Appliances",
+            "headline": "",
+            "description": "",
+            "tags": "Full Store Design & Development\nAppliances",
+            "url": "",
+            "link_label": "Visit the live store",
+            "heading_tag": "h2"
+          }
+        },
         "project_4HiyKw": {
           "type": "project",
           "settings": {
@@ -199,7 +214,7 @@
             "category": "Appliances",
             "headline": "",
             "description": "",
-            "tags": "Full Design & Development\nAppliances",
+            "tags": "Full Store Design & Development\nAppliances",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -219,25 +234,11 @@
             "link_label": "Visit the live store",
             "heading_tag": "h2"
           }
-        },
-        "project_Nam9mK": {
-          "type": "project",
-          "settings": {
-            "image": "shopify://shop_images/Screenshot_2026-12-25_at_2.19.46_PM.png",
-            "placeholder": "",
-            "name": "Aqualivia",
-            "category": "Appliances",
-            "headline": "",
-            "description": "",
-            "tags": "Full Design & Development\nAppliances",
-            "url": "",
-            "link_label": "Visit the live store",
-            "heading_tag": "h2"
-          }
         }
       },
       "block_order": [
         "project2",
+        "project_Nam9mK",
         "project_4HiyKw",
         "project_bellavita",
         "project1",
@@ -248,10 +249,11 @@
         "project_ka9wjR",
         "project3",
         "project_WDqpiN",
-        "project_ba77yH",
-        "project_Nam9mK"
+        "project_ba77yH"
       ],
       "settings": {
+        "project_type_order": "Full Store Design & Development\nCRO\nTheme Customization\nCustom Development\nLanding Page Design & Development\nMigration\nStore Audit\nFull Store Development\nFull Design & Development\nDesign",
+        "business_type_order": "CPG Brand\nFood & Beverage\nHealth & Wellness\nBeauty\nAppliances\nRecreation",
         "background": "",
         "text_color": "",
         "grid_placeholder": "",
