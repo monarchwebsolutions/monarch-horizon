@@ -72,7 +72,7 @@
   display: grid;
   place-items: center;
   min-width: 0;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 3 / 2;
   border-radius: 10px;
   background: var(--work-projects-grid-image);
   color: #4a5c50;

@@ -43,7 +43,7 @@
         "project2": {
           "type": "project",
           "settings": {
-            "image": "shopify://shop_images/abc360-thumbnail.jpg",
+            "image": "shopify://shop_images/client-abc360-3x2.jpg",
             "placeholder": "ABC 360 Bar screenshot",
             "name": "ABC 360 Bar",
             "category": "FOOD & NUTRITION",
@@ -65,6 +65,21 @@
             "headline": "",
             "description": "",
             "tags": "Full Store Design & Development\nCRO\nCPG Brand\nBeauty",
+            "url": "",
+            "link_label": "Visit the live store",
+            "heading_tag": "h2"
+          }
+        },
+        "project_bellavita": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/client-bellavita.jpg",
+            "placeholder": "Bella Vita screenshot",
+            "name": "Bella Vita",
+            "category": "Gifts & Interiors",
+            "headline": "",
+            "description": "",
+            "tags": "Store Audit\nCRO\nTheme Customization\nCustom Development",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -224,6 +239,7 @@
       "block_order": [
         "project2",
         "project_4HiyKw",
+        "project_bellavita",
         "project1",
         "project_hMQRpx",
         "project_C3JJYd",

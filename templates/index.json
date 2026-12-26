@@ -264,7 +264,7 @@
         "client_abc360": {
           "type": "client",
           "settings": {
-            "image": "shopify://shop_images/abc360-thumbnail.jpg",
+            "image": "shopify://shop_images/client-abc360-3x2.jpg",
             "title": "ABC360",
             "note": "",
             "url": "https://abc360bar.com/",
@@ -341,6 +341,16 @@
             "new_tab": true
           }
         },
+        "client_bellavita": {
+          "type": "client",
+          "settings": {
+            "image": "shopify://shop_images/client-bellavita.jpg",
+            "title": "Bella Vita",
+            "note": "",
+            "url": "https://shopbellavita.com/",
+            "new_tab": true
+          }
+        },
         "client_keepshield": {
           "type": "client",
           "disabled": true,
@@ -399,6 +409,7 @@
         "client_aroom",
         "client_77pwNe",
         "client_freewell",
+        "client_bellavita",
         "client_keepshield",
         "client_pitchfit",
         "client_houston",
@@ -590,7 +601,7 @@
         "project_xTheRr": {
           "type": "project",
           "settings": {
-            "image": "shopify://shop_images/abc360-thumbnail.jpg",
+            "image": "shopify://shop_images/client-abc360-3x2.jpg",
             "panel_background": "",
             "name": "ABC 360 Bar",
             "category": "Food & nutrition",
