@@ -43,7 +43,7 @@
         "project1": {
           "type": "project",
           "settings": {
-            "image": "shopify://shop_images/craftmix-thumbnail.jpg",
+            "image": "shopify://shop_images/client-craftmix.jpg",
             "placeholder": "Craftmix storefront screenshot",
             "name": "Craftmix",
             "category": "BEVERAGE",
@@ -79,7 +79,7 @@
             "category": "SUPPLEMENT",
             "headline": "",
             "description": "",
-            "tags": "Landing Pages\nCRO\nCPG Brand",
+            "tags": "Landing Pages\nCRO\nCPG Brand\nHealth & Supplements",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -88,12 +88,13 @@
         "project_C3JJYd": {
           "type": "project",
           "settings": {
+            "image": "shopify://shop_images/client-greenpet.jpg",
             "placeholder": "",
-            "name": "",
-            "category": "",
+            "name": "Greenpet",
+            "category": "Pet Care",
             "headline": "",
             "description": "",
-            "tags": "",
+            "tags": "Full Design & Development\nMigration",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -102,12 +103,13 @@
         "project_9KRKr3": {
           "type": "project",
           "settings": {
+            "image": "shopify://shop_images/client-klaris.jpg",
             "placeholder": "",
-            "name": "",
-            "category": "",
+            "name": "Klaris",
+            "category": "Kitchen Appliances",
             "headline": "",
             "description": "",
-            "tags": "",
+            "tags": "Custom Development",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -116,12 +118,13 @@
         "project_G6XT9f": {
           "type": "project",
           "settings": {
+            "image": "shopify://shop_images/client-rtr.jpg",
             "placeholder": "",
-            "name": "",
-            "category": "",
+            "name": "RTR Vehicles",
+            "category": "Automotive",
             "headline": "",
             "description": "",
-            "tags": "",
+            "tags": "CRO",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -130,12 +133,13 @@
         "project_ba77yH": {
           "type": "project",
           "settings": {
+            "image": "shopify://shop_images/client-trueames.jpg",
             "placeholder": "",
-            "name": "",
-            "category": "",
+            "name": "True Ames",
+            "category": "Sports & Recreation",
             "headline": "",
             "description": "",
-            "tags": "",
+            "tags": "Custom Development\nMigration",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -144,12 +148,13 @@
         "project_WDqpiN": {
           "type": "project",
           "settings": {
+            "image": "shopify://shop_images/client-superior.jpg",
             "placeholder": "",
-            "name": "",
-            "category": "",
+            "name": "Superior Pool Heating",
+            "category": "Home Services",
             "headline": "",
             "description": "",
-            "tags": "",
+            "tags": "Full Design & Development",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -158,12 +163,13 @@
         "project_ka9wjR": {
           "type": "project",
           "settings": {
+            "image": "shopify://shop_images/client-kobo.jpg",
             "placeholder": "",
-            "name": "",
-            "category": "",
+            "name": "KOBO Fishing",
+            "category": "Sports & Recreation",
             "headline": "",
             "description": "",
-            "tags": "",
+            "tags": "Custom Development\nCRO",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -172,12 +178,13 @@
         "project_4HiyKw": {
           "type": "project",
           "settings": {
+            "image": "shopify://shop_images/client-aroom.jpg",
             "placeholder": "",
-            "name": "",
-            "category": "",
+            "name": "A Room of Her Own",
+            "category": "Beauty & Skincare",
             "headline": "",
             "description": "",
-            "tags": "",
+            "tags": "Full Design & Development\nCRO",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -186,12 +193,13 @@
         "project_Nam9mK": {
           "type": "project",
           "settings": {
+            "image": "shopify://shop_images/Screenshot_2026-12-25_at_2.19.46_PM.png",
             "placeholder": "",
-            "name": "",
-            "category": "",
+            "name": "Aqualivia",
+            "category": "Water Filtration",
             "headline": "",
             "description": "",
-            "tags": "",
+            "tags": "Full Design & Development",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -200,12 +208,13 @@
         "project_hMQRpx": {
           "type": "project",
           "settings": {
+            "image": "shopify://shop_images/client-freewell.jpg",
             "placeholder": "",
-            "name": "",
-            "category": "",
+            "name": "FREEWELL",
+            "category": "Hair Care",
             "headline": "",
             "description": "",
-            "tags": "",
+            "tags": "Full Design & Development\nCustom Development\nLanding Pages\nCRO\nCPG Brand",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
