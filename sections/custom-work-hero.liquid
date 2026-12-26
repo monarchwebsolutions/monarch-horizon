@@ -1,7 +1,7 @@
 {{ 'custom-work-hero.css' | asset_url | stylesheet_tag }}
 
 {%- assign title_id = 'CustomWorkTitle-' | append: section.id -%}
-<section class="custom-work-hero" aria-labelledby="{{ title_id }}" style="
+<section class="custom-work-hero"{% if section.settings.heading != blank %} aria-labelledby="{{ title_id }}"{% endif %} style="
   --work-hero-background: {{ section.settings.background | default: '#1E3B2A' }};
   --work-hero-text: {{ section.settings.text_color | default: '#FFFFFF' }};
   --work-hero-accent: {{ section.settings.accent_color | default: '#C8F0B8' }};
@@ -36,10 +36,11 @@
     {% if section.settings.eyebrow != blank %}
       <p class="custom-work-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
     {% endif %}
-    <{{ section.settings.heading_tag }} class="custom-work-hero__heading" id="{{ title_id }}">
-      {{ section.settings.heading | escape }}
-      {% if section.settings.accent != blank %}<em>{{ section.settings.accent | escape }}</em>{% endif %}
-    </{{ section.settings.heading_tag }}>
+    {% if section.settings.heading != blank %}
+      <{{ section.settings.heading_tag }} class="custom-work-hero__heading" id="{{ title_id }}">
+        {{ section.settings.heading }}
+      </{{ section.settings.heading_tag }}>
+    {% endif %}
     {% if section.settings.introduction != blank %}
       <p class="custom-work-hero__intro">{{ section.settings.introduction | escape | newline_to_br }}</p>
     {% endif %}
@@ -57,16 +58,11 @@
       "default": "Our work"
     },
     {
-      "type": "text",
+      "type": "inline_richtext",
       "id": "heading",
       "label": "Heading",
-      "default": "Good products."
-    },
-    {
-      "type": "text",
-      "id": "accent",
-      "label": "Italic phrase",
-      "default": "Better storefronts."
+      "info": "Italicize any words to highlight them in the accent colour.",
+      "default": "Good products. <em>Better storefronts.</em>"
     },
     {
       "type": "select",

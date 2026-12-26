@@ -13,8 +13,7 @@
       "type": "custom-work-hero",
       "settings": {
         "eyebrow": "Our work",
-        "heading": "Built for Brands",
-        "accent": "Like Yours",
+        "heading": "Built for Brands <em>Like Yours</em>",
         "heading_tag": "h1",
         "introduction": "Shopify builds, rebuilds and campaign pages for ambitious CPG brands, designed to help shoppers understand the product and buy with confidence.",
         "heading_desktop": 88,

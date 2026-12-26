@@ -13,8 +13,7 @@
       "type": "custom-work-hero",
       "settings": {
         "eyebrow": "Team",
-        "heading": "The people",
-        "accent": "behind the work.",
+        "heading": "The people <em>behind the work.</em>",
         "heading_tag": "h1",
         "introduction": "Founder-led from first call to launch, with dedicated specialists at every step — so you always know who's working on your store.",
         "heading_desktop": 88,

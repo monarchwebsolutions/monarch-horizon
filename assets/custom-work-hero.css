@@ -52,7 +52,7 @@
   text-transform: none;
 }
 
-.custom-work-hero__heading em {
+.custom-work-hero__heading :is(em, i) {
   color: var(--work-hero-accent);
   font-style: italic;
 }
