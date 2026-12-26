@@ -49,7 +49,8 @@
             "category": "FOOD & NUTRITION",
             "headline": "",
             "description": "",
-            "tags": "Full Store Design & Development\nCRO\nLanding Page Design & Development\nCPG Brand\nFood & Beverage\nHealth & Wellness",
+            "project_types": "Full Store Design & Development\nCRO\nLanding Page Design & Development",
+            "business_types": "CPG Brand\nFood & Beverage\nHealth & Wellness",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -64,7 +65,8 @@
             "category": "Appliances",
             "headline": "",
             "description": "",
-            "tags": "Full Store Design & Development\nAppliances",
+            "project_types": "Full Store Design & Development",
+            "business_types": "Appliances",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -79,7 +81,8 @@
             "category": "Makeup & Skincare",
             "headline": "",
             "description": "",
-            "tags": "Full Store Design & Development\nCRO\nCPG Brand\nBeauty",
+            "project_types": "Full Store Design & Development\nCRO",
+            "business_types": "CPG Brand\nBeauty",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -94,7 +97,8 @@
             "category": "Gifts & Interiors",
             "headline": "",
             "description": "",
-            "tags": "Store Audit\nCRO\nTheme Customization",
+            "project_types": "Store Audit\nCRO\nTheme Customization",
+            "business_types": "",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -109,7 +113,8 @@
             "category": "BEVERAGE",
             "headline": "",
             "description": "",
-            "tags": "Full Store Development\nTheme Customization\nCPG Brand\nFood & Beverage",
+            "project_types": "Full Store Development\nTheme Customization",
+            "business_types": "CPG Brand\nFood & Beverage",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -124,7 +129,8 @@
             "category": "Hair Care",
             "headline": "",
             "description": "",
-            "tags": "Full Store Design & Development\nCRO\nLanding Page Design & Development\nCPG Brand\nBeauty\nHealth & Wellness",
+            "project_types": "Full Store Design & Development\nCRO\nLanding Page Design & Development",
+            "business_types": "CPG Brand\nBeauty\nHealth & Wellness",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -139,7 +145,8 @@
             "category": "Pet Care",
             "headline": "",
             "description": "",
-            "tags": "Full Store Design & Development\nCRO\nMigration\nCPG Brand\nHealth & Wellness",
+            "project_types": "Full Store Design & Development\nCRO\nMigration",
+            "business_types": "CPG Brand\nHealth & Wellness",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -154,7 +161,8 @@
             "category": "Appliances",
             "headline": "",
             "description": "",
-            "tags": "Theme Customization\nCRO\nAppliances",
+            "project_types": "Theme Customization\nCRO",
+            "business_types": "Appliances",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -169,7 +177,8 @@
             "category": "Automotive",
             "headline": "",
             "description": "",
-            "tags": "Store Audit\nCRO\nTheme Customization",
+            "project_types": "Store Audit\nCRO\nTheme Customization",
+            "business_types": "",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -184,7 +193,8 @@
             "category": "Sports & Recreation",
             "headline": "",
             "description": "",
-            "tags": "CRO\nTheme Customization\nRecreation",
+            "project_types": "CRO\nTheme Customization",
+            "business_types": "Recreation",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -199,7 +209,8 @@
             "category": "SUPPLEMENT",
             "headline": "",
             "description": "",
-            "tags": "Landing Page Design & Development\nCRO\nCPG Brand\nHealth & Wellness",
+            "project_types": "Landing Page Design & Development\nCRO",
+            "business_types": "CPG Brand\nHealth & Wellness",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -214,7 +225,8 @@
             "category": "Appliances",
             "headline": "",
             "description": "",
-            "tags": "Full Store Design & Development\nAppliances",
+            "project_types": "Full Store Design & Development",
+            "business_types": "Appliances",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -229,7 +241,8 @@
             "category": "Sports & Recreation",
             "headline": "",
             "description": "",
-            "tags": "Theme Customization\nMigration\nRecreation",
+            "project_types": "Theme Customization\nMigration",
+            "business_types": "Recreation",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"

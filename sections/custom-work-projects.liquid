@@ -62,7 +62,6 @@
       {% for block in section.blocks %}
         {% liquid
           assign project_tag = block.settings.heading_tag | default: 'h2'
-          assign project_tags = block.settings.tags | newline_to_br | split: '<br />'
           assign project_url = block.settings.url | strip
         %}
         <article class="custom-work-projects__card" {{ block.shopify_attributes }}>
@@ -92,14 +91,27 @@
             {% if block.settings.description != blank %}
               <p class="custom-work-projects__description">{{ block.settings.description | escape | newline_to_br }}</p>
             {% endif %}
-            {% if block.settings.tags != blank %}
-              <ul class="custom-work-projects__tags" role="list">
-                {% for entry in project_tags %}
-                  {% assign project_label = entry | strip %}
-                  {% if project_label != blank %}<li>{{ project_label | escape }}</li>{% endif %}
-                {% endfor %}
-              </ul>
-            {% endif %}
+            {% for filter_type in filter_types %}
+              {% liquid
+                assign tag_field = filter_type | append: '_types'
+                assign tag_text = block.settings[tag_field] | strip
+                if tag_text == blank
+                  continue
+                endif
+                assign tags = tag_text | newline_to_br | split: '<br />'
+                assign label_key = 'work_projects.' | append: filter_type | append: '_type'
+                assign label_id = 'WorkTags-' | append: section.id | append: '-' | append: block.id | append: '-' | append: filter_type
+              %}
+              <div class="custom-work-projects__tag-group">
+                <span class="custom-work-projects__tag-label" id="{{ label_id }}">{{ label_key | t | escape }}</span>
+                <ul class="custom-work-projects__tags" data-tag-type="{{ filter_type }}" role="list" aria-labelledby="{{ label_id }}">
+                  {% for entry in tags %}
+                    {% assign tag_label = entry | strip %}
+                    {% if tag_label != blank %}<li>{{ tag_label | escape }}</li>{% endif %}
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endfor %}
             {% if project_url != blank and project_url != '#' and block.settings.link_label != blank %}
               <a class="custom-work-projects__link" href="{{ project_url | escape }}">{{ block.settings.link_label | escape }}</a>
             {% endif %}
@@ -120,21 +132,19 @@
     },
     {
       "type": "paragraph",
-      "content": "Enter one tag per line in display order. Move a tag between lists to change its row. Only tags used by a project appear."
+      "content": "Enter one tag per line in display order. Each project block sets which tags appear in each row. Unlisted tags appear last in their row."
     },
     {
       "type": "textarea",
       "id": "project_type_order",
       "label": "Project type order",
-      "default": "Full Store Design & Development\nCRO\nTheme Customization\nCustom Development\nLanding Page Design & Development\nMigration\nStore Audit\nFull Store Development\nFull Design & Development\nDesign",
-      "info": "Tags missing from both lists appear at the end of this row."
+      "default": "Full Store Design & Development\nCRO\nLanding Page Design & Development\nTheme Customization\nMigration\nStore Audit\nFull Store Development"
     },
     {
       "type": "textarea",
       "id": "business_type_order",
       "label": "Business type order",
-      "default": "CPG Brand\nFood & Beverage\nHealth & Wellness\nBeauty\nAppliances\nRecreation",
-      "info": "If a tag appears in both lists, it appears only under Business Type."
+      "default": "CPG Brand\nFood & Beverage\nHealth & Wellness\nBeauty\nAppliances\nRecreation"
     },
     {
       "type": "header",
@@ -268,9 +278,15 @@
         },
         {
           "type": "textarea",
-          "id": "tags",
-          "label": "Tags, one per line",
-          "info": "Set each tag’s row and position under Filter tabs in the section settings."
+          "id": "project_types",
+          "label": "Project Type",
+          "info": "One tag per line, such as CRO or Theme Customization."
+        },
+        {
+          "type": "textarea",
+          "id": "business_types",
+          "label": "Business Type",
+          "info": "One tag per line, such as CPG Brand or Food & Beverage."
         },
         {
           "type": "url",
@@ -330,7 +346,8 @@
             "category": "BEVERAGE",
             "headline": "A Shopify rebuild that also supports new offers.",
             "description": "We rebuilt the storefront and later developed dedicated campaign pages for cocktail and mocktail mixes and hydration products. Each campaign had a landing page where shoppers could understand the product, see the trial offer, and learn how the subscription works.",
-            "tags": "Rebuild\nCampaign pages\nSubscriptions"
+            "project_types": "Rebuild\nCampaign pages\nSubscriptions",
+            "business_types": "CPG Brand\nFood & Beverage"
           }
         },
         {

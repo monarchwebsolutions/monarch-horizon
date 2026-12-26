@@ -5,17 +5,24 @@ if (!customElements.get('monarch-work-projects')) {
       const grid = this.querySelector('.custom-work-projects__grid');
       const empty = this.querySelector('.custom-work-projects__empty');
       const status = this.querySelector('[role="status"]');
-      const labels = new Map();
+      const rows = [...filters.querySelectorAll('[data-filter-type]')];
+      const labelsByType = new Map(rows.map((row) => [row.dataset.filterType, new Map()]));
       const projects = new Map();
       const normalize = (value) => value.trim().replace(/\s+/g, ' ').toLowerCase();
 
       for (const card of grid.children) {
-        const tags = new Set();
-        for (const pill of card.querySelectorAll('.custom-work-projects__tags li')) {
-          const key = normalize(pill.textContent);
-          if (!key) continue;
-          tags.add(key);
-          if (!labels.has(key)) labels.set(key, pill.textContent.trim());
+        const tags = new Map();
+        for (const list of card.querySelectorAll('[data-tag-type]')) {
+          const type = list.dataset.tagType;
+          const labels = labelsByType.get(type);
+          const keys = new Set();
+          for (const pill of list.children) {
+            const key = normalize(pill.textContent);
+            if (!key) continue;
+            keys.add(key);
+            if (!labels.has(key)) labels.set(key, pill.textContent.trim());
+          }
+          tags.set(type, keys);
         }
         card.hidden = false;
         projects.set(card, tags);
@@ -23,30 +30,19 @@ if (!customElements.get('monarch-work-projects')) {
 
       grid.hidden = false;
       empty.hidden = true;
-      filters.hidden = labels.size === 0;
+      filters.hidden = ![...labelsByType.values()].some((labels) => labels.size);
       status.textContent = '';
       if (filters.hidden) return;
 
       this.listeners = new AbortController();
       const { signal } = this.listeners;
-      const rows = [...filters.querySelectorAll('[data-filter-type]')];
       const selected = new Map();
 
-      // Read from the actual project pills so unused settings never create empty tabs.
-      const order = (type) => {
-        const row = rows.find((el) => el.dataset.filterType === type);
-        return new Set(row.dataset.order.split(/\r?\n/).map(normalize).filter((key) => labels.has(key)));
-      };
-      const business = order('business');
-      const project = order('project');
-      for (const key of [...labels.keys()].sort()) project.add(key);
-      for (const key of business) project.delete(key);
-
       function renderResults() {
-        const active = [...selected.values()].filter(Boolean);
+        const active = [...selected];
         let count = 0;
         for (const [card, tags] of projects) {
-          card.hidden = !active.every((key) => tags.has(key));
+          card.hidden = !active.every(([type, key]) => tags.get(type)?.has(key));
           if (!card.hidden) count++;
         }
         grid.hidden = count === 0;
@@ -66,9 +62,15 @@ if (!customElements.get('monarch-work-projects')) {
       }
 
       for (const row of rows) {
-        const keys = row.dataset.filterType === 'business' ? business : project;
-        row.hidden = keys.size === 0;
+        const type = row.dataset.filterType;
+        const labels = labelsByType.get(type);
+        row.hidden = labels.size === 0;
         if (row.hidden) continue;
+
+        // Each block assigns its tags to a row. Section settings only order that row.
+        const order = row.dataset.order.split(/\r?\n/).map(normalize);
+        const keys = new Set(order.filter((key) => labels.has(key)));
+        for (const key of [...labels.keys()].sort()) keys.add(key);
 
         const options = row.querySelector('.custom-work-projects__options');
         options.replaceChildren();
@@ -83,7 +85,8 @@ if (!customElements.get('monarch-work-projects')) {
         }
 
         function select(button) {
-          selected.set(row, button.dataset.filter);
+          if (button.dataset.filter) selected.set(type, button.dataset.filter);
+          else selected.delete(type);
           for (const tab of options.children) {
             tab.setAttribute('aria-pressed', String(tab === button));
           }

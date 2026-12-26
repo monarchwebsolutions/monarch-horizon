@@ -216,10 +216,20 @@
   line-height: 1.6;
 }
 
+.custom-work-projects__tag-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #4a5c50;
+  font: 600 11px / 1.4 var(--font-body--family);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
 .custom-work-projects__tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
