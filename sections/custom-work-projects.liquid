@@ -20,6 +20,7 @@
       {% assign filter_types = 'project,business' | split: ',' %}
       {% for filter_type in filter_types %}
         {% liquid
+          assign order_setting = filter_type | append: '_type_order'
           assign label_key = 'work_projects.' | append: filter_type | append: '_type'
           assign filter_label = label_key | t
           assign filter_id = 'WorkFilter-' | append: section.id | append: '-' | append: filter_type
@@ -29,6 +30,7 @@
           role="group"
           aria-labelledby="{{ filter_id }}-label"
           data-filter-type="{{ filter_type }}"
+          data-order="{{ section.settings[order_setting] | escape }}"
         >
           <span class="custom-work-projects__label" id="{{ filter_id }}-label">{{ filter_label | escape }}</span>
           <div class="custom-work-projects__rail">
@@ -125,6 +127,26 @@
 {
   "name": "Custom Work projects",
   "settings": [
+    {
+      "type": "header",
+      "content": "Filter tabs"
+    },
+    {
+      "type": "paragraph",
+      "content": "Enter one tag per line in display order. Each project block sets which tags appear in each row. Unlisted tags appear last in their row."
+    },
+    {
+      "type": "textarea",
+      "id": "project_type_order",
+      "label": "Project type order",
+      "default": "Full Store Design & Development\nCRO\nLanding Page Design & Development\nTheme Customization\nMigration\nStore Audit\nFull Store Development"
+    },
+    {
+      "type": "textarea",
+      "id": "business_type_order",
+      "label": "Business type order",
+      "default": "CPG Brand\nFood & Beverage\nHealth & Wellness\nBeauty\nAppliances\nRecreation"
+    },
     {
       "type": "header",
       "content": "Colors"
