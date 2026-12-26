@@ -49,7 +49,7 @@
             "category": "FOOD & NUTRITION",
             "headline": "",
             "description": "",
-            "tags": "Full Design & Development\nLanding Pages\nCRO\nCPG Brand\nFood & Beverage\nHealth & Wellness",
+            "tags": "Full Store Design & Development\nCRO\nLanding Page Design & Development\nCPG Brand\nFood & Beverage\nHealth & Wellness",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -64,7 +64,7 @@
             "category": "Makeup & Skincare",
             "headline": "",
             "description": "",
-            "tags": "Full Design & Development\nCRO\nCPG Brand\nBeauty & Skincare",
+            "tags": "Full Store Design & Development\nCRO\nCPG Brand\nBeauty",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -79,7 +79,7 @@
             "category": "Hair Care",
             "headline": "",
             "description": "",
-            "tags": "Full Design & Development\nLanding Pages\nCRO\nCPG Brand\nBeauty",
+            "tags": "Full Store Design & Development\nCRO\nLanding Page Design & Development\nCPG Brand\nBeauty",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -94,7 +94,7 @@
             "category": "BEVERAGE",
             "headline": "",
             "description": "",
-            "tags": "Custom Development\nCPG Brand\nFood & Beverage",
+            "tags": "Full Store Development\nTheme Customization\nCPG Brand\nFood & Beverage",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -109,7 +109,7 @@
             "category": "Pet Care",
             "headline": "",
             "description": "",
-            "tags": "Full Design & Development\nMigration\nCPG Brand\nHealth & Wellness",
+            "tags": "Full Store Design & Development\nCRO\nMigration\nCPG Brand\nHealth & Wellness",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -124,7 +124,7 @@
             "category": "Appliances",
             "headline": "",
             "description": "",
-            "tags": "Custom Development",
+            "tags": "Theme Customization\nCRO\nAppliances",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -139,7 +139,7 @@
             "category": "Automotive",
             "headline": "",
             "description": "",
-            "tags": "CRO",
+            "tags": "CRO\nDesign\nCustom Development",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -154,7 +154,7 @@
             "category": "Sports & Recreation",
             "headline": "",
             "description": "",
-            "tags": "Custom Development\nCRO",
+            "tags": "CRO\nDesign\nCustom Development\nRecreation",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -169,7 +169,7 @@
             "category": "SUPPLEMENT",
             "headline": "",
             "description": "",
-            "tags": "Landing Pages\nCRO\nCPG Brand\nHealth & Supplements",
+            "tags": "Landing Page Design & Development\nCRO\nCPG Brand\nHealth & Wellness",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -184,7 +184,7 @@
             "category": "Appliances",
             "headline": "",
             "description": "",
-            "tags": "Full Design & Development",
+            "tags": "Full Design & Development\nAppliances",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -199,7 +199,7 @@
             "category": "Sports & Recreation",
             "headline": "",
             "description": "",
-            "tags": "Custom Development\nMigration",
+            "tags": "Custom Development\nMigration\nRecreation",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -214,7 +214,7 @@
             "category": "Appliances",
             "headline": "",
             "description": "",
-            "tags": "Full Design & Development",
+            "tags": "Full Design & Development\nAppliances",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
