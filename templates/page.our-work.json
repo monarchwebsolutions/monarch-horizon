@@ -70,21 +70,6 @@
             "heading_tag": "h2"
           }
         },
-        "project_hMQRpx": {
-          "type": "project",
-          "settings": {
-            "image": "shopify://shop_images/client-freewell.jpg",
-            "placeholder": "",
-            "name": "FREEWELL",
-            "category": "Hair Care",
-            "headline": "",
-            "description": "",
-            "tags": "Full Store Design & Development\nCRO\nLanding Page Design & Development\nCPG Brand\nBeauty",
-            "url": "",
-            "link_label": "Visit the live store",
-            "heading_tag": "h2"
-          }
-        },
         "project1": {
           "type": "project",
           "settings": {
@@ -95,6 +80,21 @@
             "headline": "",
             "description": "",
             "tags": "Full Store Development\nTheme Customization\nCPG Brand\nFood & Beverage",
+            "url": "",
+            "link_label": "Visit the live store",
+            "heading_tag": "h2"
+          }
+        },
+        "project_hMQRpx": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/client-freewell.jpg",
+            "placeholder": "",
+            "name": "FREEWELL",
+            "category": "Hair Care",
+            "headline": "",
+            "description": "",
+            "tags": "Full Store Design & Development\nCRO\nLanding Page Design & Development\nCPG Brand\nBeauty\nHealth & Wellness",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -139,7 +139,7 @@
             "category": "Automotive",
             "headline": "",
             "description": "",
-            "tags": "CRO\nDesign\nCustom Development",
+            "tags": "Store Audit\nCRO\nTheme Customization",
             "url": "",
             "link_label": "Visit the live store",
             "heading_tag": "h2"
@@ -224,8 +224,8 @@
       "block_order": [
         "project2",
         "project_4HiyKw",
-        "project_hMQRpx",
         "project1",
+        "project_hMQRpx",
         "project_C3JJYd",
         "project_9KRKr3",
         "project_G6XT9f",
