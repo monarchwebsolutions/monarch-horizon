@@ -13,7 +13,7 @@
       "type": "custom-work-hero",
       "settings": {
         "eyebrow": "Our team",
-        "heading": "<p>The people <strong><em>behind the work.</em></strong></p>",
+        "heading": "<p>The people <strong><em>behind&nbsp;the&nbsp;work.</em></strong></p>",
         "heading_tag": "h1",
         "introduction": "You’ll work directly with Daniel and the Shopify specialists who design, build, and support your store.",
         "heading_desktop": 78,
@@ -122,7 +122,7 @@
           "type": "step",
           "settings": {
             "title": "Review the work in stages",
-            "description": "See the layouts, try out new features, and share feedback while there’s still time to make changes."
+            "description": "Review the designs before development starts, then try new features in a private preview and share feedback before launch."
           }
         },
         "step3": {
