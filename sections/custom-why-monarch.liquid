@@ -120,6 +120,9 @@
     {% endif %}
 
     {% if stat_cards.size > 0 %}
+      {% if section.settings.stats_quote != blank %}
+        <p class="custom-why-monarch__stats-quote">{{ section.settings.stats_quote }}</p>
+      {% endif %}
       <ul class="custom-why-monarch__stats" role="list">
         {% for block in stat_cards %}
           <li {{ block.shopify_attributes }}>
@@ -128,9 +131,6 @@
           </li>
         {% endfor %}
       </ul>
-      {% if section.settings.stats_quote != blank %}
-        <p class="custom-why-monarch__stats-quote">{{ section.settings.stats_quote }}</p>
-      {% endif %}
     {% endif %}
   </div>
 </section>
@@ -251,7 +251,7 @@
     {
       "type": "inline_richtext",
       "id": "stats_quote",
-      "label": "Quote below stats"
+      "label": "Quote above stats"
     },
     {
       "type": "header",
