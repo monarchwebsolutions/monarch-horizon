@@ -20,6 +20,7 @@
   overflow-wrap: anywhere;
 }
 
+.custom-why-monarch .custom-why-monarch__stats-intro,
 .custom-why-monarch .custom-why-monarch__intro,
 .custom-why-monarch .custom-why-monarch__comparison {
   display: flex;
@@ -28,6 +29,16 @@
   min-inline-size: 0;
 }
 
+.custom-why-monarch .custom-why-monarch__stats-intro {
+  text-align: left;
+}
+
+.custom-why-monarch .custom-why-monarch__intro {
+  align-items: center;
+  text-align: center;
+}
+
+.custom-why-monarch .custom-why-monarch__stats-intro > *,
 .custom-why-monarch .custom-why-monarch__intro > *,
 .custom-why-monarch .custom-why-monarch__comparison > p,
 .custom-why-monarch .custom-why-monarch__stats p {
@@ -211,14 +222,11 @@
 }
 
 .custom-why-monarch .custom-why-monarch__stats-quote {
-  margin: 0;
-  color: inherit;
   font-family: var(--font-heading--family);
   font-weight: var(--font-heading--weight);
   font-size: var(--why-quote-desktop);
   line-height: 1.12;
   letter-spacing: -0.01em;
-  text-align: center;
   text-wrap: balance;
 }
 

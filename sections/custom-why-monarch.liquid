@@ -6,6 +6,10 @@
   assign columns = 'freelancer,monarch,agency' | split: ','
   assign title_id = 'CustomWhyMonarch-' | append: section.id
   assign mobile_cards = ''
+  assign show_quote = false
+  if stat_cards.size > 0 and section.settings.stats_quote != blank
+    assign show_quote = true
+  endif
 -%}
 
 <section class="custom-why-monarch" aria-labelledby="{{ title_id }}" style="
@@ -32,10 +36,18 @@
   --why-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
 ">
   <div class="custom-why-monarch__content">
+    {% if section.settings.eyebrow != blank or show_quote %}
+      <div class="custom-why-monarch__stats-intro">
+        {% if section.settings.eyebrow != blank %}
+          <p class="custom-why-monarch__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {% endif %}
+        {% if show_quote %}
+          <div class="custom-why-monarch__stats-quote">{{ section.settings.stats_quote }}</div>
+        {% endif %}
+      </div>
+    {% endif %}
+
     {% if stat_cards.size > 0 %}
-      {% if section.settings.stats_quote != blank %}
-        <div class="custom-why-monarch__stats-quote">{{ section.settings.stats_quote }}</div>
-      {% endif %}
       <ul class="custom-why-monarch__stats" role="list">
         {% for block in stat_cards %}
           <li {{ block.shopify_attributes }}>
@@ -47,9 +59,6 @@
     {% endif %}
 
     <div class="custom-why-monarch__intro">
-      {% if section.settings.eyebrow != blank %}
-        <p class="custom-why-monarch__eyebrow">{{ section.settings.eyebrow | escape }}</p>
-      {% endif %}
       <{{ section.settings.heading_tag }} id="{{ title_id }}" class="custom-why-monarch__heading">
         {{ section.settings.heading | escape }}
       </{{ section.settings.heading_tag }}>
