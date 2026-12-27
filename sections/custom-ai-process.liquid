@@ -1,0 +1,271 @@
+{%- liquid
+  assign steps = section.blocks | where: 'type', 'step'
+  assign limits = section.blocks | where: 'type', 'limit'
+  assign title_id = 'MonarchAI-' | append: section.id
+-%}
+
+<section
+  class="monarch-ai"
+  {% if section.settings.heading != blank %}aria-labelledby="{{ title_id }}"{% endif %}
+  style="
+    --ai-ink: {{ settings.color_palette.color1 | default: '#153527' }};
+    --ai-accent: {{ settings.color_palette.color3 | default: '#4D805D' }};
+    --ai-tint: {{ settings.color_palette.color6 | default: '#EFF7EB' }};
+    --ai-padding: {{ section.settings.padding_desktop }}px;
+    --ai-mobile-padding: {{ section.settings.padding_mobile }}px;
+  "
+>
+  <div class="monarch-ai__inner">
+    <header class="monarch-ai__intro">
+      {% if section.settings.eyebrow != blank %}
+        <p class="monarch-ai__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2 id="{{ title_id }}">{{ section.settings.heading }}</h2>
+      {% endif %}
+      {% if section.settings.introduction != blank %}
+        <p class="monarch-ai__lead">{{ section.settings.introduction | escape | newline_to_br }}</p>
+      {% endif %}
+    </header>
+
+    {% if steps.size > 0 %}
+      <div class="monarch-ai__steps">
+        {% if section.settings.steps_heading != blank %}
+          <h3>{{ section.settings.steps_heading | escape }}</h3>
+        {% endif %}
+        <ol role="list">
+          {% for block in steps %}
+            <li {{ block.shopify_attributes }}>
+              <span class="monarch-ai__number" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
+              <div>
+                {% if block.settings.title != blank %}
+                  <p class="monarch-ai__title">{{ block.settings.title | escape }}</p>
+                {% endif %}
+                <p>{{ block.settings.text | escape | newline_to_br }}</p>
+              </div>
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
+    {% endif %}
+
+    {% if limits.size > 0 %}
+      <div class="monarch-ai__limits">
+        {% if section.settings.limits_heading != blank %}
+          <h3>{{ section.settings.limits_heading | escape }}</h3>
+        {% endif %}
+        <ul role="list">
+          {% for block in limits %}
+            <li {{ block.shopify_attributes }}>
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                <path d="m4 4 10 10M14 4 4 14"/>
+              </svg>
+              <span>{{ block.settings.text | escape | newline_to_br }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .monarch-ai {
+    container-type: inline-size;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body--family);
+    font-weight: var(--font-body--weight);
+  }
+
+  .monarch-ai__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: clamp(36px, 6cqi, 100px);
+    row-gap: clamp(28px, 3cqi, 48px);
+    align-content: center;
+    inline-size: min(1280px, calc(100% - 2 * clamp(20px, 4.4cqi, 64px)));
+    margin-inline: auto;
+    padding-block: var(--ai-padding);
+    overflow-wrap: anywhere;
+  }
+
+  .monarch-ai :is(h2, h3, p, ol, ul, li) {
+    margin: 0;
+    padding: 0;
+    color: inherit;
+  }
+
+  .monarch-ai :is(h2, h3) {
+    font: var(--font-heading--weight) clamp(34px, 3cqi, 42px) / 1.04 var(--font-heading--family);
+    letter-spacing: -0.02em;
+    text-transform: none;
+    text-wrap: balance;
+  }
+
+  .monarch-ai h2 {
+    font-size: clamp(46px, 5cqi, 66px);
+  }
+
+  .monarch-ai h2 em {
+    color: var(--ai-accent);
+  }
+
+  .monarch-ai__intro {
+    align-self: end;
+  }
+
+  .monarch-ai .monarch-ai__eyebrow {
+    margin-block-end: 12px;
+    font-size: 13px;
+    font-weight: var(--font-subheading--weight);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .monarch-ai .monarch-ai__lead {
+    max-inline-size: 44ch;
+    margin-block-start: 20px;
+    font-size: clamp(18px, 1.5cqi, 21px);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .monarch-ai :is(ol, ul) {
+    list-style: none;
+  }
+
+  .monarch-ai li {
+    display: flex;
+    gap: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .monarch-ai__steps {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+    border-radius: 16px;
+    padding: clamp(24px, 3.1cqi, 44px);
+    background: var(--ai-tint);
+    color: var(--ai-ink);
+  }
+
+  .monarch-ai__steps li {
+    gap: clamp(14px, 1.6cqi, 24px);
+    padding-block: 20px;
+    border-block-end: 1px solid color-mix(in srgb, var(--ai-ink) 16%, transparent);
+  }
+
+  .monarch-ai__steps li:last-child {
+    padding-block-end: 0;
+    border-block-end: 0;
+  }
+
+  .monarch-ai__number {
+    flex: 0 0 1em;
+    color: var(--ai-accent);
+    font: var(--font-heading--weight) 38px / 1 var(--font-heading--family);
+    text-align: center;
+  }
+
+  .monarch-ai .monarch-ai__title {
+    font-size: 18px;
+    font-weight: var(--font-subheading--weight);
+    line-height: 1.3;
+    margin-block-end: 5px;
+  }
+
+  .monarch-ai__limits {
+    align-self: start;
+    border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+    padding-block-start: clamp(24px, 2.4cqi, 36px);
+  }
+
+  .monarch-ai__limits ul {
+    display: grid;
+    margin-block-start: 20px;
+    gap: 14px;
+  }
+
+  .monarch-ai__limits svg {
+    flex: none;
+    margin-block-start: 3px;
+    color: var(--ai-accent);
+  }
+
+  @container (max-width: 860px) {
+    .monarch-ai__inner {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: var(--ai-mobile-padding);
+    }
+
+    .monarch-ai__steps {
+      grid-area: auto;
+    }
+
+    .monarch-ai__limits {
+      border: 0;
+      padding: 0;
+    }
+
+    .monarch-ai .monarch-ai__lead {
+      max-inline-size: 60ch;
+      margin-block-start: 16px;
+    }
+
+    .monarch-ai__number {
+      font-size: 30px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Custom AI process",
+  "enabled_on": { "templates": ["index", "page"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our process" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "How we use <em>AI</em>" },
+    { "type": "textarea", "id": "introduction", "label": "Introduction", "default": "We use AI at every stage of your Shopify build. Say you sell variety packs. Should shoppers choose a pack size or pick their flavors first? We can show you both options before writing a line of code." },
+    { "type": "text", "id": "steps_heading", "label": "Process heading", "default": "What we do" },
+    { "type": "text", "id": "limits_heading", "label": "Limits heading", "default": "What we don’t do" },
+    { "type": "range", "id": "padding_desktop", "min": 0, "max": 160, "step": 2, "unit": "px", "label": "Desktop vertical padding", "default": 92 },
+    { "type": "range", "id": "padding_mobile", "min": 0, "max": 120, "step": 2, "unit": "px", "label": "Mobile vertical padding", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Process step",
+      "limit": 8,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Description" }
+      ]
+    },
+    {
+      "type": "limit",
+      "name": "What we don’t do",
+      "limit": 8,
+      "settings": [
+        { "type": "textarea", "id": "text", "label": "Description" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom AI process",
+      "blocks": [
+        {"type":"step","settings":{"title":"Plan the store","text":"We use AI as a sounding board to explore ways to organize your products, map out the navigation and draft an outline for each page."}},
+        {"type":"step","settings":{"title":"Mock up each section","text":"Our designers use AI to turn sketches and brand assets into mockups. You can review and refine each section before we build it."}},
+        {"type":"step","settings":{"title":"Build one feature at a time","text":"AI helps us write small pieces of Shopify code. Our developers review each change, fit it into your theme and test how it works with your apps."}},
+        {"type":"step","settings":{"title":"Test before launch","text":"What happens if one item in a bundle sells out? AI helps us think through cases like this, then our team tests them on desktop and mobile."}},
+        {"type":"limit","settings":{"text":"Generate your entire store from a single prompt."}},
+        {"type":"limit","settings":{"text":"Replace your brand’s photography with generic AI artwork."}},
+        {"type":"limit","settings":{"text":"Let AI dictate the process or make the final decisions."}}
+      ]
+    }
+  ]
+}
+{% endschema %}

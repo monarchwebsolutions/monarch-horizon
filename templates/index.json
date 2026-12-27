@@ -710,6 +710,76 @@
         "bottom_mobile": 56
       }
     },
+    "custom_ai_process": {
+      "type": "custom-ai-process",
+      "name": "How we use AI",
+      "blocks": {
+        "strategy": {
+          "type": "step",
+          "settings": {
+            "title": "Plan the store",
+            "text": "We use AI as a sounding board to explore ways to organize your products, map out the navigation and draft an outline for each page."
+          }
+        },
+        "design": {
+          "type": "step",
+          "settings": {
+            "title": "Mock up each section",
+            "text": "Our designers use AI to turn sketches and brand assets into mockups. You can review and refine each section before we build it."
+          }
+        },
+        "development": {
+          "type": "step",
+          "settings": {
+            "title": "Build one feature at a time",
+            "text": "AI helps us write small pieces of Shopify code. Our developers review each change, fit it into your theme and test how it works with your apps."
+          }
+        },
+        "testing": {
+          "type": "step",
+          "settings": {
+            "title": "Test before launch",
+            "text": "What happens if one item in a bundle sells out? AI helps us think through cases like this, then our team tests them on desktop and mobile."
+          }
+        },
+        "prompt": {
+          "type": "limit",
+          "settings": {
+            "text": "Generate your entire store from a single prompt."
+          }
+        },
+        "artwork": {
+          "type": "limit",
+          "settings": {
+            "text": "Replace your brand’s photography with generic AI artwork."
+          }
+        },
+        "direction": {
+          "type": "limit",
+          "settings": {
+            "text": "Let AI dictate the process or make the final decisions."
+          }
+        }
+      },
+      "block_order": [
+        "strategy",
+        "design",
+        "development",
+        "testing",
+        "prompt",
+        "artwork",
+        "direction"
+      ],
+      "settings": {
+        "eyebrow": "Our process",
+        "heading": "How we use <em>AI</em>",
+        "introduction": "We use AI at every stage of your Shopify build. Say you sell variety packs. Should shoppers choose a pack size or pick their flavors first? We can show you both options before writing a line of code.",
+        "steps_heading": "What we do",
+        "limits_heading": "What we don’t do",
+        "padding_desktop": 92,
+        "padding_mobile": 48
+      }
+    },
     "custom_reviews_iGYNnm": {
       "type": "custom-reviews",
       "blocks": {
@@ -903,6 +973,7 @@
     "custom_client_slider_8WEKXX",
     "custom_why_monarch_yVRCzA",
     "custom_featured_projects_8dieTE",
+    "custom_ai_process",
     "custom_reviews_iGYNnm",
     "custom_booking_TCPETt",
     "custom_final_cta_yi6JaN"
