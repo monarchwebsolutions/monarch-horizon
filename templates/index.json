@@ -531,7 +531,7 @@
         "stat_sales": {
           "type": "stat",
           "settings": {
-            "value": "$10M+",
+            "value": "$20M+",
             "label": "Annual Sales Across Client Stores"
           }
         },
