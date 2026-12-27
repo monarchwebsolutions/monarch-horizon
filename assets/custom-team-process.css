@@ -9,33 +9,46 @@
   max-width: 1120px;
   margin-inline: auto;
   padding: var(--team-process-top) 24px var(--team-process-bottom);
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 2fr 3fr;
   gap: 40px;
   overflow-wrap: anywhere;
 }
 
 .custom-team-process__heading {
   margin: 0;
+  max-width: 6em;
   color: inherit;
   font: var(--font-heading--weight) clamp(var(--team-process-heading-mobile), 5vw, var(--team-process-heading)) / 1 var(--font-heading--family);
+  text-wrap: balance;
+  letter-spacing: -0.02em;
   text-transform: none;
 }
 
-.custom-team-process__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 16px;
+.custom-team-process__steps {
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
 .custom-team-process__card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 6px 18px;
   min-width: 0;
-  padding: 28px;
-  border-radius: 12px;
   background: var(--team-process-card);
+}
+
+.custom-team-process__card + .custom-team-process__card {
+  margin-block-start: 24px;
+  padding-block-start: 24px;
+  border-block-start: 1px solid color-mix(in srgb, var(--team-process-text) 20%, transparent);
+}
+
+.custom-team-process__card > span {
+  grid-row: 1 / span 2;
+  color: var(--team-process-number);
+  font: italic var(--font-heading--weight) 38px / 1 var(--font-heading--family);
 }
 
 .custom-team-process__title {
@@ -48,17 +61,30 @@
 .custom-team-process__card p {
   margin: 0;
   color: color-mix(in srgb, var(--team-process-text) 84%, transparent);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.6;
+  text-wrap: pretty;
 }
 
 @media (max-width: 749px) {
   .custom-team-process__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
     padding-block: var(--team-process-top-mobile) var(--team-process-bottom-mobile);
   }
 
   .custom-team-process__heading {
+    max-width: none;
     font-size: var(--team-process-heading-mobile);
+  }
+
+  .custom-team-process__card {
+    grid-template-columns: 2rem 1fr;
+    column-gap: 12px;
+  }
+
+  .custom-team-process__card > span {
+    font-size: 32px;
   }
 
   .custom-team-process__title {

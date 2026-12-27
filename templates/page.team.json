@@ -12,19 +12,19 @@
     "team_hero": {
       "type": "custom-work-hero",
       "settings": {
-        "eyebrow": "Team",
+        "eyebrow": "Our team",
         "heading": "<p>The people <strong><em>behind the work.</em></strong></p>",
         "heading_tag": "h1",
-        "introduction": "Founder-led from first call to launch, with dedicated specialists at every step — so you always know who's working on your store.",
-        "heading_desktop": 88,
-        "heading_mobile": 48,
-        "top_desktop": 96,
-        "top_mobile": 64,
-        "bottom_desktop": 104,
-        "bottom_mobile": 64,
-        "background": "",
+        "introduction": "You’ll work directly with Daniel and the Shopify specialists who design, build, and support your store.",
+        "heading_desktop": 78,
+        "heading_mobile": 46,
+        "top_desktop": 64,
+        "top_mobile": 44,
+        "bottom_desktop": 68,
+        "bottom_mobile": 44,
+        "background": "#153527",
         "text_color": "",
-        "accent_color": "",
+        "accent_color": "#c9f3b9",
         "intro_color": "",
         "ring_color": "",
         "wing_opacity": 10,
@@ -36,99 +36,76 @@
         "wing_mobile_right": -100
       }
     },
-    "team_founder": {
-      "type": "custom-team-founder",
-      "settings": {
-        "eyebrow": "Founder",
-        "name": "Daniel [Surname]",
-        "heading_tag": "h2",
-        "role": "",
-        "bio_one": "[Short founder bio — background, how long working with Shopify and CPG brands, and why Monarch was started.]",
-        "bio_two": "[What Daniel personally handles on every project, e.g. strategy, design direction, client contact.]",
-        "quote": "“Daniel was a huge breath of fresh air.”",
-        "attribution": "Shandi Nichelle, FREEWELL founder",
-        "image": "shopify://shop_images/profile-placeholder-tall.webp",
-        "placeholder": "Founder portrait",
-        "background": "",
-        "text_color": "",
-        "portrait_background": "",
-        "quote_background": "",
-        "accent_color": "",
-        "top_desktop": 96,
-        "bottom_desktop": 72,
-        "top_mobile": 56,
-        "bottom_mobile": 48,
-        "heading_desktop": 64,
-        "heading_mobile": 44
-      }
-    },
     "team_specialists": {
       "type": "custom-team-specialists",
       "blocks": {
-        "specialist1": {
+        "daniel": {
           "type": "specialist",
           "settings": {
-            "image": "shopify://shop_images/profile-placeholder-small.webp",
-            "placeholder": "Photo",
-            "name": "[Name]",
-            "role": "Design",
-            "bio": "[What they handle — e.g. page layouts, product page design, brand fit.]"
+            "name": "Daniel",
+            "role": "Founder | Lead Designer & Developer",
+            "bio": "Daniel leads each project from the first call through launch. He works with you to plan the store, shape the design, and build the features your customers need."
           }
         },
-        "specialist2": {
+        "chris": {
           "type": "specialist",
           "settings": {
-            "image": "shopify://shop_images/profile-placeholder-small.webp",
-            "placeholder": "Photo",
-            "name": "[Name]",
-            "role": "Shopify development",
-            "bio": "[What they handle — e.g. theme build, custom sections, integrations.]"
+            "name": "Chris",
+            "role": "Director of Operations",
+            "bio": "Chris turns the project plan into a schedule, coordinates the team, and makes sure you know what’s coming next and when your feedback is needed."
           }
         },
-        "specialist3": {
+        "tom": {
           "type": "specialist",
           "settings": {
-            "image": "shopify://shop_images/profile-placeholder-small.webp",
-            "placeholder": "Photo",
-            "name": "[Name]",
-            "role": "QA & testing",
-            "bio": "[What they handle — e.g. cross-device testing before launch.]"
+            "name": "Tom",
+            "role": "Senior Shopify Developer",
+            "bio": "Tom builds custom Shopify sections, connects apps, and makes it easy for your team to update the store."
           }
         },
-        "specialist4": {
+        "ruslan": {
           "type": "specialist",
           "settings": {
-            "image": "shopify://shop_images/profile-placeholder-small.webp",
-            "placeholder": "Photo",
-            "name": "[Name]",
-            "role": "SEO & CRO",
-            "bio": "[What they handle — e.g. technical SEO, conversion audits.]"
+            "name": "Ruslan",
+            "role": "Senior Shopify Designer",
+            "bio": "Ruslan designs the shopping experience, from the way customers browse a collection to how they compare products."
+          }
+        },
+        "chiamaka": {
+          "type": "specialist",
+          "settings": {
+            "name": "Chiamaka",
+            "role": "Administrative Coordinator",
+            "bio": "Chiamaka schedules meetings, organizes project files, and follows up on outstanding requests."
           }
         }
       },
       "block_order": [
-        "specialist1",
-        "specialist2",
-        "specialist3",
-        "specialist4"
+        "daniel",
+        "chris",
+        "tom",
+        "ruslan",
+        "chiamaka"
       ],
       "settings": {
-        "heading": "Your specialists",
+        "heading": "",
         "heading_tag": "h2",
-        "introduction": "Each project is staffed with the people it needs. Here's who you'll work with and what they handle.",
-        "card_heading_tag": "h3",
-        "card_heading_desktop": 28,
-        "card_heading_mobile": 28,
+        "introduction": "",
+        "card_heading_tag": "h2",
+        "card_heading_desktop": 40,
+        "card_heading_mobile": 34,
         "background": "",
-        "text_color": "",
-        "portrait_background": "",
-        "accent_color": "",
-        "top_desktop": 24,
-        "bottom_desktop": 96,
-        "top_mobile": 24,
-        "bottom_mobile": 56,
+        "text_color": "#153527",
+        "portrait_background": "#c9f3b9",
+        "accent_color": "#315f42",
+        "top_desktop": 52,
+        "bottom_desktop": 64,
+        "top_mobile": 32,
+        "bottom_mobile": 40,
         "heading_desktop": 56,
-        "heading_mobile": 40
+        "heading_mobile": 40,
+        "feature_first_two": true,
+        "feature_background": "#eff7eb"
       }
     },
     "team_process": {
@@ -137,22 +114,22 @@
         "step1": {
           "type": "step",
           "settings": {
-            "title": "Direct access to the founder",
-            "description": "You talk to the person leading your project, not an account manager passing messages along."
+            "title": "Set priorities",
+            "description": "Walk Daniel through your business and where customers get stuck. Together, you’ll decide what to tackle first and what can wait."
           }
         },
         "step2": {
           "type": "step",
           "settings": {
-            "title": "A specialist for every step",
-            "description": "Design, development, QA and SEO are each handled by someone who does that work every day."
+            "title": "Review the work in stages",
+            "description": "See the layouts, try out new features, and share feedback while there’s still time to make changes."
           }
         },
         "step3": {
           "type": "step",
           "settings": {
-            "title": "Support that doesn't stop at launch",
-            "description": "Training throughout the project and post-project maintenance once your store is live."
+            "title": "Get support after launch",
+            "description": "Learn how to manage your store with hands-on training. The same team is available for ongoing maintenance and new features."
           }
         }
       },
@@ -162,19 +139,20 @@
         "step3"
       ],
       "settings": {
-        "heading": "What working with us looks like",
+        "heading": "How we work together",
         "heading_tag": "h2",
         "card_heading_tag": "h3",
-        "card_heading_desktop": 18,
+        "card_heading_desktop": 20,
         "card_heading_mobile": 18,
-        "background": "",
-        "text_color": "",
+        "background": "#153527",
+        "text_color": "#ffffff",
         "card_background": "",
-        "top_desktop": 88,
-        "bottom_desktop": 88,
-        "top_mobile": 56,
-        "bottom_mobile": 56,
-        "heading_desktop": 56,
+        "number_color": "#c9f3b9",
+        "top_desktop": 68,
+        "bottom_desktop": 68,
+        "top_mobile": 44,
+        "bottom_mobile": 44,
+        "heading_desktop": 60,
         "heading_mobile": 40
       }
     },
@@ -184,19 +162,19 @@
         "review1": {
           "type": "review",
           "settings": {
-            "quote": "“Daniel was a huge breath of fresh air.”",
-            "name": "Shandi Nichelle",
+            "quote": "“Daniel was a huge breath of fresh air, and we are so grateful to have worked with him that we brought him on retainer afterward.”",
+            "name": "Shandi N.",
             "company": "FREEWELL",
-            "role": "founder"
+            "source": "upwork"
           }
         },
         "review2": {
           "type": "review",
           "settings": {
-            "quote": "“Dan has been so good, professional, and easy to work with.”",
-            "name": "",
+            "quote": "“He for sure went above and beyond any of my expectations and I will 110% be using him when I need more development work.”",
+            "name": "Kyle M.",
             "company": "Ring Leader Games",
-            "role": ""
+            "source": "upwork"
           }
         }
       },
@@ -207,53 +185,54 @@
       "settings": {
         "heading": "What clients say",
         "heading_tag": "h2",
+        "reviews_url": "https://www.upwork.com/freelancers/danielg63",
         "background": "",
         "text_color": "",
-        "card_background": "#eef5ec",
-        "quote_color": "#1e3b2a",
-        "heading_desktop": 44,
-        "heading_mobile": 30,
-        "padding_desktop": 88,
-        "padding_mobile": 40,
-        "spacing": 32,
+        "card_background": "#eff7eb",
+        "quote_color": "#153527",
+        "heading_desktop": 54,
+        "heading_mobile": 38,
+        "padding_desktop": 56,
+        "padding_mobile": 36,
+        "spacing": 26,
         "autoplay": false,
         "autoplay_seconds": 5
       }
     },
     "team_cta": {
       "type": "custom-final-cta",
+      "name": "Custom final CTA",
       "settings": {
-        "centre_content_mobile": false,
-        "heading": "Let's build what's next.",
+        "centre_content_mobile": true,
+        "heading": "Let’s begin.",
         "heading_tag": "h2",
         "paragraph": "",
-        "booking_label": "Book a call",
-        "booking_link": "/#book",
-        "contact_label": "Get in touch",
-        "contact_link": "",
-        "booking_background": "#c8f0b8",
-        "booking_text": "#1e3b2a",
-        "booking_border": "#c8f0b8",
-        "booking_hover_background": "",
-        "booking_hover_text": "",
+        "booking_label": "Book a Call",
+        "booking_link": "",
+        "contact_label": "Send a Message",
+        "contact_link": "/pages/contact",
+        "booking_background": "",
+        "booking_text": "",
+        "booking_border": "",
+        "booking_hover_background": "{{ settings.color_palette.color1 }}",
+        "booking_hover_text": "{{ settings.color_palette.background }}",
         "contact_background": "",
-        "contact_text": "#ffffff",
-        "contact_border": "#ffffff",
-        "contact_hover_background": "",
-        "contact_hover_text": "",
-        "background": "#44774f",
+        "contact_text": "{{ settings.color_palette.background }}",
+        "contact_border": "{{ settings.color_palette.background }}",
+        "contact_hover_background": "{{ settings.color_palette.background }}",
+        "contact_hover_text": "{{ settings.color_palette.foreground }}",
+        "background": "#4d805d",
         "text_color": "#ffffff",
-        "heading_desktop": 60,
-        "heading_mobile": 40,
-        "padding_desktop": 72,
+        "heading_desktop": 66,
+        "heading_mobile": 38,
+        "padding_desktop": 86,
         "padding_mobile": 56,
-        "spacing": 24
+        "spacing": 56
       }
     }
   },
   "order": [
     "team_hero",
-    "team_founder",
     "team_specialists",
     "team_process",
     "team_reviews",

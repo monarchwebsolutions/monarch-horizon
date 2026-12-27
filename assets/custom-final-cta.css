@@ -91,13 +91,13 @@
   --button-border-color: var(--final-cta-contact-border, var(--color-secondary-button-hover-border));
 }
 
-:is([data-template="index"], [data-template="page.our-work"]) .custom-final-cta {
+:is([data-template="index"], [data-template="page.our-work"], [data-template="page.team"]) .custom-final-cta {
   --cta-inset: clamp(20px, 4.4vw, 64px);
   display: flow-root;
   background: var(--color-background);
 }
 
-:is([data-template="index"], [data-template="page.our-work"]) .custom-final-cta__inner {
+:is([data-template="index"], [data-template="page.our-work"], [data-template="page.team"]) .custom-final-cta__inner {
   box-sizing: border-box;
   inline-size: 640px;
   max-inline-size: calc(100% - 2 * var(--cta-inset));
@@ -112,16 +112,16 @@
   gap: min(30px, var(--final-cta-spacing));
 }
 
-:is([data-template="index"], [data-template="page.our-work"]) .custom-final-cta__paragraph {
+:is([data-template="index"], [data-template="page.our-work"], [data-template="page.team"]) .custom-final-cta__paragraph {
   margin-inline: auto;
 }
 
-:is([data-template="index"], [data-template="page.our-work"]) .custom-final-cta__actions {
+:is([data-template="index"], [data-template="page.our-work"], [data-template="page.team"]) .custom-final-cta__actions {
   justify-content: center;
 }
 
 @container (max-width: 760px) {
-  :is([data-template="index"], [data-template="page.our-work"]) .custom-final-cta .custom-final-cta__inner {
+  :is([data-template="index"], [data-template="page.our-work"], [data-template="page.team"]) .custom-final-cta .custom-final-cta__inner {
     padding-block: min(var(--final-cta-mobile-padding), 40px);
     gap: min(24px, var(--final-cta-spacing));
   }

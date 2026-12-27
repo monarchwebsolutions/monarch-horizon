@@ -18,6 +18,13 @@
   overflow-wrap: anywhere;
 }
 
+[data-template="page.team"] .custom-reviews__inner {
+  box-sizing: border-box;
+  max-inline-size: 1120px;
+  padding-inline: 24px;
+  padding-block-end: 0;
+}
+
 .custom-reviews .custom-reviews__header {
   display: flex;
   flex-wrap: wrap;

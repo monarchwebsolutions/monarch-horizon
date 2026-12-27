@@ -28,79 +28,115 @@
   text-transform: none;
 }
 
-.custom-team-specialists__header p,
-.custom-team-specialists__card p {
-  margin: 0;
-}
-
-.custom-team-specialists__header p,
-.custom-team-specialists .custom-team-specialists__bio {
-  color: color-mix(in srgb, var(--team-specialists-text) 84%, transparent);
-  line-height: 1.6;
-}
-
 .custom-team-specialists__header p {
+  margin: 0;
   max-width: 420px;
   font-size: 15px;
+  line-height: 1.6;
 }
 
 .custom-team-specialists__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
-  gap: 32px 20px;
-}
-
-@media (min-width: 1068px) {
-  .custom-team-specialists__grid {
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  }
-
-  .custom-team-specialists__grid > .custom-team-specialists__card[hidden] {
-    display: none;
-  }
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
 }
 
 .custom-team-specialists__card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  --portrait-size: clamp(60px, 6.4vw, 76px);
+  grid-column: span 2;
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  padding: clamp(18px, 2.3vw, 28px);
+  border: 1px solid color-mix(in srgb, var(--team-specialists-accent) 22%, transparent);
+  border-radius: 16px;
   min-width: 0;
 }
 
-.custom-team-specialists__portrait {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 10px;
-  background: var(--team-specialists-portrait);
-  color: #4a5c50;
-  font-size: 14px;
+.custom-team-specialists__card--featured {
+  --portrait-size: clamp(78px, 9vw, 108px);
+  grid-column: span 3;
+  padding: clamp(22px, 3vw, 36px);
+  background: var(--team-specialists-feature);
+  border-color: transparent;
 }
 
-.custom-team-specialists__portrait img {
+@supports (grid-template-rows: subgrid) {
+  .custom-team-specialists__card {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+}
+
+.custom-team-specialists__identity {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.custom-team-specialists__portrait {
+  flex: none;
+  position: relative;
+  inline-size: var(--portrait-size);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--team-specialists-portrait);
+  color: var(--team-specialists-text);
+}
+
+.custom-team-specialists__card--featured .custom-team-specialists__portrait {
+  background: var(--team-specialists-text);
+  color: var(--team-specialists-portrait);
+}
+
+.custom-team-specialists__portrait > * {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  min-height: 0;
   object-fit: cover;
 }
 
-.custom-team-specialists__name {
-  margin: 6px 0 0;
+.custom-team-specialists__portrait svg {
+  opacity: 0.68;
+}
+
+.custom-team-specialists__portrait span {
+  display: grid;
+  place-items: center;
+  font: italic var(--font-heading--weight) calc(var(--portrait-size) * 0.47) / 1 var(--font-heading--family);
+}
+
+.custom-team-specialists .custom-team-specialists__name {
+  margin: 0;
   color: inherit;
-  font: var(--font-heading--weight) var(--team-specialists-card-heading) / 1.1 var(--font-heading--family);
+  font: var(--font-heading--weight) var(--team-specialists-card-heading) / 1.02 var(--font-heading--family);
+  letter-spacing: -0.02em;
   text-transform: none;
 }
 
-.custom-team-specialists .custom-team-specialists__role {
-  color: var(--team-specialists-accent);
-  font: var(--font-subheading--weight) 12px / 1.4 var(--font-body--family);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.custom-team-specialists__card--featured .custom-team-specialists__name {
+  font-size: calc(var(--team-specialists-card-heading) * 1.3);
 }
 
-.custom-team-specialists__bio {
-  font-size: 14px;
+.custom-team-specialists .custom-team-specialists__role {
+  margin: 8px 0 0;
+  color: var(--team-specialists-accent);
+  font: 600 clamp(14px, 1.35vw, 16px) / 1.35 var(--font-body--family);
+  text-wrap: balance;
+}
+
+.custom-team-specialists .custom-team-specialists__bio {
+  margin: 0;
+  padding-block-start: 18px;
+  border-block-start: 1px solid color-mix(in srgb, var(--team-specialists-accent) 22%, transparent);
+  color: color-mix(in srgb, var(--team-specialists-text) 86%, transparent);
+  font-size: clamp(15px, 1.4vw, 16px);
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
 @media (max-width: 749px) {
@@ -112,7 +148,18 @@
     font-size: var(--team-specialists-heading-mobile);
   }
 
-  .custom-team-specialists__name {
-    font-size: var(--team-specialists-card-heading-mobile);
+  .custom-team-specialists__card {
+    --team-specialists-card-heading: var(--team-specialists-card-heading-mobile);
+    grid-column: 1 / -1;
+    padding: 22px;
+    gap: 16px;
+  }
+
+  .custom-team-specialists__card--featured {
+    --portrait-size: 76px;
+  }
+
+  .custom-team-specialists .custom-team-specialists__bio {
+    padding-block-start: 14px;
   }
 }

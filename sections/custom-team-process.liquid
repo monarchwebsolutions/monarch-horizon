@@ -10,24 +10,26 @@
     --team-process-bottom-mobile: {{ section.settings.bottom_mobile }}px;
     --team-process-heading: {{ section.settings.heading_desktop }}px;
     --team-process-heading-mobile: {{ section.settings.heading_mobile }}px;
-    --team-process-card: {{ section.settings.card_background | default: '#FFFFFF' }};
+    --team-process-card: {{ section.settings.card_background | default: 'transparent' }};
+    --team-process-number: {{ section.settings.number_color | default: 'currentColor' }};
     --team-process-card-heading: {{ section.settings.card_heading_desktop }}px;
     --team-process-card-heading-mobile: {{ section.settings.card_heading_mobile }}px;
 ">
   <div class="custom-team-process__inner">
     <{{ section.settings.heading_tag }} class="custom-team-process__heading" id="{{ heading_id }}">{{ section.settings.heading | escape }}</{{ section.settings.heading_tag }}>
-    <div class="custom-team-process__grid">
+    <ol class="custom-team-process__steps" role="list">
       {% for block in section.blocks %}
-        <article class="custom-team-process__card" {{ block.shopify_attributes }}>
+        <li class="custom-team-process__card" {{ block.shopify_attributes }}>
+          <span aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
           {% if block.settings.title != blank %}
             <{{ section.settings.card_heading_tag }} class="custom-team-process__title">{{ block.settings.title | escape }}</{{ section.settings.card_heading_tag }}>
           {% endif %}
           {% if block.settings.description != blank %}
             <p>{{ block.settings.description | escape | newline_to_br }}</p>
           {% endif %}
-        </article>
+        </li>
       {% endfor %}
-    </div>
+    </ol>
   </div>
 </section>
 
@@ -139,6 +141,11 @@
       "type": "color",
       "id": "card_background",
       "label": "Card background"
+    },
+    {
+      "type": "color",
+      "id": "number_color",
+      "label": "Step numbers"
     },
     {
       "type": "range",
