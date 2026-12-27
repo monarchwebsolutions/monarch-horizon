@@ -8,7 +8,7 @@
         "introduction": "How much to budget, how long it takes and what to expect when you work with Monarch.",
         "heading_tag": "h1",
         "heading_desktop": 78,
-        "heading_mobile": 46,
+        "heading_mobile": 42,
         "top_desktop": 64,
         "top_mobile": 44,
         "bottom_desktop": 68,
@@ -23,7 +23,7 @@
         "faq1": {
           "type": "faq",
           "settings": {
-            "question": "How much does it cost to build or redesign a Shopify store?",
+            "question": "How much does a Shopify build or redesign cost?",
             "answer": "<p>For a full Shopify build or redesign, budget roughly <strong>$6,000 to $15,000 USD</strong>. The price depends on the number of unique page layouts, the data you need to migrate and any custom features, like a bundle builder or wholesale ordering.</p><p>After a consultation, you’ll receive a proposal with a fixed price, a timeline and a breakdown of what’s included.</p>",
             "category": "pricing"
           }
@@ -71,7 +71,7 @@
         "faq4": {
           "type": "faq",
           "settings": {
-            "question": "How long does it take to build or redesign a Shopify store?",
+            "question": "How long does a Shopify build or redesign take?",
             "answer": "<p>Allow <strong>5 to 8 weeks from kickoff</strong> for a straightforward store. That includes planning, design, development, revisions, testing and training. A larger catalog, custom features or multiple integrations can extend the project to several months.</p>",
             "category": "timelines"
           }
