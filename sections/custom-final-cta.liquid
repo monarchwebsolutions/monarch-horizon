@@ -5,6 +5,9 @@
   class="custom-final-cta{% if section.settings.centre_content_mobile %} custom-final-cta--centre-mobile{% endif %}"
   aria-labelledby="{{ title_id }}"
   style="
+    {% if section.settings.outer_background != blank %}
+      --final-cta-outer-background: {{ section.settings.outer_background }};
+    {% endif %}
     --final-cta-background: {{ section.settings.background | default: '#4D805D' }};
     --final-cta-text: {{ section.settings.text_color | default: '#FFFFFF' }};
     --final-cta-desktop-size: {{ section.settings.heading_desktop }}px;
@@ -70,7 +73,8 @@
     {"type":"color","id":"contact_border","label":"Contact button border"},
     {"type":"color","id":"contact_hover_background","label":"Contact button hover background"},
     {"type":"color","id":"contact_hover_text","label":"Contact button hover text"},
-    { "type": "color", "id": "background", "label": "Section background", "default": "#4D805D" },
+    { "type": "color", "id": "outer_background", "label": "Outer container background", "info": "Sets the color around the CTA. Clear to restore the default background." },
+    { "type": "color", "id": "background", "label": "CTA background", "default": "#4D805D" },
     { "type": "color", "id": "text_color", "label": "Section text", "default": "#FFFFFF" },
     { "type": "range", "id": "heading_desktop", "label": "Desktop heading size", "min": 32, "max": 96, "step": 1, "unit": "px", "default": 66 },
     { "type": "range", "id": "heading_mobile", "label": "Mobile heading size", "min": 24, "max": 64, "step": 1, "unit": "px", "default": 38 },
