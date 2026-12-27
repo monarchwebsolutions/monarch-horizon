@@ -35,11 +35,12 @@
 :is(
   .shopify-section:has(.custom-client-slider) + .shopify-section .custom-why-monarch,
   .shopify-section .custom-featured-projects,
-  .shopify-section .custom-reviews,
+  [data-template="index"] .custom-reviews,
   [data-template="page.our-work"] .custom-work-stats,
   .shopify-section:has(.custom-booking) + .shopify-section .custom-final-cta
 )::before,
-.shopify-section .custom-reviews::after,
+[data-template="index"] .custom-reviews::after,
+[data-template="page.team"] .custom-team-specialists::after,
 [data-template="page.our-work"] .custom-work-stats::after {
   content: "";
   display: block;
@@ -56,7 +57,8 @@
   }
 }
 
-.shopify-section .custom-reviews::after,
+[data-template="index"] .custom-reviews::after,
+[data-template="page.team"] .custom-team-specialists::after,
 [data-template="page.our-work"] .custom-work-stats::after {
   animation-direction: var(--monarch-divider-bottom, reverse);
 }
