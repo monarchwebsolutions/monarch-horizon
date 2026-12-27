@@ -712,7 +712,6 @@
     },
     "custom_ai_process": {
       "type": "custom-ai-process",
-      "name": "How we use AI",
       "blocks": {
         "strategy": {
           "type": "step",
@@ -770,6 +769,8 @@
         "artwork",
         "direction"
       ],
+      "disabled": true,
+      "name": "How we use AI",
       "settings": {
         "eyebrow": "Our process",
         "heading": "How we use <em>AI</em>",
