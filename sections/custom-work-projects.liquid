@@ -67,6 +67,7 @@
           assign project_url = block.settings.url | strip
           assign dialog_id = 'WorkProject-' | append: section.id | append: '-' | append: block.id
           assign project_name = block.settings.name | default: block.settings.placeholder
+          assign expanded_headline = block.settings.expanded_headline | default: block.settings.headline
           if project_name == blank
             assign project_name = 'work_projects.project' | t
           endif
@@ -174,8 +175,8 @@
                   }}
                 {% endif %}
                 <div class="custom-work-projects__details">
-                  {% if block.settings.headline != blank %}
-                    <p class="custom-work-projects__headline">{{ block.settings.headline | escape }}</p>
+                  {% if expanded_headline != blank %}
+                    <h3 class="custom-work-projects__headline">{{ expanded_headline | escape | newline_to_br }}</h3>
                   {% endif %}
                   {% if block.settings.expanded_description != blank %}
                     <div class="custom-work-projects__prose">{{ block.settings.expanded_description }}</div>
@@ -346,13 +347,19 @@
         {
           "type": "text",
           "id": "headline",
-          "label": "Headline"
+          "label": "Card headline"
         },
         {
           "type": "textarea",
           "id": "description",
           "label": "Card description",
           "info": "Optional text shown in the grid."
+        },
+        {
+          "type": "textarea",
+          "id": "expanded_headline",
+          "label": "Expanded headline",
+          "info": "Shown above the description in the popup. Press Enter for a line break. Leave blank to reuse the card headline."
         },
         {
           "type": "richtext",
