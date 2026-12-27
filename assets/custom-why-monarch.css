@@ -215,7 +215,7 @@
   color: inherit;
   font-family: var(--font-heading--family);
   font-weight: var(--font-heading--weight);
-  font-size: clamp(28px, 3.5cqi, 48px);
+  font-size: var(--why-quote-desktop);
   line-height: 1.12;
   letter-spacing: -0.01em;
   text-align: center;
@@ -268,6 +268,10 @@
   .custom-why-monarch .custom-why-monarch__content {
     gap: var(--why-gap-mobile);
     padding-block: var(--why-padding-top-mobile) var(--why-padding-bottom-mobile);
+  }
+
+  .custom-why-monarch .custom-why-monarch__stats-quote {
+    font-size: var(--why-quote-mobile);
   }
 
   .custom-why-monarch .custom-why-monarch__heading {

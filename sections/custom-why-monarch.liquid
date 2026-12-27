@@ -20,6 +20,8 @@
   --why-card-alignment: {{ section.settings.card_alignment | default: 'left' }};
   --why-logo-width-desktop: {{ section.settings.logo_width_desktop | default: 90 }}px;
   --why-logo-width-mobile: {{ section.settings.logo_width_mobile | default: 90 }}px;
+  --why-quote-desktop: {{ section.settings.quote_size_desktop }}px;
+  --why-quote-mobile: {{ section.settings.quote_size_mobile }}px;
   --why-heading-desktop: {{ section.settings.heading_desktop }}px;
   --why-heading-mobile: {{ section.settings.heading_mobile }}px;
   --why-gap: {{ section.settings.spacing }}px;
@@ -30,6 +32,20 @@
   --why-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
 ">
   <div class="custom-why-monarch__content">
+    {% if stat_cards.size > 0 %}
+      {% if section.settings.stats_quote != blank %}
+        <div class="custom-why-monarch__stats-quote">{{ section.settings.stats_quote }}</div>
+      {% endif %}
+      <ul class="custom-why-monarch__stats" role="list">
+        {% for block in stat_cards %}
+          <li {{ block.shopify_attributes }}>
+            <p class="custom-why-monarch__value">{{ block.settings.value | escape }}</p>
+            <p class="custom-why-monarch__stat-label">{{ block.settings.label | escape }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
     <div class="custom-why-monarch__intro">
       {% if section.settings.eyebrow != blank %}
         <p class="custom-why-monarch__eyebrow">{{ section.settings.eyebrow | escape }}</p>
@@ -117,20 +133,6 @@
           <p class="custom-why-monarch__footnote">{{ section.settings.footnote | escape }}</p>
         {% endif %}
       </div>
-    {% endif %}
-
-    {% if stat_cards.size > 0 %}
-      {% if section.settings.stats_quote != blank %}
-        <div class="custom-why-monarch__stats-quote">{{ section.settings.stats_quote }}</div>
-      {% endif %}
-      <ul class="custom-why-monarch__stats" role="list">
-        {% for block in stat_cards %}
-          <li {{ block.shopify_attributes }}>
-            <p class="custom-why-monarch__value">{{ block.settings.value | escape }}</p>
-            <p class="custom-why-monarch__stat-label">{{ block.settings.label | escape }}</p>
-          </li>
-        {% endfor %}
-      </ul>
     {% endif %}
   </div>
 </section>
@@ -252,6 +254,26 @@
       "type": "richtext",
       "id": "stats_quote",
       "label": "Quote above stats"
+    },
+    {
+      "type": "range",
+      "id": "quote_size_desktop",
+      "label": "Desktop quote size",
+      "min": 20,
+      "max": 96,
+      "step": 1,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "quote_size_mobile",
+      "label": "Mobile quote size",
+      "min": 16,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 28
     },
     {
       "type": "header",
