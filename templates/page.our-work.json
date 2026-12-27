@@ -328,6 +328,13 @@
     "work_stats": {
       "type": "custom-work-stats",
       "blocks": {
+        "stat_sales": {
+          "type": "stat",
+          "settings": {
+            "value": "$20M+",
+            "label": "Annual Sales Across Client Stores"
+          }
+        },
         "stat1": {
           "type": "stat",
           "settings": {
@@ -351,14 +358,15 @@
         }
       },
       "block_order": [
-        "stat1",
+        "stat_sales",
         "stat2",
-        "stat3"
+        "stat3",
+        "stat1"
       ],
       "settings": {
         "alignment": "center",
-        "background": "{{ settings.color_palette.color6 }}",
-        "card_background": "",
+        "background": "",
+        "card_background": "{{ settings.color_palette.color3 }}",
         "value_color": "",
         "label_color": "",
         "top_desktop": 72,
