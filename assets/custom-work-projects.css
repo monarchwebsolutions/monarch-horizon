@@ -399,6 +399,11 @@
   padding: 0 var(--project-padding) var(--project-padding);
 }
 
+.custom-work-projects__dialog-body:focus-visible {
+  outline: 2px solid #4d805d;
+  outline-offset: -3px;
+}
+
 .custom-work-projects__screenshot {
   width: 100%;
   height: auto;

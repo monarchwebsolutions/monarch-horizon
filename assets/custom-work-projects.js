@@ -9,6 +9,16 @@ if (!customElements.get('monarch-work-projects')) {
       const labelsByType = new Map(rows.map((row) => [row.dataset.filterType, new Map()]));
       const projects = new Map();
       const normalize = (value) => value.trim().replace(/\s+/g, ' ').toLowerCase();
+      this.listeners = new AbortController();
+      const { signal } = this.listeners;
+
+      // Horizon dispatches this event on the dialog component after showModal().
+      grid.addEventListener('dialog:open', (event) => {
+        const body = event.target.querySelector('.custom-work-projects__dialog-body');
+        if (!body) return;
+        body.scrollTop = 0;
+        body.tabIndex = body.scrollHeight > body.clientHeight ? 0 : -1;
+      }, { capture: true, signal });
 
       for (const card of grid.children) {
         const tags = new Map();
@@ -35,8 +45,6 @@ if (!customElements.get('monarch-work-projects')) {
       status.textContent = '';
       if (filters.hidden) return;
 
-      this.listeners = new AbortController();
-      const { signal } = this.listeners;
       const selected = new Map();
 
       function renderResults() {

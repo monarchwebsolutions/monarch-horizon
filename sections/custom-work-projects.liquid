@@ -159,7 +159,7 @@
                   {{- 'icon-close.svg' | inline_asset_content -}}
                 </button>
               </div>
-              <div class="custom-work-projects__dialog-body">
+              <div class="custom-work-projects__dialog-body" role="region" aria-labelledby="{{ dialog_id }}-title">
                 {% if block.settings.image != blank %}
                   {% assign image_alt = 'work_projects.screenshot' | t: name: project_name %}
                   {{
