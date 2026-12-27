@@ -532,7 +532,7 @@
         "stat_sales": {
           "type": "stat",
           "settings": {
-            "value": "$10M+",
+            "value": "$20M+",
             "label": "Annual Revenue Across Client Stores"
           }
         },
@@ -578,7 +578,7 @@
         "eyebrow": "Why Monarch",
         "heading": "The Best of Both Worlds",
         "heading_tag": "h2",
-        "introduction": "Not sure whether to hire a solo freelancer or a full-fledged agency? Monarch offers the best of both. With a small, founder-led team of Shopify specialists supporting you at every step, you get the personal attention of a dedicated freelancer with the expertise and resources of an established agency.",
+        "introduction": "Monarch offers the [blank] of a small team while [blank] a [full-scale agency]. With a small, founder-led team of Shopify specialists supporting you at every step, you get the personal attention of a dedicated freelancer with the expertise and resources of an established agency.",
         "table_caption": "Monarch compared with a solo freelancer and a traditional agency",
         "feature_heading": "Feature",
         "freelancer_heading": "Solo freelancer",
