@@ -465,8 +465,18 @@
             "agency": "cross"
           }
         },
+        "comparison_row_WNrfVJ": {
+          "type": "comparison_row",
+          "settings": {
+            "label": "Third-party QA testing",
+            "freelancer": "cross",
+            "monarch": "check",
+            "agency": "question"
+          }
+        },
         "comparison_row_9ActNz": {
           "type": "comparison_row",
+          "disabled": true,
           "settings": {
             "label": "Dedicated specialists at every step",
             "freelancer": "cross",
@@ -477,7 +487,7 @@
         "comparison_row_fQHxgg": {
           "type": "comparison_row",
           "settings": {
-            "label": "Extensive experience working with CPG brands",
+            "label": "Extensive experience with CPG brands",
             "freelancer": "question",
             "monarch": "check",
             "agency": "question"
@@ -488,15 +498,6 @@
           "settings": {
             "label": "Conversion-focused design approach",
             "freelancer": "question",
-            "monarch": "check",
-            "agency": "question"
-          }
-        },
-        "comparison_row_WNrfVJ": {
-          "type": "comparison_row",
-          "settings": {
-            "label": "Third-party QA testing",
-            "freelancer": "cross",
             "monarch": "check",
             "agency": "question"
           }
@@ -560,10 +561,10 @@
       "block_order": [
         "comparison_row_EQEBTt",
         "comparison_row_XxR39Q",
+        "comparison_row_WNrfVJ",
         "comparison_row_9ActNz",
         "comparison_row_fQHxgg",
         "comparison_row_Wi87Ne",
-        "comparison_row_WNrfVJ",
         "comparison_row_fiJLMD",
         "comparison_row_rifKif",
         "comparison_row_n3BT8J",
