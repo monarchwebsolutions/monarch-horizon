@@ -1,0 +1,103 @@
+{{ 'custom-contact.css' | asset_url | stylesheet_tag }}
+
+<section class="custom-contact" aria-labelledby="ContactHeading-{{ section.id }}">
+  <div class="custom-contact__backdrop" aria-hidden="true">
+    <img src="{{ 'custom-hero-butterfly.png' | asset_url }}" alt="" width="622" height="789">
+  </div>
+
+  <header class="custom-contact__intro">
+    {% if section.settings.eyebrow != blank %}
+      <p class="custom-contact__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {% endif %}
+    <h1 class="custom-contact__heading" id="ContactHeading-{{ section.id }}">
+      {{ section.settings.heading | default: page.title }}
+    </h1>
+    {% if section.settings.introduction != blank %}
+      <p class="custom-contact__lead">{{ section.settings.introduction | escape | newline_to_br }}</p>
+    {% endif %}
+  </header>
+
+  {% if section.blocks.size > 0 or request.design_mode %}
+    <div class="custom-contact__form">
+      {% content_for 'blocks' %}
+      {% if request.design_mode and section.blocks.size == 0 %}
+        <p>Add the Shopify Forms app block and enter the ID of your active inline form.</p>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% if section.settings.booking_label != blank %}
+    <div class="custom-contact__booking">
+      {% if section.settings.booking_heading != blank %}
+        <h2 class="custom-contact__subheading">{{ section.settings.booking_heading | escape }}</h2>
+      {% endif %}
+      {% if section.settings.booking_text != blank %}
+        <p class="custom-contact__details">{{ section.settings.booking_text | escape | newline_to_br }}</p>
+      {% endif %}
+      <a class="custom-contact__link" href="{{ section.settings.booking_link | default: '/#book' | escape }}">
+        {{ section.settings.booking_label | escape }}
+        {{ 'icon-arrow.svg' | inline_asset_content }}
+      </a>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Custom contact",
+  "max_blocks": 1,
+  "blocks": [{ "type": "@app" }],
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Manage fields, notifications and the confirmation message in Shopify Forms. Use the Forms block to change the form ID and colors."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Contact us"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Bold applies the accent color. Italic changes the type style.",
+      "default": "Let’s talk <strong><em>shop.</em></strong>"
+    },
+    {
+      "type": "textarea",
+      "id": "introduction",
+      "label": "Introduction",
+      "default": "Starting a new Shopify store or improving an existing one? Tell us a little about your business and what you’d like to accomplish."
+    },
+    { "type": "header", "content": "Consultation" },
+    {
+      "type": "text",
+      "id": "booking_heading",
+      "label": "Heading",
+      "default": "Prefer to talk it through?"
+    },
+    {
+      "type": "textarea",
+      "id": "booking_text",
+      "label": "Description",
+      "default": "Get a live audit of your store and specific recommendations to help you make more sales."
+    },
+    {
+      "type": "text",
+      "id": "booking_label",
+      "label": "Button label",
+      "default": "Book a Free Consultation",
+      "info": "Leave blank to hide the consultation."
+    },
+    {
+      "type": "url",
+      "id": "booking_link",
+      "label": "Button link",
+      "info": "Defaults to the homepage booking section."
+    }
+  ],
+  "presets": [{ "name": "Custom contact" }]
+}
+{% endschema %}
