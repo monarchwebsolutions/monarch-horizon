@@ -959,7 +959,7 @@
         "contact_border": "{{ settings.color_palette.background }}",
         "contact_hover_background": "{{ settings.color_palette.background }}",
         "contact_hover_text": "{{ settings.color_palette.foreground }}",
-        "outer_background": "#EFF7EB",
+        "outer_background": "{{ settings.color_palette.color8 }}",
         "background": "#4d805d",
         "text_color": "#ffffff",
         "heading_desktop": 66,
