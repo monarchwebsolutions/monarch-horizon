@@ -1,10 +1,8 @@
 {{ 'custom-faq.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'custom-faq.js' | asset_url }}" defer></script>
+{% if request.design_mode %}
+  <script src="{{ 'custom-faq.js' | asset_url }}" defer></script>
+{% endif %}
 
-{% liquid
-  assign categories = 'pricing,timelines,working,after' | split: ','
-  assign labels = 'Pricing,Timelines,Working together,After launch' | split: ','
-%}
 <monarch-faq class="custom-faq" style="
   --faq-background: {{ section.settings.background }};
   --faq-text: {{ section.settings.text }};
@@ -21,41 +19,24 @@
 ">
   <div class="custom-faq__layout">
     <div class="custom-faq__list">
-      <div class="custom-faq__categories" role="group" aria-label="FAQ categories" data-faq-categories hidden>
-        {% for category in categories %}
-          <button type="button" data-faq-category="{{ category }}" aria-pressed="false" hidden>
-            {{ labels[forloop.index0] }}
-          </button>
-        {% endfor %}
-      </div>
-
-      {% for category in categories %}
-        {% assign category_label = labels[forloop.index0] %}
-        {% capture items %}
-          {% for block in section.blocks %}
-            {% if block.settings.category == category %}
-              {% if block.settings.question != blank or request.design_mode %}
-                {% assign answer_id = 'FaqAnswer-' | append: section.id | append: '-' | append: block.id %}
-                <article class="custom-faq__item" data-faq-item {{ block.shopify_attributes }}>
-                  <{{ section.settings.question_tag }} class="custom-faq__question">
-                    <span data-faq-static>{{ block.settings.question | escape }}</span>
-                    <button type="button" data-faq-toggle aria-controls="{{ answer_id }}" aria-expanded="true" hidden>
-                      {{ block.settings.question | default: category_label | escape }}
-                      <span class="custom-faq__icon" aria-hidden="true"></span>
-                    </button>
-                  </{{ section.settings.question_tag }}>
-                  <div class="custom-faq__answer" id="{{ answer_id }}" data-faq-answer>{{ block.settings.answer }}</div>
-                </article>
-              {% endif %}
-            {% endif %}
-          {% endfor %}
-        {% endcapture %}
-        {% assign items = items | strip %}
-        {% if items != blank %}
-          <div class="custom-faq__group" data-faq-group="{{ category }}">
-            <h2 class="custom-faq__group-title" data-faq-static>{{ category_label }}</h2>
-            {{ items }}
-          </div>
+      {% assign first_question = true %}
+      {% for block in section.blocks %}
+        {% if block.settings.question != blank or request.design_mode %}
+          <details
+            class="custom-faq__item"
+            name="Faq-{{ section.id }}"
+            {% if first_question %}open{% endif %}
+            {{ block.shopify_attributes }}
+          >
+            <summary>
+              <{{ section.settings.question_tag }} class="custom-faq__question">
+                {{ block.settings.question | default: block.type | escape }}
+                <span class="custom-faq__icon" aria-hidden="true"></span>
+              </{{ section.settings.question_tag }}>
+            </summary>
+            <div class="custom-faq__answer">{{ block.settings.answer }}</div>
+          </details>
+          {% assign first_question = false %}
         {% endif %}
       {% endfor %}
     </div>
@@ -146,7 +127,7 @@
       "type": "select",
       "id": "question_tag",
       "label": "Question heading tag",
-      "default": "h3",
+      "default": "h2",
       "options": [
         {
           "value": "h2",
@@ -281,30 +262,6 @@
           "type": "richtext",
           "id": "answer",
           "label": "Answer"
-        },
-        {
-          "type": "select",
-          "id": "category",
-          "label": "Category",
-          "default": "pricing",
-          "options": [
-            {
-              "value": "pricing",
-              "label": "Pricing"
-            },
-            {
-              "value": "timelines",
-              "label": "Timelines"
-            },
-            {
-              "value": "working",
-              "label": "Working together"
-            },
-            {
-              "value": "after",
-              "label": "After launch"
-            }
-          ]
         }
       ]
     }
@@ -316,33 +273,50 @@
         {
           "type": "faq",
           "settings": {
-            "question": "What’s included in the free consultation?",
-            "answer": "<p>The free consultation includes a <strong>live store audit</strong>. Daniel will walk through your store with you, point out where customers may get stuck and recommend what to tackle first. If you haven’t launched yet, use the call to plan what you need to start selling.</p>",
-            "category": "pricing"
+            "question": "What types of projects does Monarch handle?",
+            "answer": "<p>Monarch specializes in Shopify and Shopify Plus design, development, and optimization. Services range from full store builds, redesigns, and migrations to landing pages, custom functionality, conversion rate optimization (CRO), and ongoing maintenance.</p>"
           }
         },
         {
           "type": "faq",
           "settings": {
-            "question": "Can my store keep taking orders during the project?",
-            "answer": "<p>Yes. Your existing store can stay open while you review the new site in a private preview. For a migration, we plan a final transfer of recent orders and customer data around the switch to Shopify.</p>",
-            "category": "timelines"
+            "question": "What types of businesses do you work with?",
+            "answer": "<p>Monarch primarily works with small to midsize businesses selling physical products directly to consumers. We have extensive experience with consumer packaged goods (CPG) brands, including those in food and beverage, health and wellness, and beauty. We also work with brands in automotive, recreation, and home appliances.</p>"
           }
         },
         {
           "type": "faq",
           "settings": {
-            "question": "How do I know if I need a full redesign?",
-            "answer": "<p>A focused update may be enough if customers struggle with one step, like finding the right product or choosing a subscription. A rebuild makes more sense when the same issues show up across the store or your team needs a developer for routine changes.</p>",
-            "category": "working"
+            "question": "How can Monarch help my Shopify store grow?",
+            "answer": "<p>By identifying what’s preventing more visitors from becoming paying customers. From redesigning product pages and landing pages to implementing the most effective modern ecommerce features, every recommendation is informed by your business goals, customer behavior, and proven ecommerce practices.</p>"
           }
         },
         {
           "type": "faq",
           "settings": {
-            "question": "Will I be able to update the store myself?",
-            "answer": "<p>Yes. Full builds include training specific to your store. You’ll learn how to add products, update homepage sections and run promotions. Recorded walkthroughs give your team something to refer back to later.</p>",
-            "category": "after"
+            "question": "How much does it cost to work with Monarch?",
+            "answer": "<p>Every project is priced individually based on its scope, complexity, and specific requirements.</p><p><a href=\"https://calendly.com/monarchwebsolutions/intro-call-live-audit\" target=\"_blank\" rel=\"noopener noreferrer\">Book a free consultation now</a> to discuss your project in detail so we can provide you with a comprehensive proposal outlining deliverables, timelines, and a fixed project cost.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How long does a typical project take?",
+            "answer": "<p>Most full Shopify builds and redesigns take between 5 and 8 weeks, while migrations and more complex builds can take 6 to 10 weeks or longer. Smaller projects, such as store audits and custom landing pages, are typically completed within 1 to 3 weeks. A detailed timeline is provided with every proposal.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Why choose Monarch over a freelancer or traditional agency?",
+            "answer": "<p>Monarch combines the personal attention and flexibility of a freelancer with the experience, capabilities, and structured processes of a professional agency. From initial strategy and design through development, launch, and ongoing support, you have a single point of contact who understands your business and is personally invested in its success.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "What kind of results has Monarch achieved for clients?",
+            "answer": "<p>Our Shopify builds have achieved conversion rates as high as 8% and annual revenue well into the seven figures.</p><p>For established brands, we’ve handled complex platform migrations and implemented technical improvements informed by comprehensive audits, resulting in significant gains in conversion rates and overall site performance.</p><p>For new brands, we build custom Shopify stores using proven ecommerce practices, giving you the foundation you need to start selling and scaling from day one.</p><p><a href=\"/pages/our-work\">Explore our work</a> to see more examples.</p>"
           }
         }
       ],

@@ -6,10 +6,6 @@
   overflow-wrap: anywhere;
 }
 
-.custom-faq [hidden] {
-  display: none !important;
-}
-
 .custom-faq__layout {
   box-sizing: border-box;
   max-width: 1120px;
@@ -21,42 +17,8 @@
   align-items: start;
 }
 
-.custom-faq__categories,
-.custom-faq__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.custom-faq__categories {
-  margin-bottom: 32px;
-}
-
-.custom-faq__categories button {
-  border: 1px solid var(--faq-rule);
-  border-radius: 999px;
-  padding: 12px 20px;
-  background: var(--faq-background);
-  color: var(--faq-text);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.custom-faq__categories button[aria-pressed='true'] {
-  border-color: var(--faq-text);
-  background: var(--faq-text);
-  color: var(--faq-background);
-}
-
-.custom-faq__group {
+.custom-faq__list {
   border-top: 1px solid var(--faq-rule);
-}
-
-.custom-faq__group-title {
-  color: inherit;
-  margin: 16px 0 0;
 }
 
 .custom-faq__item {
@@ -71,28 +33,18 @@
   text-transform: none;
 }
 
-.custom-faq__question > span,
-.custom-faq__question > button {
-  padding: 24px 0;
-}
-
-.custom-faq__question > span {
+.custom-faq__item > summary {
   display: block;
+  padding: 24px 0;
+  color: inherit;
 }
 
-.custom-faq__question button {
+.custom-faq__question {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  width: 100%;
-  text-align: start;
   text-wrap: balance;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
 }
 
 .custom-faq__icon {
@@ -106,7 +58,7 @@
 }
 
 .custom-faq__icon::before { content: '+'; }
-.custom-faq [aria-expanded='true'] .custom-faq__icon::before { content: '–'; }
+.custom-faq__item[open] .custom-faq__icon::before { content: '–'; }
 
 .custom-faq__answer {
   padding: 0 0 24px;
@@ -140,6 +92,9 @@
 }
 
 .custom-faq__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-top: 6px;
 }
 
@@ -152,7 +107,7 @@
   cursor: default;
 }
 
-.custom-faq button:focus-visible {
+.custom-faq__item > summary:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
@@ -169,19 +124,4 @@
   .custom-faq .custom-faq__question { font-size: var(--faq-question-mobile); }
   .custom-faq .custom-faq__help-title { font-size: var(--faq-help-mobile); }
   .custom-faq__help { padding: 24px; }
-}
-
-@media (max-width: 600px) {
-  .custom-faq__categories {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    margin-bottom: 24px;
-  }
-
-  .custom-faq__categories button {
-    padding: 10px 6px;
-    min-height: 44px;
-    font-size: clamp(13px, 3.8vw, 14px);
-  }
 }

@@ -15,7 +15,7 @@
         "eyebrow": "FAQs",
         "heading": "<p>Frequently Asked&nbsp;<br/><em><strong>Questions</strong></em></p>",
         "heading_tag": "h1",
-        "introduction": "How much to budget, how long it takes and what to expect when you work with Monarch.",
+        "introduction": "How pricing works, how long projects take, and what to expect when you work with Monarch.",
         "services_style": false,
         "heading_desktop": 78,
         "heading_mobile": 42,
@@ -40,197 +40,64 @@
     "faq_content": {
       "type": "custom-faq",
       "blocks": {
-        "faq1": {
+        "projects": {
           "type": "faq",
           "settings": {
-            "question": "How much does a Shopify build or redesign cost?",
-            "answer": "<p>For a full Shopify build or redesign, budget roughly <strong>$6,000 to $15,000 USD</strong>. The price depends on the number of unique page layouts, the data you need to migrate and any custom features, like a bundle builder or wholesale ordering.</p><p>After a consultation, you’ll receive a proposal with a fixed price, a timeline and a breakdown of what’s included.</p>",
-            "category": "pricing"
+            "question": "What types of projects does Monarch handle?",
+            "answer": "<p>Monarch specializes in Shopify and Shopify Plus design, development, and optimization. Services range from full store builds, redesigns, and migrations to landing pages, custom functionality, conversion rate optimization (CRO), and ongoing maintenance.</p>"
           }
         },
-        "smallProjects": {
+        "businesses": {
           "type": "faq",
           "settings": {
-            "question": "Can I hire Monarch for a smaller project?",
-            "answer": "<p>Yes. You can hire us for a landing page, a theme update or a specific feature like a product comparison table. As a reference, a custom landing page with desktop and mobile designs, development and testing can cost around <strong>$2,000 USD</strong>.</p>",
-            "category": "pricing"
+            "question": "What types of businesses do you work with?",
+            "answer": "<p>Monarch primarily works with small to midsize businesses selling physical products directly to consumers. We have extensive experience with consumer packaged goods (CPG) brands, including those in food and beverage, health and wellness, and beauty. We also work with brands in automotive, recreation, and home appliances.</p>"
           }
         },
-        "faq2": {
+        "growth": {
           "type": "faq",
           "settings": {
-            "question": "How do payments work?",
-            "answer": "<p>For most builds, <strong>50% is due at kickoff</strong> and the balance is due when you approve the finished store, before launch. Larger projects can be split into additional payments tied to milestones like design approval.</p>",
-            "category": "pricing"
+            "question": "How can Monarch help my Shopify store grow?",
+            "answer": "<p>By identifying what’s preventing more visitors from becoming paying customers. From redesigning product pages and landing pages to implementing the most effective modern ecommerce features, every recommendation is informed by your business goals, customer behavior, and proven ecommerce practices.</p>"
           }
         },
-        "costs": {
+        "pricing": {
           "type": "faq",
           "settings": {
-            "question": "What other costs should I budget for?",
-            "answer": "<p>Your Shopify plan, domain, paid apps and any premium theme are separate from the project fee. Before you commit to a paid app, we’ll check whether Shopify or a tool you already use can do the job.</p>",
-            "category": "pricing"
+            "question": "How much does it cost to work with Monarch?",
+            "answer": "<p>Every project is priced individually based on its scope, complexity, and specific requirements.</p><p><a href=\"https://calendly.com/monarchwebsolutions/intro-call-live-audit\" target=\"_blank\" rel=\"noopener noreferrer\">Book a free consultation now</a> to discuss your project in detail so we can provide you with a comprehensive proposal outlining deliverables, timelines, and a fixed project cost.</p>"
           }
         },
-        "scope": {
+        "timeline": {
           "type": "faq",
           "settings": {
-            "question": "What if I want to add something after we start?",
-            "answer": "<p>If a request falls outside the agreed scope, you’ll get the cost and any change to the schedule before you decide. You can also save it for a second phase if you’d rather keep your launch date.</p>",
-            "category": "pricing"
+            "question": "How long does a typical project take?",
+            "answer": "<p>Most full Shopify builds and redesigns take between 5 and 8 weeks, while migrations and more complex builds can take 6 to 10 weeks or longer. Smaller projects, such as store audits and custom landing pages, are typically completed within 1 to 3 weeks. A detailed timeline is provided with every proposal.</p>"
           }
         },
-        "faq3": {
+        "whyMonarch": {
           "type": "faq",
           "settings": {
-            "question": "What’s included in the free consultation?",
-            "answer": "<p>The free consultation includes a <strong>live store audit</strong>. Daniel will walk through your store with you, point out where customers may get stuck and recommend what to tackle first. If you haven’t launched yet, use the call to plan what you need to start selling.</p>",
-            "category": "pricing"
+            "question": "Why choose Monarch over a freelancer or traditional agency?",
+            "answer": "<p>Monarch combines the personal attention and flexibility of a freelancer with the experience, capabilities, and structured processes of a professional agency. From initial strategy and design through development, launch, and ongoing support, you have a single point of contact who understands your business and is personally invested in its success.</p>"
           }
         },
-        "faq4": {
+        "results": {
           "type": "faq",
           "settings": {
-            "question": "How long does a Shopify build or redesign take?",
-            "answer": "<p>Allow <strong>5 to 8 weeks from kickoff</strong> for a straightforward store. That includes planning, design, development, revisions, testing and training. A larger catalog, custom features or multiple integrations can extend the project to several months.</p>",
-            "category": "timelines"
-          }
-        },
-        "faq5": {
-          "type": "faq",
-          "settings": {
-            "question": "How long does a migration to Shopify take?",
-            "answer": "<p>Allow <strong>6 to 10 weeks</strong> for a migration that includes rebuilding the storefront. The timeline depends on the size of your catalog, the customer and order history you want to keep and the systems you need to connect to Shopify.</p>",
-            "category": "timelines"
-          }
-        },
-        "landingTime": {
-          "type": "faq",
-          "settings": {
-            "question": "How long does a custom landing page take?",
-            "answer": "<p>Plan on <strong>about 3 weeks</strong> for design, development, revisions and testing. If you already have approved designs, copy and product photos, the timeline can be shorter.</p>",
-            "category": "timelines"
-          }
-        },
-        "downtime": {
-          "type": "faq",
-          "settings": {
-            "question": "Can my store keep taking orders during the project?",
-            "answer": "<p>Yes. Your existing store can stay open while you review the new site in a private preview. For a migration, we plan a final transfer of recent orders and customer data around the switch to Shopify.</p>",
-            "category": "timelines"
-          }
-        },
-        "faq6": {
-          "type": "faq",
-          "settings": {
-            "question": "Can you work around a product launch or campaign?",
-            "answer": "<p>Share the date as early as possible, along with what absolutely needs to be ready. We’ll confirm what fits the schedule before you commit and flag anything that can wait until after launch.</p>",
-            "category": "timelines"
-          }
-        },
-        "rebuild": {
-          "type": "faq",
-          "settings": {
-            "question": "How do I know if I need a full redesign?",
-            "answer": "<p>A focused update may be enough if customers struggle with one step, like finding the right product or choosing a subscription. A rebuild makes more sense when the same issues show up across the store or your team needs a developer for routine changes.</p>",
-            "category": "working"
-          }
-        },
-        "faq8": {
-          "type": "faq",
-          "settings": {
-            "question": "Who will I work with?",
-            "answer": "<p>You’ll work directly with Daniel, Monarch’s founder. He leads design and development from the first call through launch, with support from a small <a href=\"/pages/team\">team of Shopify specialists</a>.</p>",
-            "category": "working"
-          }
-        },
-        "faq7": {
-          "type": "faq",
-          "settings": {
-            "question": "What do I need to provide?",
-            "answer": "<p>Start with your logo, brand guidelines, product information, photos and any copy you already have. For an existing store, we’ll also request access to the areas we need. If you’re missing content, we’ll identify what’s needed and who will create it.</p>",
-            "category": "working"
-          }
-        },
-        "theme": {
-          "type": "faq",
-          "settings": {
-            "question": "Do you use a Shopify theme or create a custom design?",
-            "answer": "<p>A custom design can still use a Shopify theme as its foundation. For example, we can build a product page around how customers compare flavors, choose a pack size and subscribe. If you already have designs in Figma, we can develop those in Shopify too.</p>",
-            "category": "working"
-          }
-        },
-        "feedback": {
-          "type": "faq",
-          "settings": {
-            "question": "When will I get to review the work?",
-            "answer": "<p>You’ll review the page structure and design direction before development. Once the store is built, you’ll get a private preview to test the shopping experience on desktop and mobile and share feedback before launch.</p>",
-            "category": "working"
-          }
-        },
-        "faq9": {
-          "type": "faq",
-          "settings": {
-            "question": "Can you move my existing store to Shopify?",
-            "answer": "<p>Yes. A migration can include products, customers, order history, reviews and redirects from your old URLs. When Greenpet moved from WooCommerce to Shopify, for example, the team kept its existing systems for in-store sales, accounting and shipping.</p>",
-            "category": "working"
-          }
-        },
-        "faq10": {
-          "type": "faq",
-          "settings": {
-            "question": "Will I be able to update the store myself?",
-            "answer": "<p>Yes. Full builds include training specific to your store. You’ll learn how to add products, update homepage sections and run promotions. Recorded walkthroughs give your team something to refer back to later.</p>",
-            "category": "after"
-          }
-        },
-        "includedSupport": {
-          "type": "faq",
-          "settings": {
-            "question": "How much support is included?",
-            "answer": "<p>Full builds and redesigns typically include <strong>30 days of support</strong> for bug fixes, minor adjustments and questions about your new store. Your proposal specifies when that period starts and what it covers.</p>",
-            "category": "after"
-          }
-        },
-        "faq11": {
-          "type": "faq",
-          "settings": {
-            "question": "Can Monarch keep working on my store after launch?",
-            "answer": "<p>Yes. Ongoing work can include maintenance, campaign landing pages, new features and improvements to the shopping experience. You can also come back with a single request when you need help.</p>",
-            "category": "after"
-          }
-        },
-        "faq12": {
-          "type": "faq",
-          "settings": {
-            "question": "What should I do if something stops working?",
-            "answer": "<p>Send the page URL, what you expected to happen and what happened instead. A screenshot or short screen recording helps us reproduce the issue. If customers can’t place orders, mention that first.</p>",
-            "category": "after"
+            "question": "What kind of results has Monarch achieved for clients?",
+            "answer": "<p>Our Shopify builds have achieved conversion rates as high as 8% and annual revenue well into the seven figures.</p><p>For established brands, we’ve handled complex platform migrations and implemented technical improvements informed by comprehensive audits, resulting in significant gains in conversion rates and overall site performance.</p><p>For new brands, we build custom Shopify stores using proven ecommerce practices, giving you the foundation you need to start selling and scaling from day one.</p><p><a href=\"/pages/our-work\">Explore our work</a> to see more examples.</p>"
           }
         }
       },
       "block_order": [
-        "faq1",
-        "smallProjects",
-        "faq2",
-        "costs",
-        "scope",
-        "faq3",
-        "faq4",
-        "faq5",
-        "landingTime",
-        "downtime",
-        "faq6",
-        "rebuild",
-        "faq8",
-        "faq7",
-        "theme",
-        "feedback",
-        "faq9",
-        "faq10",
-        "includedSupport",
-        "faq11",
-        "faq12"
+        "projects",
+        "businesses",
+        "growth",
+        "pricing",
+        "timeline",
+        "whyMonarch",
+        "results"
       ],
       "settings": {
         "help_heading": "Need an estimate?",
@@ -240,7 +107,7 @@
         "booking_url": "",
         "contact_label": "Send a Message",
         "contact_url": "/pages/contact",
-        "question_tag": "h3",
+        "question_tag": "h2",
         "background": "#ffffff",
         "text": "#153527",
         "panel": "#eff5eb",
