@@ -2,11 +2,8 @@
   box-shadow: inset 0 -12px 18px -16px rgb(12 43 29 / 24%);
 }
 
-[data-template="index"] .custom-booking {
-  box-shadow: inset 0 12px 18px -16px rgb(12 43 29 / 24%);
-}
-
 .shopify-section .custom-featured-projects,
+.shopify-section .custom-booking,
 [data-template="page.our-work"] .custom-work-stats {
   box-shadow:
     inset 0 12px 18px -16px rgb(12 43 29 / 24%),
@@ -16,7 +13,8 @@
 /* Reviews adds two lines, so it leaves the order of single dividers unchanged. */
 :nth-child(even of
   .shopify-section:has(.custom-client-slider) + .shopify-section:has(.custom-why-monarch),
-  .shopify-section:has(.custom-featured-projects)
+  .shopify-section:has(.custom-featured-projects),
+  .shopify-section:has(.custom-booking) + .shopify-section:has(.custom-final-cta)
 ) {
   --monarch-divider-direction: reverse;
 }
@@ -25,6 +23,7 @@
 .shopify-section:has(.custom-reviews):nth-child(even of
   .shopify-section:has(.custom-client-slider) + .shopify-section:has(.custom-why-monarch),
   .shopify-section:has(.custom-featured-projects),
+  .shopify-section:has(.custom-booking) + .shopify-section:has(.custom-final-cta),
   .shopify-section:has(.custom-reviews)
 ) {
   --monarch-divider-direction: reverse;
@@ -35,7 +34,8 @@
   .shopify-section:has(.custom-client-slider) + .shopify-section .custom-why-monarch,
   .shopify-section .custom-featured-projects,
   [data-template="index"] .custom-reviews,
-  [data-template="page.our-work"] .custom-work-stats
+  [data-template="page.our-work"] .custom-work-stats,
+  .shopify-section:has(.custom-booking) + .shopify-section .custom-final-cta
 )::before,
 [data-template="index"] .custom-reviews::after,
 [data-template="page.team"] .custom-team-specialists::after,
@@ -63,6 +63,11 @@
 
 .shopify-section .custom-featured-projects::before {
   background-size: 30% 100%;
+}
+
+.shopify-section:has(.custom-booking) + .shopify-section .custom-final-cta::before {
+  color: var(--color-foreground);
+  background-size: 28% 100%;
 }
 
 @keyframes monarch-divider-sweep {
