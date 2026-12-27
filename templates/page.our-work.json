@@ -328,7 +328,7 @@
     "work_stats": {
       "type": "custom-work-stats",
       "blocks": {
-        "stat_sales": {
+        "stat_dMjJY9": {
           "type": "stat",
           "settings": {
             "value": "$20M+",
@@ -338,35 +338,35 @@
         "stat1": {
           "type": "stat",
           "settings": {
-            "value": "200+",
-            "label": "Projects Delivered"
+            "value": "Up to 8%",
+            "label": "Store Conversion Rates"
           }
         },
         "stat2": {
           "type": "stat",
           "settings": {
-            "value": "Up to 8%",
-            "label": "Store Conversion Rates"
+            "value": "97%",
+            "label": "5-Star Reviews"
           }
         },
         "stat3": {
           "type": "stat",
           "settings": {
-            "value": "97%",
-            "label": "5-Star Reviews"
+            "value": "200+",
+            "label": "Projects Delivered"
           }
         }
       },
       "block_order": [
-        "stat_sales",
+        "stat_dMjJY9",
+        "stat1",
         "stat2",
-        "stat3",
-        "stat1"
+        "stat3"
       ],
       "settings": {
         "alignment": "center",
         "background": "",
-        "card_background": "{{ settings.color_palette.color3 }}",
+        "card_background": "",
         "value_color": "",
         "label_color": "",
         "top_desktop": 72,
