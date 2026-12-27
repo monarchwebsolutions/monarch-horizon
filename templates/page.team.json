@@ -97,7 +97,7 @@
         "card_heading_tag": "h2",
         "card_heading_desktop": 40,
         "card_heading_mobile": 34,
-        "background": "",
+        "background": "{{ settings.color_palette.color8 }}",
         "text_color": "#153527",
         "portrait_background": "#c9f3b9",
         "accent_color": "#315f42",
