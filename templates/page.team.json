@@ -16,6 +16,7 @@
         "heading": "<p>Dedicated Specialists&nbsp;<br/><em><strong>at every step.</strong></em></p>",
         "heading_tag": "h1",
         "introduction": "A small, founder-led team, dedicated to building and growing your Shopify store.",
+        "services_style": false,
         "heading_desktop": 78,
         "heading_mobile": 46,
         "top_desktop": 64,
@@ -33,8 +34,7 @@
         "wing_right": -46,
         "wing_mobile_width": 166,
         "wing_mobile_top": -20,
-        "wing_mobile_right": -100,
-        "services_style": false
+        "wing_mobile_right": -100
       }
     },
     "team_specialists": {
@@ -92,6 +92,8 @@
         "heading": "",
         "heading_tag": "h2",
         "introduction": "",
+        "feature_first_two": true,
+        "feature_background": "#eff7eb",
         "card_heading_tag": "h2",
         "card_heading_desktop": 40,
         "card_heading_mobile": 34,
@@ -104,9 +106,7 @@
         "top_mobile": 32,
         "bottom_mobile": 40,
         "heading_desktop": 56,
-        "heading_mobile": 40,
-        "feature_first_two": true,
-        "feature_background": "#eff7eb"
+        "heading_mobile": 40
       }
     },
     "team_process": {
@@ -139,6 +139,7 @@
         "step2",
         "step3"
       ],
+      "disabled": true,
       "settings": {
         "heading": "How we work together",
         "heading_tag": "h2",
@@ -183,6 +184,7 @@
         "review1",
         "review2"
       ],
+      "disabled": true,
       "settings": {
         "heading": "What clients say",
         "heading_tag": "h2",
