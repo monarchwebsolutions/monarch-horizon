@@ -207,7 +207,7 @@
       "name": "Custom final CTA",
       "settings": {
         "centre_content_mobile": true,
-        "heading": "Let’s begin.",
+        "heading": "Tell us about your project.",
         "heading_tag": "h2",
         "paragraph": "",
         "booking_label": "Book a Call",
