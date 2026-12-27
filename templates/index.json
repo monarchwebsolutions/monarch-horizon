@@ -459,7 +459,7 @@
         "comparison_row_XxR39Q": {
           "type": "comparison_row",
           "settings": {
-            "label": "Direct access to founder throughout project",
+            "label": "Direct access to project lead",
             "freelancer": "check",
             "monarch": "check",
             "agency": "cross"
@@ -532,7 +532,7 @@
           "type": "stat",
           "settings": {
             "value": "$20M+",
-            "label": "Annual Sales Across Client Stores"
+            "label": "Annual Revenue Across Client Stores"
           }
         },
         "stat_JtdjKV": {
