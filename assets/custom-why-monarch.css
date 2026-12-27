@@ -210,6 +210,23 @@
   line-height: 1.35;
 }
 
+.custom-why-monarch .custom-why-monarch__stats-quote {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-heading--family);
+  font-weight: var(--font-heading--weight);
+  font-size: clamp(28px, 3.5cqi, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.custom-why-monarch__stats-quote em {
+  color: var(--why-accent);
+  font-style: italic;
+}
+
 .custom-why-monarch__stats:has(> :nth-child(4):last-child) {
   --stat-rule: color-mix(in srgb, var(--why-card-text) 26%, transparent);
   --stat-inset: clamp(18px, 3cqi, 44px);

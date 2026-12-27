@@ -12,6 +12,7 @@
   --why-background: {{ section.settings.background_color | default: 'var(--color-background)' }};
   --why-text: {{ section.settings.text_color | default: 'var(--color-foreground)' }};
   --why-highlight: {{ section.settings.highlight_color | default: 'var(--why-tint)' }};
+  --why-accent: {{ settings.color_palette.color3 | default: '#4D805D' }};
   --why-card-background: {{ section.settings.card_background | default: 'var(--why-tint)' }};
   --why-card-text: {{ section.settings.card_text | default: 'var(--why-text)' }};
   --why-card-value: {{ section.settings.card_value_color | default: 'var(--why-card-text)' }};
@@ -127,6 +128,9 @@
           </li>
         {% endfor %}
       </ul>
+      {% if section.settings.stats_quote != blank %}
+        <p class="custom-why-monarch__stats-quote">{{ section.settings.stats_quote }}</p>
+      {% endif %}
     {% endif %}
   </div>
 </section>
@@ -243,6 +247,11 @@
       "id": "footnote",
       "label": "Comparison footnote",
       "default": "Typical setups shown. Scope and inclusions vary by provider."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "stats_quote",
+      "label": "Quote below stats"
     },
     {
       "type": "header",
