@@ -43,7 +43,7 @@
         "projects": {
           "type": "faq",
           "settings": {
-            "question": "What types of projects does Monarch handle?",
+            "question": "What kind of projects does Monarch handle?",
             "answer": "<p>Monarch specializes in Shopify and Shopify Plus design, development, and optimization. Services range from full store builds, redesigns, and migrations to landing pages, custom functionality, conversion rate optimization (CRO), and ongoing maintenance.</p>"
           }
         },
@@ -85,7 +85,7 @@
         "results": {
           "type": "faq",
           "settings": {
-            "question": "What kind of results has Monarch achieved for clients?",
+            "question": "What kind of results have you achieved for your clients?",
             "answer": "<p>Our Shopify builds have achieved conversion rates as high as 8% and annual revenue well into the seven figures.</p><p>For established brands, we’ve handled complex platform migrations and implemented technical improvements informed by comprehensive audits, resulting in significant gains in conversion rates and overall site performance.</p><p>For new brands, we build custom Shopify stores using proven ecommerce practices, giving you the foundation you need to start selling and scaling from day one.</p><p><a href=\"/pages/our-work\">Explore our work</a> to see more examples.</p>"
           }
         }
