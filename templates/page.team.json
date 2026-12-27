@@ -13,7 +13,7 @@
       "type": "custom-work-hero",
       "settings": {
         "eyebrow": "Our Team",
-        "heading": "<p>Dedicated Specialists&nbsp;<br/><em><strong>at every step.</strong></em></p>",
+        "heading": "<p>Dedicated Specialists&nbsp;<br/>at <em><strong>Every Step</strong></em></p>",
         "heading_tag": "h1",
         "introduction": "A small, founder-led team, dedicated to building and growing your Shopify store.",
         "services_style": false,
