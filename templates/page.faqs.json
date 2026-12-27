@@ -5,10 +5,16 @@
       "settings": {
         "eyebrow": "FAQs",
         "heading": "<p>Questions, <strong><em>answered.</em></strong></p>",
-        "introduction": "Pricing, timelines, what we need from you, and what happens after your store goes live.",
+        "introduction": "How much to budget, how long it takes and what to expect when you work with Monarch.",
         "heading_tag": "h1",
-        "heading_desktop": 88,
-        "heading_mobile": 48
+        "heading_desktop": 78,
+        "heading_mobile": 46,
+        "top_desktop": 64,
+        "top_mobile": 44,
+        "bottom_desktop": 68,
+        "bottom_mobile": 44,
+        "background": "#153527",
+        "accent_color": "#c9f3b9"
       }
     },
     "faq_content": {
@@ -17,8 +23,16 @@
         "faq1": {
           "type": "faq",
           "settings": {
-            "question": "How much does a Shopify project cost?",
-            "answer": "<p>Every project is scoped after a discovery call, so you only pay for what your store needs. Packages start from [PRICE], with affordable options for small businesses.</p>",
+            "question": "How much does it cost to build or redesign a Shopify store?",
+            "answer": "<p>For a full Shopify build or redesign, budget roughly <strong>$6,000 to $15,000 USD</strong>. The price depends on the number of unique page layouts, the data you need to migrate and any custom features, like a bundle builder or wholesale ordering.</p><p>After a consultation, you’ll receive a proposal with a fixed price, a timeline and a breakdown of what’s included.</p>",
+            "category": "pricing"
+          }
+        },
+        "smallProjects": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I hire Monarch for a smaller project?",
+            "answer": "<p>Yes. You can hire us for a landing page, a theme update or a specific feature like a product comparison table. As a reference, a custom landing page with desktop and mobile designs, development and testing can cost around <strong>$2,000 USD</strong>.</p>",
             "category": "pricing"
           }
         },
@@ -26,112 +40,204 @@
           "type": "faq",
           "settings": {
             "question": "How do payments work?",
-            "answer": "<p>[Payment terms, e.g. deposit at kickoff and balance at launch.]</p>",
+            "answer": "<p>For most builds, <strong>50% is due at kickoff</strong> and the balance is due when you approve the finished store, before launch. Larger projects can be split into additional payments tied to milestones like design approval.</p>",
+            "category": "pricing"
+          }
+        },
+        "costs": {
+          "type": "faq",
+          "settings": {
+            "question": "What other costs should I budget for?",
+            "answer": "<p>Your Shopify plan, domain, paid apps and any premium theme are separate from the project fee. Before you commit to a paid app, we’ll check whether Shopify or a tool you already use can do the job.</p>",
+            "category": "pricing"
+          }
+        },
+        "scope": {
+          "type": "faq",
+          "settings": {
+            "question": "What if I want to add something after we start?",
+            "answer": "<p>If a request falls outside the agreed scope, you’ll get the cost and any change to the schedule before you decide. You can also save it for a second phase if you’d rather keep your launch date.</p>",
             "category": "pricing"
           }
         },
         "faq3": {
           "type": "faq",
           "settings": {
-            "question": "Is the CRO audit really free?",
-            "answer": "<p>Yes. Rebuilds and migrations booked before December 31 include a free conversion audit of your current store.</p>",
+            "question": "What’s included in the free consultation?",
+            "answer": "<p>The free consultation includes a <strong>live store audit</strong>. Daniel will walk through your store with you, point out where customers may get stuck and recommend what to tackle first. If you haven’t launched yet, use the call to plan what you need to start selling.</p>",
             "category": "pricing"
           }
         },
         "faq4": {
           "type": "faq",
           "settings": {
-            "question": "How long does a new store take?",
-            "answer": "<p>Most new storefronts take [X–Y weeks] from kickoff to launch, depending on the number of pages, products and custom features.</p>",
+            "question": "How long does it take to build or redesign a Shopify store?",
+            "answer": "<p>Allow <strong>5 to 8 weeks from kickoff</strong> for a straightforward store. That includes planning, design, development, revisions, testing and training. A larger catalog, custom features or multiple integrations can extend the project to several months.</p>",
             "category": "timelines"
           }
         },
         "faq5": {
           "type": "faq",
           "settings": {
-            "question": "How long does a migration take?",
-            "answer": "<p>Most migrations take [X–Y weeks]. Larger catalogues and order histories can take longer, and we'll confirm a timeline after the discovery call.</p>",
+            "question": "How long does a migration to Shopify take?",
+            "answer": "<p>Allow <strong>6 to 10 weeks</strong> for a migration that includes rebuilding the storefront. The timeline depends on the size of your catalog, the customer and order history you want to keep and the systems you need to connect to Shopify.</p>",
+            "category": "timelines"
+          }
+        },
+        "landingTime": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does a custom landing page take?",
+            "answer": "<p>Plan on <strong>about 3 weeks</strong> for design, development, revisions and testing. If you already have approved designs, copy and product photos, the timeline can be shorter.</p>",
+            "category": "timelines"
+          }
+        },
+        "downtime": {
+          "type": "faq",
+          "settings": {
+            "question": "Can my store keep taking orders during the project?",
+            "answer": "<p>Yes. Your existing store can stay open while you review the new site in a private preview. For a migration, we plan a final transfer of recent orders and customer data around the switch to Shopify.</p>",
             "category": "timelines"
           }
         },
         "faq6": {
           "type": "faq",
           "settings": {
-            "question": "Can you work to a launch deadline?",
-            "answer": "<p>Tell us your date on the discovery call and we'll confirm whether it's achievable before we start.</p>",
+            "question": "Can you work around a product launch or campaign?",
+            "answer": "<p>Share the date as early as possible, along with what absolutely needs to be ready. We’ll confirm what fits the schedule before you commit and flag anything that can wait until after launch.</p>",
             "category": "timelines"
           }
         },
-        "faq7": {
+        "rebuild": {
           "type": "faq",
           "settings": {
-            "question": "What do I need to provide?",
-            "answer": "<p>Your logo and brand assets, product information and photography, any copy you already have, and access to your Shopify admin. We'll send a full checklist at kickoff.</p>",
+            "question": "How do I know if I need a full redesign?",
+            "answer": "<p>A focused update may be enough if customers struggle with one step, like finding the right product or choosing a subscription. A rebuild makes more sense when the same issues show up across the store or your team needs a developer for routine changes.</p>",
             "category": "working"
           }
         },
         "faq8": {
           "type": "faq",
           "settings": {
-            "question": "Who will I be working with?",
-            "answer": "<p>The founder leads every project, with dedicated specialists for design, development, QA and SEO.</p>",
+            "question": "Who will I work with?",
+            "answer": "<p>You’ll work directly with Daniel, Monarch’s founder. He leads design and development from the first call through launch, with support from a small <a href=\"/pages/team\">team of Shopify specialists</a>.</p>",
+            "category": "working"
+          }
+        },
+        "faq7": {
+          "type": "faq",
+          "settings": {
+            "question": "What do I need to provide?",
+            "answer": "<p>Start with your logo, brand guidelines, product information, photos and any copy you already have. For an existing store, we’ll also request access to the areas we need. If you’re missing content, we’ll identify what’s needed and who will create it.</p>",
+            "category": "working"
+          }
+        },
+        "theme": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you use a Shopify theme or create a custom design?",
+            "answer": "<p>A custom design can still use a Shopify theme as its foundation. For example, we can build a product page around how customers compare flavors, choose a pack size and subscribe. If you already have designs in Figma, we can develop those in Shopify too.</p>",
+            "category": "working"
+          }
+        },
+        "feedback": {
+          "type": "faq",
+          "settings": {
+            "question": "When will I get to review the work?",
+            "answer": "<p>You’ll review the page structure and design direction before development. Once the store is built, you’ll get a private preview to test the shopping experience on desktop and mobile and share feedback before launch.</p>",
             "category": "working"
           }
         },
         "faq9": {
           "type": "faq",
           "settings": {
-            "question": "Do I need to be on Shopify already?",
-            "answer": "<p>No. We build new stores from scratch and migrate stores from other platforms.</p>",
+            "question": "Can you move my existing store to Shopify?",
+            "answer": "<p>Yes. A migration can include products, customers, order history, reviews and redirects from your old URLs. When Greenpet moved from WooCommerce to Shopify, for example, the team kept its existing systems for in-store sales, accounting and shipping.</p>",
             "category": "working"
           }
         },
         "faq10": {
           "type": "faq",
           "settings": {
-            "question": "What happens after launch?",
-            "answer": "<p>We train your team to manage the store day to day, then stay on hand for post-project maintenance.</p>",
+            "question": "Will I be able to update the store myself?",
+            "answer": "<p>Yes. Full builds include training specific to your store. You’ll learn how to add products, update homepage sections and run promotions. Recorded walkthroughs give your team something to refer back to later.</p>",
+            "category": "after"
+          }
+        },
+        "includedSupport": {
+          "type": "faq",
+          "settings": {
+            "question": "How much support is included?",
+            "answer": "<p>Full builds and redesigns typically include <strong>30 days of support</strong> for bug fixes, minor adjustments and questions about your new store. Your proposal specifies when that period starts and what it covers.</p>",
             "category": "after"
           }
         },
         "faq11": {
           "type": "faq",
           "settings": {
-            "question": "Do you offer ongoing maintenance?",
-            "answer": "<p>Yes. [Maintenance plan details and pricing.]</p>",
+            "question": "Can Monarch keep working on my store after launch?",
+            "answer": "<p>Yes. Ongoing work can include maintenance, campaign landing pages, new features and improvements to the shopping experience. You can also come back with a single request when you need help.</p>",
             "category": "after"
           }
         },
         "faq12": {
           "type": "faq",
           "settings": {
-            "question": "What if something breaks?",
-            "answer": "<p>[Support process and response times.]</p>",
+            "question": "What should I do if something stops working?",
+            "answer": "<p>Send the page URL, what you expected to happen and what happened instead. A screenshot or short screen recording helps us reproduce the issue. If customers can’t place orders, mention that first.</p>",
             "category": "after"
           }
         }
       },
       "block_order": [
         "faq1",
+        "smallProjects",
         "faq2",
+        "costs",
+        "scope",
         "faq3",
         "faq4",
         "faq5",
+        "landingTime",
+        "downtime",
         "faq6",
-        "faq7",
+        "rebuild",
         "faq8",
+        "faq7",
+        "theme",
+        "feedback",
         "faq9",
         "faq10",
+        "includedSupport",
         "faq11",
         "faq12"
       ],
-      "settings": {}
+      "settings": {
+        "help_heading": "Need an estimate?",
+        "help_copy": "<p>Send a link to your store, a short list of changes and any deadlines. Starting from scratch? Tell us what you plan to sell.</p>",
+        "booking_label": "",
+        "contact_label": "Send a Message",
+        "contact_url": "/pages/contact",
+        "text": "#153527",
+        "panel": "#eff5eb",
+        "bottom": 72
+      }
     },
     "faq_cta": {
       "type": "custom-final-cta",
       "settings": {
-        "heading": "Let's build what's next.",
-        "booking_link": "/#book"
+        "centre_content_mobile": true,
+        "heading": "Prefer to talk it through?",
+        "booking_label": "Book a Free Consultation",
+        "booking_link": "/#book",
+        "contact_label": "",
+        "background": "#4d805d",
+        "text_color": "#ffffff",
+        "heading_desktop": 56,
+        "heading_mobile": 38,
+        "padding_desktop": 60,
+        "padding_mobile": 44,
+        "spacing": 32
       }
     }
   },
