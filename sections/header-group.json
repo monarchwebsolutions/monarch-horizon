@@ -18,7 +18,7 @@
           "type": "_announcement",
           "name": "t:names.announcement",
           "settings": {
-            "text": "Free live audit on any existing Shopify or Shopify Plus store through January 31",
+            "text": "Free CRO audit for existing Shopify stores",
             "link": "",
             "font": "var(--font-subheading--family)",
             "font_size": "0.875rem",
@@ -33,7 +33,7 @@
           "type": "_announcement",
           "name": "t:names.announcement",
           "settings": {
-            "text": "Free Brand Kit with every new build through January 31",
+            "text": "Free Brand Kit with every full build",
             "link": "",
             "font": "var(--font-subheading--family)",
             "font_size": "0.875rem",
