@@ -105,7 +105,7 @@
         "help_copy": "<p>Send a link to your store, a short list of changes and any deadlines. Starting from scratch? Tell us what you plan to sell.</p>",
         "booking_label": "",
         "booking_url": "",
-        "contact_label": "Send a Message",
+        "contact_label": "Book a Call",
         "contact_url": "/pages/contact",
         "question_tag": "h2",
         "background": "#ffffff",
