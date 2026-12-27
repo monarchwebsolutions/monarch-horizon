@@ -547,14 +547,14 @@
           "type": "stat",
           "settings": {
             "value": "97%",
-            "label": "5-Star Reviews"
+            "label": "5-Star Client Reviews"
           }
         },
         "stat_7NAg3D": {
           "type": "stat",
           "settings": {
             "value": "200+",
-            "label": "Projects Delivered"
+            "label": "Successful Projects Delivered"
           }
         }
       },
