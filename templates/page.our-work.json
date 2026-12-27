@@ -386,7 +386,7 @@
         "booking_label": "Book a Call",
         "booking_link": "",
         "contact_label": "Send a Message",
-        "contact_link": "/",
+        "contact_link": "/pages/contact",
         "booking_background": "",
         "booking_text": "",
         "booking_border": "",
