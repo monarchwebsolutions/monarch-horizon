@@ -365,14 +365,14 @@
       ],
       "settings": {
         "alignment": "center",
-        "background": "",
+        "background": "{{ settings.color_palette.color6 }}",
         "card_background": "",
         "value_color": "",
         "label_color": "",
         "top_desktop": 72,
-        "top_mobile": 0,
+        "top_mobile": 48,
         "bottom_desktop": 72,
-        "bottom_mobile": 64
+        "bottom_mobile": 48
       }
     },
     "work_cta": {
