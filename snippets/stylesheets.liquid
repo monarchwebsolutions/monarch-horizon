@@ -1,5 +1,5 @@
 {{ 'overflow-list.css' | asset_url | preload_tag: as: 'style' }}
 {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
-{% if request.page_type == 'index' %}
+{% if request.page_type == 'index' or request.page_type == 'page' and template.suffix == 'our-work' %}
   {{ 'monarch-home-dividers.css' | asset_url | stylesheet_tag }}
 {% endif %}
