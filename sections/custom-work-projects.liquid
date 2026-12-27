@@ -1,5 +1,6 @@
 {{ 'custom-work-projects.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'custom-work-projects.js' | asset_url }}" defer></script>
+{% render 'dialog-styles' %}
 
 <section class="custom-work-projects" style="
   --work-projects-background: {{ section.settings.background | default: 'var(--color-background)' }};
@@ -64,6 +65,11 @@
         {% liquid
           assign project_tag = block.settings.heading_tag | default: 'h2'
           assign project_url = block.settings.url | strip
+          assign dialog_id = 'WorkProject-' | append: section.id | append: '-' | append: block.id
+          assign project_name = block.settings.name | default: block.settings.placeholder
+          if project_name == blank
+            assign project_name = 'work_projects.project' | t
+          endif
         %}
         <article class="custom-work-projects__card" {{ block.shopify_attributes }}>
           <div class="custom-work-projects__media">
@@ -76,6 +82,9 @@
             {% elsif block.settings.placeholder != blank %}
               <span>{{ block.settings.placeholder | escape }}</span>
             {% endif %}
+            <span class="custom-work-projects__expand" aria-hidden="true">
+              {{- 'icon-plus.svg' | inline_asset_content -}}
+            </span>
           </div>
           <div class="custom-work-projects__copy">
             {% if block.settings.name != blank or block.settings.category != blank %}
@@ -93,30 +102,97 @@
               <p class="custom-work-projects__description">{{ block.settings.description | escape | newline_to_br }}</p>
             {% endif %}
           </div>
-          {% if block.settings.project_types != blank or block.settings.business_types != blank %}
-            <div class="custom-work-projects__tag-groups">
-              {% for filter_type in filter_types %}
-                {% liquid
-                  assign tag_field = filter_type | append: '_types'
-                  assign tag_text = block.settings[tag_field] | strip
-                  if tag_text == blank
-                    continue
-                  endif
-                  assign tags = tag_text | newline_to_br | split: '<br />'
-                  assign label_key = 'work_projects.' | append: filter_type | append: '_type'
-                %}
-                <ul class="custom-work-projects__tags" data-tag-type="{{ filter_type }}" role="list" aria-label="{{ label_key | t | escape }}">
-                  {% for entry in tags %}
-                    {% assign tag_label = entry | strip %}
-                    {% if tag_label != blank %}<li>{{ tag_label | escape }}</li>{% endif %}
-                  {% endfor %}
-                </ul>
-              {% endfor %}
-            </div>
-          {% endif %}
-          {% if project_url != blank and project_url != '#' and block.settings.link_label != blank %}
-            <a class="custom-work-projects__link" href="{{ project_url | escape }}">{{ block.settings.link_label | escape }}</a>
-          {% endif %}
+          {% capture project_tags %}
+            {% if block.settings.project_types != blank or block.settings.business_types != blank %}
+              <div class="custom-work-projects__tag-groups">
+                {% for filter_type in filter_types %}
+                  {% liquid
+                    assign tag_field = filter_type | append: '_types'
+                    assign tag_text = block.settings[tag_field] | strip
+                    if tag_text == blank
+                      continue
+                    endif
+                    assign tags = tag_text | newline_to_br | split: '<br />'
+                    assign label_key = 'work_projects.' | append: filter_type | append: '_type'
+                  %}
+                  <ul class="custom-work-projects__tags" data-tag-type="{{ filter_type }}" role="list" aria-label="{{ label_key | t | escape }}">
+                    {% for entry in tags %}
+                      {% assign tag_label = entry | strip %}
+                      {% if tag_label != blank %}<li>{{ tag_label | escape }}</li>{% endif %}
+                    {% endfor %}
+                  </ul>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endcapture %}
+          {{ project_tags }}
+          <dialog-component class="custom-work-projects__popup">
+            <button
+              type="button"
+              class="custom-work-projects__open"
+              aria-label="{{ 'work_projects.view_details' | t: name: project_name | escape }}"
+              aria-haspopup="dialog"
+              aria-controls="{{ dialog_id }}"
+              on:click="/showDialog"
+            ></button>
+            <dialog
+              ref="dialog"
+              id="{{ dialog_id }}"
+              class="dialog-modal custom-work-projects__dialog"
+              aria-labelledby="{{ dialog_id }}-title"
+              scroll-lock
+            >
+              <div class="custom-work-projects__dialog-header">
+                <h2 id="{{ dialog_id }}-title" class="custom-work-projects__name">
+                  {{ project_name | escape }}
+                  {% if block.settings.category != blank %}
+                    <span class="custom-work-projects__category">/ {{ block.settings.category | escape }}</span>
+                  {% endif %}
+                </h2>
+                <button
+                  type="button"
+                  class="custom-work-projects__close"
+                  on:click="/closeDialog"
+                  aria-label="{{ 'accessibility.close_dialog' | t | escape }}"
+                  autofocus
+                >
+                  {{- 'icon-close.svg' | inline_asset_content -}}
+                </button>
+              </div>
+              <div class="custom-work-projects__dialog-body">
+                {% if block.settings.image != blank %}
+                  {% assign image_alt = 'work_projects.screenshot' | t: name: project_name %}
+                  {{
+                    block.settings.image
+                    | image_url: width: 1920
+                    | image_tag:
+                      class: 'custom-work-projects__screenshot',
+                      widths: '480, 640, 800, 1080, 1440, 1920',
+                      sizes: '(min-width: 1260px) 670px, (min-width: 960px) 55vw, (min-width: 780px) 720px, 96vw',
+                      alt: image_alt,
+                      loading: 'lazy'
+                  }}
+                {% endif %}
+                <div class="custom-work-projects__details">
+                  {% if block.settings.headline != blank %}
+                    <p class="custom-work-projects__headline">{{ block.settings.headline | escape }}</p>
+                  {% endif %}
+                  {% if block.settings.expanded_description != blank %}
+                    <div class="custom-work-projects__prose">{{ block.settings.expanded_description }}</div>
+                  {% elsif block.settings.description != blank %}
+                    <p>{{ block.settings.description | escape | newline_to_br }}</p>
+                  {% endif %}
+                  {{ project_tags }}
+                  {% if project_url != blank and project_url != '#' and block.settings.link_label != blank %}
+                    <a class="custom-work-projects__link" href="{{ project_url | escape }}" target="_blank" rel="noopener noreferrer">
+                      {{ block.settings.link_label | escape }}
+                      <span class="visually-hidden">{{ 'accessibility.new_window' | t }}</span>
+                    </a>
+                  {% endif %}
+                </div>
+              </div>
+            </dialog>
+          </dialog-component>
         </article>
       {% endfor %}
     </div>
@@ -275,7 +351,14 @@
         {
           "type": "textarea",
           "id": "description",
-          "label": "Description"
+          "label": "Card description",
+          "info": "Optional text shown in the grid."
+        },
+        {
+          "type": "richtext",
+          "id": "expanded_description",
+          "label": "Expanded description",
+          "info": "Shown with the larger image when a visitor opens this project. Leave blank to reuse the card description."
         },
         {
           "type": "textarea",
@@ -292,7 +375,8 @@
         {
           "type": "url",
           "id": "url",
-          "label": "Project URL"
+          "label": "Project URL",
+          "info": "Optional link in the project popup. Opens in a new tab."
         },
         {
           "type": "text",

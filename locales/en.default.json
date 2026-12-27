@@ -9,6 +9,9 @@
  */
 {
   "work_projects": {
+    "project": "Project",
+    "view_details": "View project details for {{ name }}",
+    "screenshot": "{{ name }} storefront",
     "project_type": "Project Type",
     "business_type": "Business Type",
     "all": "All",

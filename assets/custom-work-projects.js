@@ -12,7 +12,8 @@ if (!customElements.get('monarch-work-projects')) {
 
       for (const card of grid.children) {
         const tags = new Map();
-        for (const list of card.querySelectorAll('[data-tag-type]')) {
+        // The dialog repeats the card's pills for context.
+        for (const list of card.querySelectorAll(':scope > .custom-work-projects__tag-groups [data-tag-type]')) {
           const type = list.dataset.tagType;
           const labels = labelsByType.get(type);
           const keys = new Set();
