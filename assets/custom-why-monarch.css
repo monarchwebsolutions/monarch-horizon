@@ -30,12 +30,11 @@
 }
 
 .custom-why-monarch .custom-why-monarch__stats-intro {
-  text-align: left;
+  text-align: center;
 }
 
 .custom-why-monarch .custom-why-monarch__intro {
-  align-items: center;
-  text-align: center;
+  text-align: left;
 }
 
 .custom-why-monarch .custom-why-monarch__stats-intro > *,
