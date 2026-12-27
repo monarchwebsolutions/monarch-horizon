@@ -365,7 +365,7 @@
       ],
       "settings": {
         "alignment": "center",
-        "background": "{{ settings.color_palette.color6 }}",
+        "background": "{{ settings.color_palette.color7 }}",
         "card_background": "",
         "value_color": "",
         "label_color": "",
