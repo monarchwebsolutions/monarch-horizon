@@ -1,12 +1,22 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "faq_hero": {
       "type": "custom-work-hero",
       "settings": {
         "eyebrow": "FAQs",
-        "heading": "<p>Questions, <strong><em>answered.</em></strong></p>",
-        "introduction": "How much to budget, how long it takes and what to expect when you work with Monarch.",
+        "heading": "<p>Frequently Asked&nbsp;<br/><em><strong>Questions</strong></em></p>",
         "heading_tag": "h1",
+        "introduction": "How much to budget, how long it takes and what to expect when you work with Monarch.",
+        "services_style": false,
         "heading_desktop": 78,
         "heading_mobile": 42,
         "top_desktop": 64,
@@ -14,7 +24,17 @@
         "bottom_desktop": 68,
         "bottom_mobile": 44,
         "background": "#153527",
-        "accent_color": "#c9f3b9"
+        "text_color": "",
+        "accent_color": "#c9f3b9",
+        "intro_color": "",
+        "ring_color": "",
+        "wing_opacity": 10,
+        "wing_width": 86,
+        "wing_top": -26,
+        "wing_right": -46,
+        "wing_mobile_width": 166,
+        "wing_mobile_top": -20,
+        "wing_mobile_right": -100
       }
     },
     "faq_content": {
@@ -214,13 +234,25 @@
       ],
       "settings": {
         "help_heading": "Need an estimate?",
+        "help_tag": "h2",
         "help_copy": "<p>Send a link to your store, a short list of changes and any deadlines. Starting from scratch? Tell us what you plan to sell.</p>",
         "booking_label": "",
+        "booking_url": "",
         "contact_label": "Send a Message",
         "contact_url": "/pages/contact",
+        "question_tag": "h3",
+        "background": "#ffffff",
         "text": "#153527",
         "panel": "#eff5eb",
-        "bottom": 72
+        "rule": "#dce6de",
+        "question_desktop": 28,
+        "question_mobile": 24,
+        "help_desktop": 36,
+        "help_mobile": 32,
+        "top": 72,
+        "bottom": 72,
+        "mobile_padding": 48,
+        "gap": 48
       }
     },
     "faq_cta": {
@@ -228,9 +260,22 @@
       "settings": {
         "centre_content_mobile": true,
         "heading": "Prefer to talk it through?",
+        "heading_tag": "h2",
+        "paragraph": "",
         "booking_label": "Book a Free Consultation",
         "booking_link": "/#book",
         "contact_label": "",
+        "contact_link": "",
+        "booking_background": "",
+        "booking_text": "",
+        "booking_border": "",
+        "booking_hover_background": "",
+        "booking_hover_text": "",
+        "contact_background": "",
+        "contact_text": "",
+        "contact_border": "",
+        "contact_hover_background": "",
+        "contact_hover_text": "",
         "background": "#4d805d",
         "text_color": "#ffffff",
         "heading_desktop": 56,
