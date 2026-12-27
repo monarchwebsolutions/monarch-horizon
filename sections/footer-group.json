@@ -41,7 +41,7 @@
           "name": "t:names.menu",
           "settings": {
             "menu": "new-footer-menu-one",
-            "heading": "Menu One",
+            "heading": "Explore",
             "menu_spacing": 12,
             "show_as_accordion": true,
             "accordion_icon": "caret",
@@ -62,7 +62,7 @@
           "name": "t:names.menu",
           "settings": {
             "menu": "new-footer-menu-two",
-            "heading": "Menu Two",
+            "heading": "Support",
             "menu_spacing": 12,
             "show_as_accordion": true,
             "accordion_icon": "caret",
