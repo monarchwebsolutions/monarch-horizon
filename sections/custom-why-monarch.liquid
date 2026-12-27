@@ -121,7 +121,7 @@
 
     {% if stat_cards.size > 0 %}
       {% if section.settings.stats_quote != blank %}
-        <p class="custom-why-monarch__stats-quote">{{ section.settings.stats_quote }}</p>
+        <div class="custom-why-monarch__stats-quote">{{ section.settings.stats_quote }}</div>
       {% endif %}
       <ul class="custom-why-monarch__stats" role="list">
         {% for block in stat_cards %}
@@ -249,7 +249,7 @@
       "default": "Typical setups shown. Scope and inclusions vary by provider."
     },
     {
-      "type": "inline_richtext",
+      "type": "richtext",
       "id": "stats_quote",
       "label": "Quote above stats"
     },

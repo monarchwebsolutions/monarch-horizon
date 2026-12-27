@@ -222,6 +222,10 @@
   text-wrap: balance;
 }
 
+.custom-why-monarch__stats-quote > p {
+  margin: 0;
+}
+
 .custom-why-monarch__stats-quote em {
   color: var(--why-accent);
   font-style: italic;
