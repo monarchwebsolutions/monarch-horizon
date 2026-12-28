@@ -238,6 +238,61 @@
   font-style: italic;
 }
 
+.custom-why-monarch__closing {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.custom-why-monarch__sources {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 24px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--why-muted);
+}
+
+.custom-why-monarch__sources:empty {
+  display: none;
+}
+
+.custom-why-monarch__sources a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-wrap: balance;
+}
+
+.custom-why-monarch__sources svg {
+  flex: none;
+}
+
+.custom-why-monarch__sources a:hover {
+  color: var(--why-text);
+}
+
+.custom-why-monarch .custom-why-monarch__cta {
+  margin-top: 8px;
+  min-height: 56px;
+  padding: 10px 32px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.custom-why-monarch__cta:not(:hover) {
+  --button-background-color: var(--why-accent);
+  --button-border-color: transparent;
+  --button-color: #fff;
+}
+
 .custom-why-monarch__stats:has(> :nth-child(4):last-child) {
   --stat-rule: color-mix(in srgb, var(--why-card-text) 26%, transparent);
   --stat-inset: clamp(18px, 3cqi, 44px);

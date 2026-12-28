@@ -143,6 +143,32 @@
         {% endif %}
       </div>
     {% endif %}
+
+    {% if section.settings.closing_quote != blank or section.settings.closing_button_label != blank %}
+      <div class="custom-why-monarch__closing">
+        {% if section.settings.closing_quote != blank %}
+          <div class="custom-why-monarch__stats-quote">{{ section.settings.closing_quote }}</div>
+          <div class="custom-why-monarch__sources">
+            {%- for index in (1..2) -%}
+              {%- assign label_key = 'source_' | append: index | append: '_label' -%}
+              {%- assign url_key = 'source_' | append: index | append: '_url' -%}
+              {%- if section.settings[label_key] != blank and section.settings[url_key] != blank -%}
+                <a href="{{ section.settings[url_key] | escape }}" target="_blank" rel="noopener noreferrer">
+                  <span>{{ section.settings[label_key] | escape }}</span>
+                  {{ 'icon-external.svg' | inline_asset_content }}
+                  <span class="visually-hidden">{{ 'accessibility.new_window' | t }}</span>
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {% endif %}
+        {% if section.settings.closing_button_label != blank %}
+          <a class="button custom-why-monarch__cta" href="{{ section.settings.closing_button_link | default: '#book' | escape }}">
+            {{ section.settings.closing_button_label | escape }}
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
   </div>
 </section>
 
@@ -283,6 +309,47 @@
       "step": 1,
       "unit": "px",
       "default": 28
+    },
+    {
+      "type": "header",
+      "content": "Below the comparison"
+    },
+    {
+      "type": "richtext",
+      "id": "closing_quote",
+      "label": "Closing quote",
+      "info": "Uses the same desktop and mobile sizes as the quote above the stats."
+    },
+    {
+      "type": "text",
+      "id": "source_1_label",
+      "label": "First source label"
+    },
+    {
+      "type": "url",
+      "id": "source_1_url",
+      "label": "First source link"
+    },
+    {
+      "type": "text",
+      "id": "source_2_label",
+      "label": "Second source label"
+    },
+    {
+      "type": "url",
+      "id": "source_2_url",
+      "label": "Second source link"
+    },
+    {
+      "type": "text",
+      "id": "closing_button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "closing_button_link",
+      "label": "Button link",
+      "info": "Leave blank to scroll to the homepage booking section."
     },
     {
       "type": "header",
