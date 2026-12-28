@@ -2,32 +2,9 @@
   if (customElements.get('monarch-stat') || !window.IntersectionObserver || !Element.prototype.animate) return;
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const startDelay = 400;
-  const observer = new IntersectionObserver(entries => {
-    for (const { target, intersectionRatio } of entries) {
-      clearTimeout(target.startTimer);
-      if (intersectionRatio < 0.5) continue;
-
-      // Scrolling straight past a row shouldn't use up its one roll.
-      target.startTimer = setTimeout(() => {
-        observer.unobserve(target);
-        target.removeAttribute('data-pending');
-        if (!reducedMotion.matches) target.roll();
-      }, startDelay);
-    }
-  }, { threshold: 0.5 });
 
   customElements.define('monarch-stat', class extends HTMLElement {
-    connectedCallback() {
-      if (this.played || reducedMotion.matches) return;
-      this.setAttribute('data-pending', '');
-      observer.observe(this);
-    }
-
     disconnectedCallback() {
-      observer.unobserve(this);
-      clearTimeout(this.startTimer);
-      this.removeAttribute('data-pending');
       this.animation?.cancel();
     }
 
@@ -38,7 +15,6 @@
       const [, prefix, digits, suffix] = parts;
       const total = Number(digits);
       if (!total || !Number.isSafeInteger(total)) return;
-      this.played = true;
 
       // Keep the original number in flow and out of the temporary, decorative count.
       const reel = document.createElement('span');
@@ -67,6 +43,33 @@
         this.animation = null;
       };
       this.animation.finished.then(restore, restore);
+    }
+  });
+
+  customElements.define('monarch-stat-group', class extends HTMLElement {
+    connectedCallback() {
+      if (this.played || reducedMotion.matches) return;
+      const stats = this.querySelectorAll('monarch-stat');
+      if (!stats.length) return;
+
+      this.setAttribute('data-pending', '');
+      // The first visible number starts one countdown for both rows.
+      this.observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        this.observer.disconnect();
+        this.startTimer = setTimeout(() => {
+          this.played = true;
+          this.removeAttribute('data-pending');
+          if (!reducedMotion.matches) stats.forEach(stat => stat.roll());
+        }, Number(this.dataset.delay ?? 1) * 1000);
+      });
+      stats.forEach(stat => this.observer.observe(stat));
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect();
+      clearTimeout(this.startTimer);
+      this.removeAttribute('data-pending');
     }
   });
 })();

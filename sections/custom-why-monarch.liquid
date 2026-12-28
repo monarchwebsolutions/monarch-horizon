@@ -49,16 +49,18 @@
     {% endif %}
 
     {% if stat_cards.size > 0 %}
-      <ul class="custom-why-monarch__stats" role="list">
-        {% for block in stat_cards %}
-          <li {{ block.shopify_attributes }}>
-            <p class="custom-why-monarch__value">
-              <monarch-stat data-duration="{{ section.settings.stat_duration }}">{{ block.settings.value | escape }}</monarch-stat>
-            </p>
-            <p class="custom-why-monarch__stat-label">{{ block.settings.label | escape }}</p>
-          </li>
-        {% endfor %}
-      </ul>
+      <monarch-stat-group data-delay="{{ section.settings.stat_delay | default: 1 }}">
+        <ul class="custom-why-monarch__stats" role="list">
+          {% for block in stat_cards %}
+            <li {{ block.shopify_attributes }}>
+              <p class="custom-why-monarch__value">
+                <monarch-stat data-duration="{{ section.settings.stat_duration }}">{{ block.settings.value | escape }}</monarch-stat>
+              </p>
+              <p class="custom-why-monarch__stat-label">{{ block.settings.label | escape }}</p>
+            </li>
+          {% endfor %}
+        </ul>
+      </monarch-stat-group>
     {% endif %}
 
     <div class="custom-why-monarch__intro">
@@ -314,6 +316,17 @@
       "step": 1,
       "unit": "px",
       "default": 28
+    },
+    {
+      "type": "range",
+      "id": "stat_delay",
+      "label": "Stat animation delay",
+      "info": "All numbers start together after the first stat comes into view.",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "unit": "s",
+      "default": 1
     },
     {
       "type": "range",

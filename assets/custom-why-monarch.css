@@ -214,7 +214,7 @@
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  monarch-stat[data-pending] {
+  monarch-stat-group[data-pending] monarch-stat {
     opacity: 0;
   }
 }
