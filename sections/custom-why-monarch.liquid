@@ -148,6 +148,13 @@
       <div class="custom-why-monarch__closing">
         {% if section.settings.closing_quote != blank %}
           <div class="custom-why-monarch__stats-quote">{{ section.settings.closing_quote }}</div>
+        {% endif %}
+        {% if section.settings.closing_button_label != blank %}
+          <a class="button custom-why-monarch__cta" href="{{ section.settings.closing_button_link | default: '#book' | escape }}">
+            {{ section.settings.closing_button_label | escape }}
+          </a>
+        {% endif %}
+        {% if section.settings.closing_quote != blank %}
           <div class="custom-why-monarch__sources">
             {%- for index in (1..2) -%}
               {%- assign label_key = 'source_' | append: index | append: '_label' -%}
@@ -161,11 +168,6 @@
               {%- endif -%}
             {%- endfor -%}
           </div>
-        {% endif %}
-        {% if section.settings.closing_button_label != blank %}
-          <a class="button custom-why-monarch__cta" href="{{ section.settings.closing_button_link | default: '#book' | escape }}">
-            {{ section.settings.closing_button_label | escape }}
-          </a>
         {% endif %}
       </div>
     {% endif %}
