@@ -213,6 +213,27 @@
   letter-spacing: -0.02em;
 }
 
+/* Reserve the final number's width while the count rolls into place. */
+.monarch-stat__reel {
+  display: inline-block;
+  vertical-align: bottom;
+  overflow: hidden;
+  overflow: visible clip;
+}
+
+.monarch-stat__track {
+  display: block;
+  position: relative;
+}
+
+.monarch-stat__steps {
+  position: absolute;
+  inset: auto 0 100%;
+  text-align: center;
+  white-space: pre;
+  user-select: none;
+}
+
 .custom-why-monarch .custom-why-monarch__stats .custom-why-monarch__stat-label {
   color: var(--why-card-label);
   font-size: 16px;

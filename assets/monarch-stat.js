@@ -1,0 +1,57 @@
+(() => {
+  if (customElements.get('monarch-stat') || !window.IntersectionObserver || !Element.prototype.animate) return;
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      if (!reducedMotion.matches) target.roll();
+    }
+  });
+
+  customElements.define('monarch-stat', class extends HTMLElement {
+    connectedCallback() {
+      if (!this.played && !reducedMotion.matches) observer.observe(this);
+    }
+
+    disconnectedCallback() {
+      observer.unobserve(this);
+      this.animation?.cancel();
+    }
+
+    roll() {
+      const value = this.textContent;
+      const parts = value.match(/^(\D*)(\d+)(\D*)$/);
+      if (!parts) return;
+      const [, prefix, digits, suffix] = parts;
+      const total = Number(digits);
+      if (!total || !Number.isSafeInteger(total)) return;
+      this.played = true;
+
+      // Keep the original number in flow and out of the temporary, decorative count.
+      const reel = document.createElement('span');
+      const track = document.createElement('span');
+      const steps = document.createElement('span');
+      reel.className = 'monarch-stat__reel';
+      track.className = 'monarch-stat__track';
+      steps.className = 'monarch-stat__steps';
+      steps.setAttribute('aria-hidden', 'true');
+      const count = Math.min(total, 10);
+      steps.textContent = Array.from({ length: count }, (_, i) => Math.round(total * i / count)).join('\n');
+      track.append(steps, digits);
+      reel.append(track);
+      this.replaceChildren(prefix, reel, suffix);
+
+      this.animation = track.animate(
+        [{ transform: `translateY(${count * 100}%)` }, { transform: 'translateY(0)' }],
+        { duration: 760, easing: 'cubic-bezier(0.22, 0.65, 0.25, 1)' }
+      );
+      const restore = () => {
+        reel.replaceWith(digits);
+        this.animation = null;
+      };
+      this.animation.finished.then(restore, restore);
+    }
+  });
+})();

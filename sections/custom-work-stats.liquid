@@ -1,4 +1,5 @@
 {{ 'custom-why-monarch.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'monarch-stat.js' | asset_url }}" defer></script>
 
 <section class="custom-work-stats custom-why-monarch" style="
   --why-background: {{ section.settings.background | default: 'var(--color-background)' }};
@@ -17,7 +18,7 @@
     <ul class="custom-why-monarch__stats" role="list">
       {% for block in section.blocks %}
         <li {{ block.shopify_attributes }}>
-          {% if block.settings.value != blank %}<p class="custom-why-monarch__value">{{ block.settings.value | escape }}</p>{% endif %}
+          {% if block.settings.value != blank %}<p class="custom-why-monarch__value"><monarch-stat>{{ block.settings.value | escape }}</monarch-stat></p>{% endif %}
           {% if block.settings.label != blank %}<p class="custom-why-monarch__stat-label">{{ block.settings.label | escape }}</p>{% endif %}
         </li>
       {% endfor %}
