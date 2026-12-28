@@ -367,7 +367,7 @@
   align-items: baseline;
   gap: 4px 12px;
   margin: 0;
-  font-size: clamp(36px, 4vw, 52px);
+  font-size: 52px;
 }
 
 .custom-work-projects__close {
@@ -452,6 +452,10 @@
 }
 
 @media (max-width: 959px) {
+  .custom-work-projects__dialog-header .custom-work-projects__name {
+    font-size: 36px;
+  }
+
   .custom-work-projects__dialog.dialog-modal {
     width: min(760px, 100vw - 24px);
     --project-padding: 20px;

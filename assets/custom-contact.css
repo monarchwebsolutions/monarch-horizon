@@ -56,7 +56,7 @@
 .custom-contact__subheading {
   margin: 0;
   color: inherit;
-  font: var(--font-heading--weight) clamp(54px, 7vw, 88px) / 1 var(--font-heading--family);
+  font: var(--font-heading--weight) 88px / 1 var(--font-heading--family);
   letter-spacing: -0.02em;
   text-transform: none;
 }
@@ -91,7 +91,7 @@
 }
 
 .custom-contact__subheading {
-  font-size: clamp(32px, 3.4vw, 42px);
+  font-size: 42px;
   line-height: 1.1;
 }
 
@@ -133,6 +133,16 @@
   outline-color: var(--contact-green);
 }
 
+@media (max-width: 1099px) {
+  .custom-contact__heading {
+    font-size: 64px;
+  }
+
+  .custom-contact__subheading {
+    font-size: 32px;
+  }
+}
+
 @media (max-width: 799px) {
   .custom-contact {
     --contact-inset: max(16px, (100% - 540px) / 2);
@@ -150,6 +160,10 @@
 
   .custom-contact__eyebrow {
     margin-bottom: 12px;
+  }
+
+  .custom-contact__heading {
+    font-size: 54px;
   }
 
   .custom-contact__lead {

@@ -94,10 +94,6 @@
   font: inherit;
 }
 
-.custom-policies-content__prose > p:first-child {
-  font-size: calc(var(--policies-body-size) + 2px);
-}
-
 .custom-policies-content__contact {
   gap: 10px;
   padding: 28px 32px;
@@ -105,14 +101,10 @@
   background: var(--policies-panel);
 }
 
-.custom-policies-content__contact .custom-policies-content__heading {
-  font-size: calc(var(--policies-heading-size) - 4px);
-}
-
 .custom-policies-content__contact p {
   margin: 0;
   color: var(--policies-muted);
-  font-size: calc(var(--policies-body-size) - 1px);
+  font-size: var(--policies-body-size);
   line-height: 1.6;
 }
 

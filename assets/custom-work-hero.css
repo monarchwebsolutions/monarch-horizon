@@ -47,7 +47,7 @@
   max-width: 760px;
   margin: 0;
   color: inherit;
-  font: var(--font-heading--weight) clamp(var(--work-hero-mobile), 7vw, var(--work-hero-desktop)) / 0.95 var(--font-heading--family);
+  font: var(--font-heading--weight) var(--work-hero-desktop) / 0.95 var(--font-heading--family);
   letter-spacing: -0.02em;
   text-transform: none;
 }

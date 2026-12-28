@@ -55,7 +55,7 @@
 .custom-why-monarch .custom-why-monarch__heading {
   font-family: var(--font-heading--family);
   font-weight: var(--font-heading--weight);
-  font-size: clamp(var(--why-heading-mobile), 4.6cqi, var(--why-heading-desktop));
+  font-size: var(--why-heading-desktop);
   line-height: 1.02;
   letter-spacing: -0.02em;
   text-transform: none;
@@ -64,7 +64,7 @@
 .custom-why-monarch .custom-why-monarch__intro .custom-why-monarch__lead {
   margin-block-start: 8px;
   max-inline-size: 40em;
-  font-size: clamp(17px, 1.6cqi, 23px);
+  font-size: 23px;
   line-height: 1.5;
 }
 
@@ -208,7 +208,7 @@
   color: var(--why-card-value);
   font-family: var(--font-heading--family);
   font-weight: var(--font-heading--weight);
-  font-size: clamp(56px, 5.6cqi, 84px);
+  font-size: 84px;
   line-height: 1;
   letter-spacing: -0.02em;
 }
@@ -293,6 +293,16 @@
   --button-color: #fff;
 }
 
+@container (max-width: 1100px) {
+  .custom-why-monarch .custom-why-monarch__stats .custom-why-monarch__value {
+    font-size: 56px;
+  }
+
+  .custom-why-monarch .custom-why-monarch__intro .custom-why-monarch__lead {
+    font-size: 17px;
+  }
+}
+
 .custom-why-monarch__stats:has(> :nth-child(4):last-child) {
   --stat-rule: color-mix(in srgb, var(--why-card-text) 26%, transparent);
   --stat-inset: clamp(18px, 3cqi, 44px);
@@ -311,17 +321,33 @@
   }
 
   & .custom-why-monarch__value {
-    font-size: clamp(54px, 6cqi, 78px);
+    font-size: 78px;
   }
 
   & .custom-why-monarch__stat-label {
-    font-size: clamp(14px, 1.7cqi, 17px);
+    font-size: 17px;
     text-wrap: balance;
   }
 
-  @container (max-width: 760px) {
+  @container (max-width: 1000px) {
     & .custom-why-monarch__value {
-      font-size: clamp(32px, 11cqi, 54px);
+      font-size: 54px;
+    }
+
+    & .custom-why-monarch__stat-label {
+      font-size: 14px;
+    }
+  }
+
+  @container (max-width: 479px) {
+    & .custom-why-monarch__value {
+      font-size: 40px;
+    }
+  }
+
+  @container (max-width: 359px) {
+    & .custom-why-monarch__value {
+      font-size: 34px;
     }
   }
 }

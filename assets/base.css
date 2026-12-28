@@ -618,18 +618,8 @@ body,
   color: var(--color, var(--color-foreground));
 }
 
-/* Ensure inputs with type presets maintain minimum 16px on mobile to prevent iOS zoom */
-@media screen and (max-width: 1200px) {
-  input.paragraph.paragraph,
-  input.paragraph.paragraph:not([type]),
-  textarea.paragraph.paragraph,
-  select.paragraph.paragraph {
-    font-size: max(1rem, var(--font-paragraph--size));
-  }
-}
-
 .paragraph > small {
-  font-size: smaller;
+  font-size: var(--font-size--2xs);
 }
 
 /* Typography presets */
@@ -648,14 +638,6 @@ h1,
   color: var(--color);
 }
 
-@media screen and (max-width: 1200px) {
-  input.h1.h1,
-  textarea.h1.h1,
-  select.h1.h1 {
-    font-size: max(1rem, var(--font-h1--size));
-  }
-}
-
 h2,
 .h2.h2,
 .text-block.h2 > *,
@@ -668,14 +650,6 @@ h2,
   letter-spacing: var(--font-h2--letter-spacing);
   text-transform: var(--font-h2--case);
   color: var(--color);
-}
-
-@media screen and (max-width: 1200px) {
-  input.h2.h2,
-  textarea.h2.h2,
-  select.h2.h2 {
-    font-size: max(1rem, var(--font-h2--size));
-  }
 }
 
 h3,
@@ -693,14 +667,6 @@ h3,
   color: var(--color);
 }
 
-@media screen and (max-width: 1200px) {
-  input.h3,
-  textarea.h3,
-  select.h3 {
-    font-size: max(1rem, var(--font-h3--size));
-  }
-}
-
 h4,
 .h4.h4,
 .text-block.h4 > *,
@@ -713,14 +679,6 @@ h4,
   letter-spacing: var(--font-h4--letter-spacing);
   text-transform: var(--font-h4--case);
   color: var(--color);
-}
-
-@media screen and (max-width: 1200px) {
-  input.h4.h4,
-  textarea.h4.h4,
-  select.h4.h4 {
-    font-size: max(1rem, var(--font-h4--size));
-  }
 }
 
 h5,
@@ -737,14 +695,6 @@ h5,
   color: var(--color);
 }
 
-@media screen and (max-width: 1200px) {
-  input.h5.h5,
-  textarea.h5.h5,
-  select.h5.h5 {
-    font-size: max(1rem, var(--font-h5--size));
-  }
-}
-
 h6,
 .h6.h6,
 .text-block.h6 > *,
@@ -757,14 +707,6 @@ h6,
   letter-spacing: var(--font-h6--letter-spacing);
   text-transform: var(--font-h6--case);
   color: var(--color);
-}
-
-@media screen and (max-width: 1200px) {
-  input.h6.h6,
-  textarea.h6.h6,
-  select.h6.h6 {
-    font-size: max(1rem, var(--font-h6--size));
-  }
 }
 
 :first-child:is(.h1, .h2, .h3, .h4, .h5, .h6) {
@@ -1830,29 +1772,10 @@ slideshow-component:focus-within > slideshow-container[animate-arrows] > slidesh
   input,
   textarea,
   select,
-  /* Higher specificity to override type preset classes like .paragraph, .h1, etc. */
-  .paragraph.paragraph input,
-  .paragraph.paragraph textarea,
-  .paragraph.paragraph select,
-  .h1.h1 input,
-  .h1.h1 textarea,
-  .h1.h1 select,
-  .h2.h2 input,
-  .h2.h2 textarea,
-  .h2.h2 select,
-  .h3.h3 input,
-  .h3.h3 textarea,
-  .h3.h3 select,
-  .h4.h4 input,
-  .h4.h4 textarea,
-  .h4.h4 select,
-  .h5.h5 input,
-  .h5.h5 textarea,
-  .h5.h5 select,
-  .h6.h6 input,
-  .h6.h6 textarea,
-  .h6.h6 select {
-    font-size: max(1rem, 100%);
+  input.paragraph.paragraph:not([type]),
+  :is(input, textarea, select):is(.paragraph.paragraph, .h1.h1, .h2.h2, .h3.h3, .h4.h4, .h5.h5, .h6.h6),
+  :is(.paragraph.paragraph, .h1.h1, .h2.h2, .h3.h3, .h4.h4, .h5.h5, .h6.h6) :is(input, textarea, select) {
+    font-size: 16px;
   }
 }
 

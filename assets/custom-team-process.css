@@ -19,7 +19,7 @@
   margin: 0;
   max-width: 6em;
   color: inherit;
-  font: var(--font-heading--weight) clamp(var(--team-process-heading-mobile), 5vw, var(--team-process-heading)) / 1 var(--font-heading--family);
+  font: var(--font-heading--weight) var(--team-process-heading) / 1 var(--font-heading--family);
   text-wrap: balance;
   letter-spacing: -0.02em;
   text-transform: none;

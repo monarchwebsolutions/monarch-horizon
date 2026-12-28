@@ -126,7 +126,7 @@
                 "alignment": "left",
                 "type_preset": "h4",
                 "font": "var(--font-body--family)",
-                "font_size": "1rem",
+                "font_size": "16px",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
@@ -151,7 +151,7 @@
                 "alignment": "left",
                 "type_preset": "rte",
                 "font": "var(--font-body--family)",
-                "font_size": "1rem",
+                "font_size": "16px",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
@@ -231,7 +231,7 @@
           "settings": {
             "show_powered_by": true,
             "text_color": "",
-            "font_size": "0.75rem",
+            "font_size": "12px",
             "case": "none"
           },
           "blocks": {}
@@ -240,7 +240,7 @@
           "type": "footer-policy-list",
           "settings": {
             "text_color": "",
-            "font_size": "0.75rem",
+            "font_size": "12px",
             "case": "none"
           },
           "blocks": {}

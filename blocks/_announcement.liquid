@@ -21,7 +21,6 @@
     "
     style="
       {% render 'typography-style', settings: block_settings, preset: 'custom' %}
-      {% if block_settings.font_size == '15px' %}--font-size: 15px;{% endif %}
       {% if block_settings.text_color != blank %}--color: {{ block_settings.text_color }}; --color-rgb: {{ block_settings.text_color.rgb }};{% else %}--color: var(--announcement-text-color, var(--color-foreground));{% endif %}
       --width: 100%;
       --text-align: center;
@@ -101,15 +100,15 @@
           "label": "t:options.default"
         },
         {
-          "value": "0.625rem",
+          "value": "10px",
           "label": "10px"
         },
         {
-          "value": "0.75rem",
+          "value": "12px",
           "label": "12px"
         },
         {
-          "value": "0.875rem",
+          "value": "14px",
           "label": "14px"
         },
         {
@@ -117,59 +116,59 @@
           "label": "15px"
         },
         {
-          "value": "1rem",
+          "value": "16px",
           "label": "16px"
         },
         {
-          "value": "1.125rem",
+          "value": "18px",
           "label": "18px"
         },
         {
-          "value": "1.25rem",
+          "value": "20px",
           "label": "20px"
         },
         {
-          "value": "1.5rem",
+          "value": "24px",
           "label": "24px"
         },
         {
-          "value": "2rem",
+          "value": "32px",
           "label": "32px"
         },
         {
-          "value": "2.5rem",
+          "value": "40px",
           "label": "40px"
         },
         {
-          "value": "3rem",
+          "value": "48px",
           "label": "48px"
         },
         {
-          "value": "3.5rem",
+          "value": "56px",
           "label": "56px"
         },
         {
-          "value": "4.5rem",
+          "value": "72px",
           "label": "72px"
         },
         {
-          "value": "5.5rem",
+          "value": "88px",
           "label": "88px"
         },
         {
-          "value": "7.5rem",
+          "value": "120px",
           "label": "120px"
         },
         {
-          "value": "9.5rem",
+          "value": "152px",
           "label": "152px"
         },
         {
-          "value": "11.5rem",
+          "value": "184px",
           "label": "184px"
         }
       ],
-      "default": "1rem"
+      "default": "16px"
     },
     {
       "type": "select",
@@ -263,7 +262,7 @@
       "name": "t:names.announcement",
       "settings": {
         "font": "var(--font-subheading--family)",
-        "font_size": "0.75rem"
+        "font_size": "12px"
       }
     }
   ]

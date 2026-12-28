@@ -60,7 +60,7 @@
 
 .custom-team-founder__heading {
   color: inherit;
-  font: var(--font-heading--weight) clamp(var(--team-founder-heading-mobile), 5vw, var(--team-founder-heading)) / 1 var(--font-heading--family);
+  font: var(--font-heading--weight) var(--team-founder-heading) / 1 var(--font-heading--family);
   text-transform: none;
 }
 

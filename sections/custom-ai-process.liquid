@@ -97,14 +97,14 @@
   }
 
   .monarch-ai :is(h2, h3) {
-    font: var(--font-heading--weight) clamp(34px, 3cqi, 42px) / 1.04 var(--font-heading--family);
+    font: var(--font-heading--weight) 42px / 1.04 var(--font-heading--family);
     letter-spacing: -0.02em;
     text-transform: none;
     text-wrap: balance;
   }
 
   .monarch-ai h2 {
-    font-size: clamp(46px, 5cqi, 66px);
+    font-size: 66px;
   }
 
   .monarch-ai h2 em {
@@ -126,7 +126,7 @@
   .monarch-ai .monarch-ai__lead {
     max-inline-size: 44ch;
     margin-block-start: 20px;
-    font-size: clamp(18px, 1.5cqi, 21px);
+    font-size: 21px;
     line-height: 1.5;
     text-wrap: pretty;
   }
@@ -196,6 +196,14 @@
   }
 
   @container (max-width: 860px) {
+    .monarch-ai h2 {
+      font-size: 46px;
+    }
+
+    .monarch-ai h3 {
+      font-size: 34px;
+    }
+
     .monarch-ai__inner {
       grid-template-columns: minmax(0, 1fr);
       padding-block: var(--ai-mobile-padding);
@@ -212,6 +220,7 @@
 
     .monarch-ai .monarch-ai__lead {
       max-inline-size: 60ch;
+      font-size: 18px;
       margin-block-start: 16px;
     }
 

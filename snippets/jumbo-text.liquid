@@ -1,5 +1,5 @@
 {%- doc -%}
-  Renders text that stretches to fit the full width of its container.
+  Renders jumbo text with explicit line breaks or a text logo at its configured size.
 
   @param {string} [text] - The text to be rendered.
   @param {object} [block_settings] - The block settings object, defaults to block.settings
@@ -40,6 +40,10 @@
 
 {% capture attributes %}
   style="
+    {% if text == blank %}
+      --jumbo-font-size: {{ block_settings.font_size | default: 96 }}px;
+      --jumbo-font-size-mobile: {{ block_settings.font_size_mobile | default: 48 }}px;
+    {% endif %}
     --font-family: var(--font-{{ block_settings.font | default: 'accent'}}--family);
     --font-weight: var(--font-{{ block_settings.font | default: 'accent'}}--weight);
     {% if block_settings.text_color != blank %}
@@ -108,26 +112,26 @@
   jumbo-text {
     display: block;
     font-family: var(--font-family, inherit);
+    font-size: var(--jumbo-font-size, inherit);
     font-style: var(--font-style, normal);
     color: var(--color, inherit);
     font-weight: var(--font-weight, inherit);
     letter-spacing: var(--letter-spacing, -0.02em);
     line-height: var(--line-height, 1);
-    opacity: 0;
-    visibility: hidden;
     text-align: var(--text-align);
     text-box: var(--text-trim, trim-end cap text);
     text-transform: var(--text-transform, none);
-    transition: opacity 0.3s ease;
     width: 100%;
+    min-width: 0;
     margin-inline-start: var(--margin-inline-start-nudge, 0);
     margin-inline-end: var(--margin-inline-end-nudge, 0);
     overflow: visible;
   }
 
-  jumbo-text.ready {
-    opacity: 1;
-    visibility: visible;
+  @media screen and (max-width: 749px) {
+    jumbo-text {
+      font-size: var(--jumbo-font-size-mobile, inherit);
+    }
   }
 
   jumbo-text[data-cap-text='true'] {
@@ -136,11 +140,17 @@
   }
 
   .jumbo-text-line {
-    display: inline-flex;
-    white-space: pre;
+    display: inline-block;
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    jumbo-text.ready:not(.jumbo-text-visible) {
+      visibility: hidden;
+    }
+
     /* Blur effect */
     .ready[data-text-effect='blur'] {
       filter: blur(20px);

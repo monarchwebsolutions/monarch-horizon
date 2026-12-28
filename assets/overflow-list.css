@@ -44,7 +44,7 @@ slot[name='more'] .button {
   padding: 0;
   margin: 0;
   font-family: var(--font-paragraph-family);
-  font-size: var(--font-paragraph-size);
+  font-size: var(--font-paragraph--size);
   text-transform: var(--text-transform);
   color: currentcolor;
   text-align: start;

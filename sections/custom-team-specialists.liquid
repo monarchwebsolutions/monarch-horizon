@@ -13,6 +13,8 @@
     --team-specialists-portrait: {{ section.settings.portrait_background | default: '#C9F3B9' }};
     --team-specialists-accent: {{ section.settings.accent_color | default: '#315F42' }};
     --team-specialists-feature: {{ section.settings.feature_background | default: '#EFF7EB' }};
+    --team-specialists-featured-name: {{ section.settings.featured_name_desktop }}px;
+    --team-specialists-featured-name-mobile: {{ section.settings.featured_name_mobile }}px;
     --team-specialists-card-heading: {{ section.settings.card_heading_desktop }}px;
     --team-specialists-card-heading-mobile: {{ section.settings.card_heading_mobile }}px;
 ">
@@ -161,6 +163,26 @@
           "label": "H6"
         }
       ]
+    },
+    {
+      "type": "range",
+      "id": "featured_name_desktop",
+      "label": "Desktop featured name size",
+      "min": 18,
+      "max": 78,
+      "step": 1,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "featured_name_mobile",
+      "label": "Mobile featured name size",
+      "min": 18,
+      "max": 78,
+      "step": 1,
+      "unit": "px",
+      "default": 44
     },
     {
       "type": "range",

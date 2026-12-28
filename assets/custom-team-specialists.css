@@ -25,7 +25,7 @@
 .custom-team-specialists__heading {
   margin: 0;
   color: inherit;
-  font: var(--font-heading--weight) clamp(var(--team-specialists-heading-mobile), 5vw, var(--team-specialists-heading)) / 1 var(--font-heading--family);
+  font: var(--font-heading--weight) var(--team-specialists-heading) / 1 var(--font-heading--family);
   text-transform: none;
 }
 
@@ -120,7 +120,11 @@
 .custom-team-specialists__portrait span {
   display: grid;
   place-items: center;
-  font: italic var(--font-heading--weight) calc(var(--portrait-size) * 0.47) / 1 var(--font-heading--family);
+  font: italic var(--font-heading--weight) 32px / 1 var(--font-heading--family);
+}
+
+.custom-team-specialists__card--featured .custom-team-specialists__portrait span {
+  font-size: 50px;
 }
 
 .custom-team-specialists .custom-team-specialists__name {
@@ -132,13 +136,13 @@
 }
 
 .custom-team-specialists__card--featured .custom-team-specialists__name {
-  font-size: calc(var(--team-specialists-card-heading) * 1.3);
+  font-size: var(--team-specialists-featured-name);
 }
 
 .custom-team-specialists .custom-team-specialists__role {
   margin: 8px 0 0;
   color: var(--team-specialists-accent);
-  font: 600 clamp(14px, 1.35vw, 15px) / 1.35 var(--font-body--family);
+  font: 600 15px / 1.35 var(--font-body--family);
   text-wrap: balance;
 }
 
@@ -147,7 +151,7 @@
   padding-block-start: 18px;
   border-block-start: 1px solid color-mix(in srgb, var(--team-specialists-accent) 22%, transparent);
   color: color-mix(in srgb, var(--team-specialists-text) 86%, transparent);
-  font-size: clamp(15px, 1.4vw, 16px);
+  font-size: 16px;
   line-height: 1.55;
   text-wrap: pretty;
 }
@@ -155,6 +159,23 @@
 @media (max-width: 839px) {
   .custom-team-specialists__card {
     --team-specialists-card-heading: var(--team-specialists-card-heading-mobile);
+    --team-specialists-featured-name: var(--team-specialists-featured-name-mobile);
+  }
+
+  .custom-team-specialists__portrait span {
+    font-size: 24px;
+  }
+
+  .custom-team-specialists__card--featured .custom-team-specialists__portrait span {
+    font-size: 34px;
+  }
+
+  .custom-team-specialists .custom-team-specialists__role {
+    font-size: 14px;
+  }
+
+  .custom-team-specialists .custom-team-specialists__bio {
+    font-size: 15px;
   }
 }
 

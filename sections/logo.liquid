@@ -56,7 +56,7 @@
       {% if section_settings.custom_mobile_size %}
         {% if section_settings.unit_mobile == 'percent' %}
           --logo-width-mobile: {{ section_settings.percent_width_mobile }}%;
-          --logo-height-mobile: auto;
+          --logo-height-mobile: {% if image %}auto{% else %}32px{% endif %};
         {% else %}
           {% if image %}
             --logo-width-mobile: {{ image.width | times: 1.00 | divided_by: image.height | times: section_settings.pixel_height_mobile }}px;
@@ -85,17 +85,24 @@
     width: calc(var(--logo-width) + var(--padding-inline-start) + var(--padding-inline-end));
     max-width: 100%;
     max-height: calc(var(--logo-height, 100%) + var(--padding-block-start) + var(--padding-block-end));
-    font-size: var(--logo-height);
     display: flex;
 
     @media screen and (max-width: 749px) {
       max-height: calc(
         var(--logo-height-mobile, var(--logo-height, 100%)) + var(--padding-block-start) + var(--padding-block-end)
       );
-      font-size: var(--logo-height-mobile, var(--logo-height));
       width: calc(
         var(--logo-width-mobile, var(--logo-width)) + var(--padding-inline-start) + var(--padding-inline-end)
       );
+    }
+
+    &:has(> jumbo-text) {
+      max-height: none;
+      font-size: var(--logo-height, 48px);
+
+      @media screen and (max-width: 749px) {
+        font-size: var(--logo-height-mobile, var(--logo-height, 32px));
+      }
     }
   }
 

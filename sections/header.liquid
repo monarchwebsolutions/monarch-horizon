@@ -384,7 +384,7 @@
       --cart-bubble-text: {{ cart_bubble_text }};
     {% endif %}
     {% if section.settings.actions_display_style == 'text' %}
-      --header-actions-font-size: {{ section.settings.actions_font_size | default: '1rem' }};
+      --header-actions-font-size: {{ section.settings.actions_font_size | default: '16px' }};
       --header-actions-font-family: var(--font-{{ section.settings.actions_font | default: 'heading' }}--family);
       --header-actions-font-weight: var(--font-{{ section.settings.actions_font | default: 'heading' }}--weight);
       --header-actions-text-case: {{ section.settings.actions_text_case | default: 'none' }};
@@ -1533,27 +1533,27 @@
       "label": "t:settings.size",
       "options": [
         {
-          "value": "0.625rem",
+          "value": "10px",
           "label": "10px"
         },
         {
-          "value": "0.75rem",
+          "value": "12px",
           "label": "12px"
         },
         {
-          "value": "0.875rem",
+          "value": "14px",
           "label": "14px"
         },
         {
-          "value": "1rem",
+          "value": "16px",
           "label": "16px"
         },
         {
-          "value": "1.125rem",
+          "value": "18px",
           "label": "18px"
         }
       ],
-      "default": "1rem"
+      "default": "16px"
     },
     {
       "type": "select",
@@ -1722,23 +1722,23 @@
       "label": "t:settings.size",
       "options": [
         {
-          "value": "0.75rem",
+          "value": "12px",
           "label": "12px"
         },
         {
-          "value": "0.875rem",
+          "value": "14px",
           "label": "14px"
         },
         {
-          "value": "1rem",
+          "value": "16px",
           "label": "16px"
         },
         {
-          "value": "1.125rem",
+          "value": "18px",
           "label": "18px"
         }
       ],
-      "default": "0.875rem",
+      "default": "14px",
       "visible_if": "{{ section.settings.actions_display_style == 'text' }}"
     },
     {
