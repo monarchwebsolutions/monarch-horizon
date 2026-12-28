@@ -18,7 +18,11 @@
     <ul class="custom-why-monarch__stats" role="list">
       {% for block in section.blocks %}
         <li {{ block.shopify_attributes }}>
-          {% if block.settings.value != blank %}<p class="custom-why-monarch__value"><monarch-stat>{{ block.settings.value | escape }}</monarch-stat></p>{% endif %}
+          {% if block.settings.value != blank %}
+            <p class="custom-why-monarch__value">
+              <monarch-stat data-duration="{{ section.settings.stat_duration }}">{{ block.settings.value | escape }}</monarch-stat>
+            </p>
+          {% endif %}
           {% if block.settings.label != blank %}<p class="custom-why-monarch__stat-label">{{ block.settings.label | escape }}</p>{% endif %}
         </li>
       {% endfor %}
@@ -30,6 +34,17 @@
 {
   "name": "Custom Work stats",
   "settings": [
+    {
+      "type": "range",
+      "id": "stat_duration",
+      "label": "Stat animation duration",
+      "info": "Increase the duration for a slower roll.",
+      "min": 0.5,
+      "max": 3,
+      "step": 0.1,
+      "unit": "s",
+      "default": 1.5
+    },
     {
       "type": "select",
       "id": "alignment",

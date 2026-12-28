@@ -52,7 +52,9 @@
       <ul class="custom-why-monarch__stats" role="list">
         {% for block in stat_cards %}
           <li {{ block.shopify_attributes }}>
-            <p class="custom-why-monarch__value"><monarch-stat>{{ block.settings.value | escape }}</monarch-stat></p>
+            <p class="custom-why-monarch__value">
+              <monarch-stat data-duration="{{ section.settings.stat_duration }}">{{ block.settings.value | escape }}</monarch-stat>
+            </p>
             <p class="custom-why-monarch__stat-label">{{ block.settings.label | escape }}</p>
           </li>
         {% endfor %}
@@ -312,6 +314,17 @@
       "step": 1,
       "unit": "px",
       "default": 28
+    },
+    {
+      "type": "range",
+      "id": "stat_duration",
+      "label": "Stat animation duration",
+      "info": "Increase the duration for a slower roll.",
+      "min": 0.5,
+      "max": 3,
+      "step": 0.1,
+      "unit": "s",
+      "default": 1.5
     },
     {
       "type": "header",

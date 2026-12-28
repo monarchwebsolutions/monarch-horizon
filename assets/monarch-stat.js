@@ -43,9 +43,10 @@
       reel.append(track);
       this.replaceChildren(prefix, reel, suffix);
 
+      const duration = Number(this.dataset.duration) * 1000 || 1500;
       this.animation = track.animate(
         [{ transform: `translateY(${count * 100}%)` }, { transform: 'translateY(0)' }],
-        { duration: 760, easing: 'cubic-bezier(0.22, 0.65, 0.25, 1)' }
+        { duration, easing: 'cubic-bezier(0.33, 1, 0.68, 1)' }
       );
       const restore = () => {
         reel.replaceWith(digits);
