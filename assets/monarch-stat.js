@@ -37,8 +37,10 @@
       track.className = 'monarch-stat__track';
       steps.className = 'monarch-stat__steps';
       steps.setAttribute('aria-hidden', 'true');
+      // Roll through the last ten integers so larger stats move at the same pace.
       const count = Math.min(total, 10);
-      steps.textContent = Array.from({ length: count }, (_, i) => Math.round(total * i / count)).join('\n');
+      const start = total - count;
+      steps.textContent = Array.from({ length: count }, (_, i) => start + i).join('\n');
       track.append(steps, digits);
       reel.append(track);
       this.replaceChildren(prefix, reel, suffix);
