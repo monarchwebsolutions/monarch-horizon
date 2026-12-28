@@ -1,0 +1,60 @@
+{% doc %}
+  Renders the project and business tags on portfolio cards and in project dialogs.
+
+  @param {object} project - Project block settings with one tag per line.
+{% enddoc %}
+
+{% if project.project_types != blank or project.business_types != blank %}
+  {% assign filter_types = 'project,business' | split: ',' %}
+  <div class="custom-work-projects__tag-groups">
+    {% for filter_type in filter_types %}
+      {% liquid
+        assign tag_field = filter_type | append: '_types'
+        assign tag_text = project[tag_field] | strip
+        if tag_text == blank
+          continue
+        endif
+        assign tags = tag_text | newline_to_br | split: '<br />'
+        assign label_key = 'work_projects.' | append: filter_type | append: '_type'
+      %}
+      <ul class="custom-work-projects__tags" data-tag-type="{{ filter_type }}" role="list" aria-label="{{ label_key | t | escape }}">
+        {% for entry in tags %}
+          {% assign tag_label = entry | strip %}
+          {% if tag_label != blank %}<li>{{ tag_label | escape }}</li>{% endif %}
+        {% endfor %}
+      </ul>
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .custom-work-projects__tag-groups {
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  /* Wrap both types of pills together while keeping their labeled lists. */
+  .custom-work-projects__tags {
+    display: contents;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .custom-work-projects__tags li {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--work-projects-grid-tags-background);
+    color: var(--work-projects-grid-tags-text);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .custom-work-projects__tags[data-tag-type='business'] {
+    --work-projects-grid-tags-background: var(--work-projects-business-color);
+    --work-projects-grid-tags-text: #fff;
+  }
+{% endstylesheet %}

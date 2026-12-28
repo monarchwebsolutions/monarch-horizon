@@ -51,10 +51,8 @@
   background: var(--work-projects-grid-tags-background);
 }
 
-.custom-work-projects__row[data-filter-type='business'],
-.custom-work-projects__tags[data-tag-type='business'] {
+.custom-work-projects__row[data-filter-type='business'] {
   --work-projects-grid-tags-background: var(--work-projects-business-color);
-  --work-projects-grid-tags-text: #fff;
 }
 
 .custom-work-projects__rail {
@@ -291,31 +289,6 @@
   color: color-mix(in srgb, currentColor 84%, transparent);
   font-size: 14px;
   line-height: 1.6;
-}
-
-.custom-work-projects__tag-groups {
-  display: flex;
-  flex-wrap: wrap;
-  min-width: 0;
-  gap: 8px;
-}
-
-/* Wrap both types of pills together while keeping their labeled lists. */
-.custom-work-projects__tags {
-  display: contents;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.custom-work-projects__tags li {
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--work-projects-grid-tags-background);
-  color: var(--work-projects-grid-tags-text);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.35;
 }
 
 .custom-work-projects__link {

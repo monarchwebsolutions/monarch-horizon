@@ -104,27 +104,7 @@
             {% endif %}
           </div>
           {% capture project_tags %}
-            {% if block.settings.project_types != blank or block.settings.business_types != blank %}
-              <div class="custom-work-projects__tag-groups">
-                {% for filter_type in filter_types %}
-                  {% liquid
-                    assign tag_field = filter_type | append: '_types'
-                    assign tag_text = block.settings[tag_field] | strip
-                    if tag_text == blank
-                      continue
-                    endif
-                    assign tags = tag_text | newline_to_br | split: '<br />'
-                    assign label_key = 'work_projects.' | append: filter_type | append: '_type'
-                  %}
-                  <ul class="custom-work-projects__tags" data-tag-type="{{ filter_type }}" role="list" aria-label="{{ label_key | t | escape }}">
-                    {% for entry in tags %}
-                      {% assign tag_label = entry | strip %}
-                      {% if tag_label != blank %}<li>{{ tag_label | escape }}</li>{% endif %}
-                    {% endfor %}
-                  </ul>
-                {% endfor %}
-              </div>
-            {% endif %}
+            {% render 'custom-project-tags', project: block.settings %}
           {% endcapture %}
           {{ project_tags }}
           <dialog-component class="custom-work-projects__popup">

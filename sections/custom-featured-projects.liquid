@@ -28,6 +28,9 @@
     --custom-project-muted: {{ muted }};
     --custom-project-pale: {{ pale }};
     --custom-project-paper: {{ paper }};
+    --work-projects-grid-tags-background: {{ settings.color_palette.color4 | default: '#C9F3B9' }};
+    --work-projects-grid-tags-text: {{ forest }};
+    --work-projects-business-color: {{ muted }};
     --custom-project-heading-desktop: {{ section.settings.heading_desktop }}px;
     --custom-project-heading-mobile: {{ section.settings.heading_mobile }}px;
     --custom-project-heading-gap-desktop: {{ section.settings.heading_gap_desktop }}px;
@@ -86,6 +89,7 @@
             {%- if block.settings.description != blank -%}
               <div class="custom-featured-projects__description">{{ block.settings.description }}</div>
             {%- endif -%}
+            {% render 'custom-project-tags', project: block.settings %}
             {%- if block.settings.second_image != blank -%}
               {{
                 block.settings.second_image
@@ -304,6 +308,18 @@
           "type": "richtext",
           "id": "description",
           "label": "Description"
+        },
+        {
+          "type": "textarea",
+          "id": "project_types",
+          "label": "Project Type",
+          "info": "One tag per line, such as CRO or Theme Customization."
+        },
+        {
+          "type": "textarea",
+          "id": "business_types",
+          "label": "Business Type",
+          "info": "One tag per line, such as CPG Brand or Food & Beverage."
         },
         {
           "type": "url",
