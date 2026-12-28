@@ -27,6 +27,16 @@
     {%- endfor %}
   "
 >
+  {% if section.settings.show_butterfly_wings %}
+    <div
+      class="custom-final-cta__wings"
+      aria-hidden="true"
+      style="
+        --final-cta-wing-image: url('{{ 'custom-hero-butterfly.png' | asset_url }}');
+        --final-cta-wing-color: {{ section.settings.wing_color | default: settings.color_palette.color7 | default: '#EEEFEA' }};
+      "
+    ></div>
+  {% endif %}
   <div class="custom-final-cta__inner">
     <div class="custom-final-cta__copy">
       <{{ section.settings.heading_tag }} class="custom-final-cta__heading" id="{{ title_id }}">{{ section.settings.heading | escape }}</{{ section.settings.heading_tag }}>
@@ -74,6 +84,8 @@
     {"type":"color","id":"contact_hover_background","label":"Contact button hover background"},
     {"type":"color","id":"contact_hover_text","label":"Contact button hover text"},
     { "type": "color", "id": "outer_background", "label": "Outer container background", "info": "Sets the color around the CTA. Clear to restore the default background." },
+    { "type": "checkbox", "id": "show_butterfly_wings", "label": "Show butterfly wings", "default": true },
+    { "type": "color", "id": "wing_color", "label": "Butterfly wing color", "default": "#EEEFEA", "visible_if": "{{ section.settings.show_butterfly_wings }}" },
     { "type": "color", "id": "background", "label": "CTA background", "default": "#4D805D" },
     { "type": "color", "id": "text_color", "label": "Section text", "default": "#FFFFFF" },
     { "type": "range", "id": "heading_desktop", "label": "Desktop heading size", "min": 32, "max": 96, "step": 1, "unit": "px", "default": 66 },

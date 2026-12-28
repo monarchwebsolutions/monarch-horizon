@@ -1,8 +1,40 @@
 .custom-final-cta {
+  position: relative;
+  isolation: isolate;
   container-type: inline-size;
   background: var(--final-cta-outer-background, var(--final-cta-background));
   color: var(--final-cta-text);
   font-family: var(--font-body--family);
+}
+
+.custom-final-cta__wings {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.1;
+}
+
+.custom-final-cta__wings::before,
+.custom-final-cta__wings::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: clamp(330px, 36%, 860px);
+  aspect-ratio: 622 / 789;
+  background-color: var(--final-cta-wing-color);
+  -webkit-mask: var(--final-cta-wing-image) center / contain no-repeat;
+  mask: var(--final-cta-wing-image) center / contain no-repeat;
+}
+
+.custom-final-cta__wings::before {
+  left: 0;
+  transform: translate(-36%, -43%) scaleX(-1);
+}
+
+.custom-final-cta__wings::after {
+  right: 0;
+  transform: translate(36%, -43%);
 }
 
 .custom-final-cta .custom-final-cta__inner {
@@ -29,6 +61,7 @@
 }
 
 .custom-final-cta .custom-final-cta__copy {
+  position: relative;
   min-inline-size: 0;
   max-inline-size: 100%;
 }
@@ -55,6 +88,7 @@
 }
 
 .custom-final-cta .custom-final-cta__actions {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   max-inline-size: 100%;
@@ -98,6 +132,11 @@
   background: var(--final-cta-outer-background, var(--color-background));
 }
 
+:is([data-template="index"], [data-template="page.our-work"], [data-template="page.team"]) .custom-final-cta__wings {
+  z-index: -1;
+  opacity: 1;
+}
+
 :is([data-template="index"], [data-template="page.our-work"], [data-template="page.team"]) .custom-final-cta__inner {
   box-sizing: border-box;
   inline-size: 640px;
@@ -121,6 +160,11 @@
 }
 
 @container (max-width: 760px) {
+  .custom-final-cta__wings::before,
+  .custom-final-cta__wings::after {
+    width: min(74%, 330px);
+  }
+
   :is([data-template="index"], [data-template="page.our-work"], [data-template="page.team"]) .custom-final-cta .custom-final-cta__inner {
     padding-block: min(var(--final-cta-mobile-padding), 40px);
     gap: min(24px, var(--final-cta-spacing));
