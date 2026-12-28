@@ -2,21 +2,32 @@
   if (customElements.get('monarch-stat') || !window.IntersectionObserver || !Element.prototype.animate) return;
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const startDelay = 400;
   const observer = new IntersectionObserver(entries => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      observer.unobserve(target);
-      if (!reducedMotion.matches) target.roll();
+    for (const { target, intersectionRatio } of entries) {
+      clearTimeout(target.startTimer);
+      if (intersectionRatio < 0.5) continue;
+
+      // Scrolling straight past a row shouldn't use up its one roll.
+      target.startTimer = setTimeout(() => {
+        observer.unobserve(target);
+        target.removeAttribute('data-pending');
+        if (!reducedMotion.matches) target.roll();
+      }, startDelay);
     }
-  });
+  }, { threshold: 0.5 });
 
   customElements.define('monarch-stat', class extends HTMLElement {
     connectedCallback() {
-      if (!this.played && !reducedMotion.matches) observer.observe(this);
+      if (this.played || reducedMotion.matches) return;
+      this.setAttribute('data-pending', '');
+      observer.observe(this);
     }
 
     disconnectedCallback() {
       observer.unobserve(this);
+      clearTimeout(this.startTimer);
+      this.removeAttribute('data-pending');
       this.animation?.cancel();
     }
 
@@ -46,6 +57,7 @@
       this.replaceChildren(prefix, reel, suffix);
 
       const duration = Number(this.dataset.duration) * 1000 || 1500;
+      this.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' });
       this.animation = track.animate(
         [{ transform: `translateY(${count * 100}%)` }, { transform: 'translateY(0)' }],
         { duration, easing: 'cubic-bezier(0.33, 1, 0.68, 1)' }
