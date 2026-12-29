@@ -576,7 +576,7 @@
       "name": "Custom Why Monarch",
       "settings": {
         "eyebrow": "Why Monarch",
-        "heading": "The Best of Both Worlds",
+        "heading": "The <em>Best of Both</em> Worlds",
         "heading_tag": "h2",
         "introduction": "Monarch is a small, founder-led team of Shopify specialists offering the flexibility and personal attention of a dedicated freelancer with the expertise and resources of an established agency.",
         "table_caption": "Monarch compared with a solo freelancer and a traditional agency",
@@ -595,7 +595,7 @@
         "stat_delay": 0.2,
         "stat_duration": 1.3,
         "stat_bottom_duration": 1.5,
-        "closing_quote": "<p>Over 50% of Shopify stores fail&nbsp;</p><p>within the first 2 years.</p><p><em>Don't</em> be one of them.</p>",
+        "closing_quote": "<p>Over 50% of Shopify stores fail within the first 2 years.</p><p><em>Don't</em> be one of them.</p>",
         "source_1_label": "Cohort Retention Analytics",
         "source_1_url": "https://storeleads.app/blog/2026/05/13/cohort-retention-analytics",
         "source_2_label": "",

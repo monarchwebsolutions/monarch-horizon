@@ -271,6 +271,10 @@
   ></script>
 {% endif %}
 
+{% if request.page_type == 'index' %}
+  <script src="{{ 'monarch-home-motion.js' | asset_url }}" defer></script>
+{% endif %}
+
 {% if template == 'product' or template.name == 'product' or request.page_type == 'product' %}
   <script
     src="{{ 'sticky-add-to-cart.js' | asset_url }}"

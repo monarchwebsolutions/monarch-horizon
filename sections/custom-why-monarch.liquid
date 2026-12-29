@@ -71,7 +71,7 @@
 
     <div class="custom-why-monarch__intro">
       <{{ section.settings.heading_tag }} id="{{ title_id }}" class="custom-why-monarch__heading">
-        {{ section.settings.heading | escape }}
+        {{ section.settings.heading }}
       </{{ section.settings.heading_tag }}>
       {% if section.settings.introduction != blank %}
         <p class="custom-why-monarch__lead">{{ section.settings.introduction | escape | newline_to_br }}</p>
@@ -196,10 +196,10 @@
       "default": "Why Monarch"
     },
     {
-      "type": "text",
+      "type": "inline_richtext",
       "id": "heading",
       "label": "Heading",
-      "default": "The best of both worlds"
+      "default": "The <em>best of both</em> worlds"
     },
     {
       "type": "select",
@@ -363,7 +363,7 @@
       "type": "richtext",
       "id": "closing_quote",
       "label": "Closing quote",
-      "info": "Uses the same desktop and mobile sizes as the quote above the stats."
+      "info": "The last paragraph uses the full quote size. Earlier paragraphs appear smaller."
     },
     {
       "type": "text",

@@ -19,7 +19,6 @@
       let previousTime;
       let position = 0;
       let visible = false;
-      let hovered = viewport.matches(':hover') && matchMedia('(hover: hover)').matches;
       let interacting = false;
       let resumeTimer;
 
@@ -30,7 +29,7 @@
       };
 
       const update = () => {
-        if (!cycle || !visible || hovered || interacting || viewport.contains(document.activeElement)) {
+        if (!cycle || !visible || interacting || viewport.contains(document.activeElement)) {
           stop();
         } else if (!frame) {
           position = direction * viewport.scrollLeft;
@@ -80,15 +79,6 @@
         }, 700);
       };
 
-      viewport.addEventListener('pointerenter', event => {
-        if (event.pointerType === 'touch') return;
-        hovered = true;
-        update();
-      }, { signal });
-      viewport.addEventListener('pointerleave', () => {
-        hovered = false;
-        update();
-      }, { signal });
       viewport.addEventListener('focusin', update, { signal });
       viewport.addEventListener('focusout', () => queueMicrotask(() => {
         if (!signal.aborted) update();

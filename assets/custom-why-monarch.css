@@ -260,6 +260,7 @@
   margin: 0;
 }
 
+.custom-why-monarch__heading em,
 .custom-why-monarch__stats-quote em {
   color: var(--why-accent);
   font-style: italic;
@@ -270,6 +271,19 @@
   justify-items: center;
   text-align: center;
   gap: 16px;
+}
+
+.custom-why-monarch__closing .custom-why-monarch__stats-quote > p:not(:last-child) {
+  max-inline-size: 12em;
+  margin-inline: auto;
+  font-size: max(0.62em, min(24px, 1em));
+  line-height: 1.18;
+  color: color-mix(in srgb, var(--why-text) 82%, transparent);
+  text-wrap: balance;
+}
+
+.custom-why-monarch__closing .custom-why-monarch__stats-quote > p + p:last-child {
+  margin-block-start: clamp(14px, 0.35em, 24px);
 }
 
 .custom-why-monarch__sources {

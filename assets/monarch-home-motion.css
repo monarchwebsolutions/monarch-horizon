@@ -1,0 +1,70 @@
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: exit) {
+    .hero__butterfly-watermark {
+      view-timeline-name: --monarch-hero;
+    }
+
+    .hero__butterfly-watermark img {
+      transform-origin: 90% 70%;
+      animation: monarch-drift linear both;
+      animation-timeline: --monarch-hero;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+
+  .monarch-enter:not(.custom-final-cta__wings) {
+    animation: monarch-rise 680ms cubic-bezier(0.22, 1, 0.36, 1) var(--monarch-delay, 0ms) backwards;
+  }
+
+  .monarch-enter:focus-within {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+
+  @media (min-width: 761px) {
+    .custom-featured-projects__card:nth-child(3n + 2) {
+      --monarch-delay: 75ms;
+    }
+
+    .custom-featured-projects__card:nth-child(3n) {
+      --monarch-delay: 150ms;
+    }
+  }
+
+  .custom-final-cta__wings.monarch-enter::before,
+  .custom-final-cta__wings.monarch-enter::after {
+    animation: monarch-unfold 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .custom-final-cta__wings::before {
+    --wing-offset: -12%;
+    --wing-angle: -6deg;
+  }
+
+  .custom-final-cta__wings::after {
+    --wing-offset: 12%;
+    --wing-angle: 6deg;
+  }
+}
+
+@keyframes monarch-drift {
+  to {
+    translate: 0 min(5vw, 64px);
+    rotate: 4deg;
+  }
+}
+
+@keyframes monarch-rise {
+  from {
+    opacity: 0.15;
+    translate: 0 18px;
+  }
+}
+
+@keyframes monarch-unfold {
+  from {
+    opacity: 0.15;
+    translate: var(--wing-offset) 4%;
+    rotate: var(--wing-angle);
+  }
+}
