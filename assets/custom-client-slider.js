@@ -10,17 +10,14 @@
       if (this.cleanup || !viewport || !list || list.children.length < 2 || !(speed > 0)) return;
 
       const motion = matchMedia('(prefers-reduced-motion: reduce)');
-      const listeners = new AbortController();
-      const { signal } = listeners;
       const direction = getComputedStyle(viewport).direction === 'rtl' ? -1 : 1;
       let clone;
       let cycle = 0;
       let frame = 0;
       let previousTime;
       let position = 0;
+      let lastScrollLeft;
       let visible = false;
-      let interacting = false;
-      let resumeTimer;
 
       const stop = () => {
         cancelAnimationFrame(frame);
@@ -29,18 +26,20 @@
       };
 
       const update = () => {
-        if (!cycle || !visible || interacting || viewport.contains(document.activeElement)) {
+        if (!cycle || !visible) {
           stop();
         } else if (!frame) {
-          position = direction * viewport.scrollLeft;
           frame = requestAnimationFrame(advance);
         }
       };
 
       function advance(time) {
         if (previousTime !== undefined) {
+          const scrollLeft = viewport.scrollLeft;
+          if (scrollLeft !== lastScrollLeft) position = direction * scrollLeft;
           position = (Math.max(0, position) + speed * Math.min(time - previousTime, 50) / 1000) % cycle;
           viewport.scrollLeft = direction * position;
+          lastScrollLeft = viewport.scrollLeft;
         }
         previousTime = time;
         frame = requestAnimationFrame(advance);
@@ -69,27 +68,7 @@
         update();
       };
 
-      const pauseForInteraction = () => {
-        interacting = true;
-        update();
-        clearTimeout(resumeTimer);
-        resumeTimer = setTimeout(() => {
-          interacting = false;
-          update();
-        }, 700);
-      };
-
-      viewport.addEventListener('focusin', update, { signal });
-      viewport.addEventListener('focusout', () => queueMicrotask(() => {
-        if (!signal.aborted) update();
-      }), { signal });
-      for (const event of ['touchstart', 'touchmove', 'wheel']) {
-        viewport.addEventListener(event, pauseForInteraction, { passive: true, signal });
-      }
-      viewport.addEventListener('scroll', () => {
-        if (interacting) pauseForInteraction();
-      }, { passive: true, signal });
-      motion.addEventListener('change', configure, { signal });
+      motion.addEventListener('change', configure);
 
       const visibility = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
@@ -101,10 +80,9 @@
       resize.observe(list);
 
       this.cleanup = () => {
-        listeners.abort();
+        motion.removeEventListener('change', configure);
         visibility.disconnect();
         resize.disconnect();
-        clearTimeout(resumeTimer);
         stop();
         clone?.remove();
         this.cleanup = undefined;
