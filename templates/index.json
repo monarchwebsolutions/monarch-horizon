@@ -592,7 +592,7 @@
         "stats_quote": "<p>We don't just build websites.&nbsp;</p><p>We build online stores that <em>actually</em> sell.</p>",
         "quote_size_desktop": 60,
         "quote_size_mobile": 32,
-        "stat_delay": 0.5,
+        "stat_delay": 0.3,
         "stat_duration": 1.2,
         "stat_bottom_duration": 1.4,
         "closing_quote": "<p>Over 50% of Shopify stores fail&nbsp;</p><p>within the first 2 years.</p><p><em>Don't</em> be one of them.</p>",
