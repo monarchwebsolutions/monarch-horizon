@@ -18,10 +18,16 @@
     <monarch-stat-group data-delay="{{ section.settings.stat_delay | default: 0.5 }}">
       <ul class="custom-why-monarch__stats" role="list">
         {% for block in section.blocks %}
+          {%- liquid
+            assign stat_duration = section.settings.stat_duration | default: 1
+            if forloop.length == 4 and forloop.index > 2
+              assign stat_duration = section.settings.stat_bottom_duration | default: 1.5
+            endif
+          -%}
           <li {{ block.shopify_attributes }}>
             {% if block.settings.value != blank %}
               <p class="custom-why-monarch__value">
-                <monarch-stat data-duration="{{ section.settings.stat_duration }}">{{ block.settings.value | escape }}</monarch-stat>
+                <monarch-stat data-duration="{{ stat_duration }}">{{ block.settings.value | escape }}</monarch-stat>
               </p>
             {% endif %}
             {% if block.settings.label != blank %}<p class="custom-why-monarch__stat-label">{{ block.settings.label | escape }}</p>{% endif %}
@@ -50,8 +56,18 @@
     {
       "type": "range",
       "id": "stat_duration",
-      "label": "Stat animation duration",
-      "info": "Increase the duration for a slower roll.",
+      "label": "Top row animation duration",
+      "min": 0.5,
+      "max": 3,
+      "step": 0.1,
+      "unit": "s",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "stat_bottom_duration",
+      "label": "Bottom row animation duration",
+      "info": "Applies to the last two numbers in the four-stat grid.",
       "min": 0.5,
       "max": 3,
       "step": 0.1,
