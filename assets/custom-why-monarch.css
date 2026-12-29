@@ -214,8 +214,8 @@
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  monarch-stat-group[data-pending] monarch-stat {
-    opacity: 0;
+  monarch-stat-group[data-pending] .monarch-stat__track {
+    transform: translateY(100%);
   }
 }
 

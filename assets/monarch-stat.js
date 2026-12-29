@@ -8,13 +8,15 @@
       this.animation?.cancel();
     }
 
-    roll() {
+    prepare() {
+      if (this.counter) return;
       const value = this.textContent;
       const parts = value.match(/^(\D*)(\d+)(\D*)$/);
       if (!parts) return;
       const [, prefix, digits, suffix] = parts;
       const total = Number(digits);
-      if (!total || !Number.isSafeInteger(total)) return;
+      // Avoid building an unbounded strip for unusually large editor values.
+      if (!total || total > 1000) return;
 
       // Keep the original number in flow and out of the temporary, decorative count.
       const reel = document.createElement('span');
@@ -24,22 +26,25 @@
       track.className = 'monarch-stat__track';
       steps.className = 'monarch-stat__steps';
       steps.setAttribute('aria-hidden', 'true');
-      // Roll through the last ten integers so larger stats move at the same pace.
-      const count = Math.min(total, 10);
-      const start = total - count;
-      steps.textContent = Array.from({ length: count }, (_, i) => start + i).join('\n');
+      steps.textContent = '0';
       track.append(steps, digits);
       reel.append(track);
       this.replaceChildren(prefix, reel, suffix);
+      this.counter = { reel, track, steps, total, digits };
+    }
 
+    roll() {
+      if (!this.counter) return;
+      const { reel, track, steps, total, digits } = this.counter;
+      steps.textContent = Array.from({ length: total }, (_, i) => i).join('\n');
       const duration = Number(this.dataset.duration) * 1000 || 1500;
-      this.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' });
       this.animation = track.animate(
-        [{ transform: `translateY(${count * 100}%)` }, { transform: 'translateY(0)' }],
+        [{ transform: `translateY(${total * 100}%)` }, { transform: 'translateY(0)' }],
         { duration, easing: 'cubic-bezier(0.33, 1, 0.68, 1)' }
       );
       const restore = () => {
         reel.replaceWith(digits);
+        this.counter = null;
         this.animation = null;
       };
       this.animation.finished.then(restore, restore);
@@ -61,9 +66,12 @@
           this.played = true;
           this.removeAttribute('data-pending');
           if (!reducedMotion.matches) stats.forEach(stat => stat.roll());
-        }, Number(this.dataset.delay ?? 1) * 1000);
+        }, Number(this.dataset.delay ?? 0.5) * 1000);
       });
-      stats.forEach(stat => this.observer.observe(stat));
+      stats.forEach(stat => {
+        stat.prepare();
+        this.observer.observe(stat);
+      });
     }
 
     disconnectedCallback() {

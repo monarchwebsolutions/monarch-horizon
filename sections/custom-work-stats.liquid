@@ -15,7 +15,7 @@
   --why-padding-bottom-mobile: {{ section.settings.bottom_mobile }}px;
 ">
   <div class="custom-why-monarch__content">
-    <monarch-stat-group data-delay="{{ section.settings.stat_delay | default: 1 }}">
+    <monarch-stat-group data-delay="{{ section.settings.stat_delay | default: 0.5 }}">
       <ul class="custom-why-monarch__stats" role="list">
         {% for block in section.blocks %}
           <li {{ block.shopify_attributes }}>
@@ -45,7 +45,7 @@
       "max": 3,
       "step": 0.1,
       "unit": "s",
-      "default": 1
+      "default": 0.5
     },
     {
       "type": "range",
