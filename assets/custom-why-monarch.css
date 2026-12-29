@@ -276,9 +276,8 @@
 .custom-why-monarch__closing .custom-why-monarch__stats-quote > p:not(:last-child) {
   max-inline-size: 12em;
   margin-inline: auto;
-  font-size: max(0.62em, min(24px, 1em));
+  font-size: 0.9em;
   line-height: 1.18;
-  color: color-mix(in srgb, var(--why-text) 82%, transparent);
   text-wrap: balance;
 }
 
